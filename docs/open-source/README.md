@@ -19,7 +19,7 @@ two packs (docs/purchases.md) pay for Supabase Pro, the domain and hosting.
 | Henrik Stamm's code (fork history) | Done: he agreed to the MIT licence on 2026-10-28. |
 | Lukas Klingsbo's code, about 1,400 lines still in the tree. All 21 of his commits are in the upstream repository. | Done: MIT since [spydon/supabase_flame_workshop#1](https://github.com/spydon/supabase_flame_workshop/pull/1), merged by him on 2026-11-03 after his consent by mail the same day. Keep the mail. |
 | Licence | Confirmed by the owner (2026-11-03): MIT for code, name and icon kept (`NOTICE`). |
-| `tool/werkbank/`, a copy of the maintainer's werkbank repository | MIT since werkbank v0.1.3, whose copy brings its `LICENSE`; this repository still holds v0.1.2. Install v0.1.3 (`~/dev/werkbank/install.sh`) before the switch. |
+| `tool/werkbank/`, a copy of the maintainer's werkbank repository | MIT since werkbank v0.1.3, whose copy brings its `LICENSE`; this repository still holds v0.1.2. Install v0.1.3 (`~/dev/open-source/werkbank/install.sh`) before the switch. |
 | Horizont (git dependency) | Done: the pinned tag v0.9.1 carries a plain MIT `LICENSE`. |
 
 ## The switch, in one change

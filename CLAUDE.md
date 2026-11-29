@@ -99,7 +99,7 @@ Tests mit Tag `supabase` brauchen `supabase start` (lokaler Stack, Port 54621).
 Es gilt der gemeinsame Standard aller App-Repos, `tool/werkbank/STANDARD.md`
 (Ordner, `store/`-Aufbau, Ablauf, Schlüssel). `tool/werkbank/` ist eine Kopie
 des privaten werkbank-Repos und wird hier nie bearbeitet; Änderungen dort,
-dann `~/dev/werkbank/install.sh ~/dev/wargame` und ein PR. Einstellungen in
+dann `~/dev/open-source/werkbank/install.sh ~/dev/wargame` und ein PR. Einstellungen in
 `tool/werkbank.conf`; `tool/werkbank/bin/werkbank layout` prüft die
 Ordnerstruktur (Teil von `verify` und der CI).
 
