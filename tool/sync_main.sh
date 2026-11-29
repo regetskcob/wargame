@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fast-forwards the main checkout (~/dev/wargame, not a worktree) to
+# Fast-forwards the main checkout (~/dev/kalkar-it/wargame, not a worktree) to
 # origin/main. Sessions work in worktrees and push from there, so the
 # checkout the user opens in the editor stayed behind and showed old files,
 # such as the TestFlight text of the last release. Run by /ship after every
