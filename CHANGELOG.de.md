@@ -16,6 +16,10 @@ gepflegt.
   Kopplungskarte wie in Bahnbaron
 - Texte stehen in normaler Schreibweise statt in Großbuchstaben, in Menüs,
   HUD und Hinweisen
+- Die Einweisung erklärt drei Dinge mehr: das Sperrgebiet, das jede Runde
+  beendet, die Regeln beim Fahnenraub und die Wege, zusammen zu spielen
+  (Raumcode, Geräte in der Nähe, zu zweit an einem Bildschirm, Handy als
+  Controller)
 - Die Fahrzeuge stehen in einem Raster nach ihrer Anzahl: zwei mal zwei,
   drei über zwei oder drei mal drei, nie drei und ein einzelnes darunter
 - Mit Sticks auf dem Bildschirm liegt das Inventar auf quer gehaltenen

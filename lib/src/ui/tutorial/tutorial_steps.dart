@@ -510,6 +510,83 @@ List<TutorialStep> get _tour => [
       TutorialChip(HorizontSymbols.shield, tr('Verteidigung', 'Defense')),
     ],
   ),
+  // What a first round runs into without a word of warning: the zone
+  // that ends it, the rules of the flags, and the ways to play together
+  // that hide behind one line on the start page.
+  TutorialStep(
+    title: tr('Das Sperrgebiet', 'The restricted zone'),
+    icon: HorizontSymbols.trackChanges,
+    text: tr(
+      'Nach 20 Sekunden zieht sich der gelbe Kreis zusammen. Wer draußen '
+          'steht, verliert Panzerung, und je länger die Runde dauert, desto '
+          'schneller. Die Karte oben zeigt den Kreis: Bleib drin.',
+      'After 20 seconds the yellow circle starts to close. Outside it a '
+          'tank loses armour, faster the longer the round lasts. The map at '
+          'the top shows the circle: stay inside.',
+    ),
+    chips: [
+      TutorialChip(
+        HorizontSymbols.hourglassTop,
+        tr('20 Sekunden', '20 seconds'),
+      ),
+      TutorialChip(HorizontSymbols.trackChanges, tr('Kreis', 'Circle')),
+      TutorialChip(
+        HorizontSymbols.warningAmber,
+        tr('Draußen', 'Outside'),
+        GameColors.critical,
+      ),
+    ],
+  ),
+  TutorialStep(
+    title: tr('Fahnenraub', 'Capture the flag'),
+    icon: HorizontSymbols.outlinedFlag,
+    text: tr(
+      'Fahr über die Fahne der anderen Seite und bring sie zu eurem '
+          'Stützpunkt. Das zählt nur, solange eure eigene Fahne dort steht. '
+          '${GameConfig.flagCaptures} Fahnen gewinnen, und wer ausfällt, '
+          'steigt nach kurzer Zeit wieder ein.',
+      'Drive over the other side\'s flag and bring it to your base. It only '
+          'counts while your own flag stands there. '
+          '${GameConfig.flagCaptures} flags win, and a tank that is knocked '
+          'out comes back after a moment.',
+    ),
+    chips: [
+      TutorialChip(
+        HorizontSymbols.flag,
+        tr('Rot', 'Red'),
+        GameConfig.teamColors[1],
+      ),
+      TutorialChip(
+        HorizontSymbols.flag,
+        tr('Blau', 'Blue'),
+        GameConfig.teamColors[2],
+      ),
+      TutorialChip(HorizontSymbols.replay, tr('Wiedereinstieg', 'Back in')),
+    ],
+  ),
+  TutorialStep(
+    title: tr('Zusammen spielen', 'Play together'),
+    icon: HorizontSymbols.groups,
+    text: tr(
+      'Öffne einen Raum und teile Code, Link oder QR-Code. Geräte im selben '
+          'Zimmer finden sich auch ohne Internet. Am Fernseher, Tablet oder '
+          'Computer spielt ihr zu zweit an einem Bildschirm, und das Handy '
+          'wird per QR-Code zum Controller.',
+      'Open a room and share its code, link or QR code. Devices in the same '
+          'room find each other without the internet too. On a TV, tablet '
+          'or computer two play on one screen, and a phone turns into a '
+          'controller by QR code.',
+    ),
+    chips: [
+      TutorialChip(HorizontSymbols.qrCode2, tr('Raumcode', 'Room code')),
+      TutorialChip(HorizontSymbols.meetingRoom, tr('In der Nähe', 'Nearby')),
+      TutorialChip(HorizontSymbols.splitscreen, tr('Zu zweit', 'Two players')),
+      TutorialChip(
+        HorizontSymbols.settingsRemote,
+        tr('Handy-Controller', 'Phone controller'),
+      ),
+    ],
+  ),
   TutorialStep(
     title: tr(
       '${_count(TankType.values.length)} Fahrzeuge',

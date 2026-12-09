@@ -50,7 +50,7 @@ another file holds them, the section says so.
   device it runs on (touch sticks with an animated thumb on phones and
   tablets, keys and mouse on a desktop, remote or controller on a
   television), each acted out on a small training ground, then gives a
-  quick tour of modes, vehicles, crates, gems, weather, levels, defense
+  quick tour of modes, the restricted zone, capture the flag, playing together, vehicles, crates, gems, weather, levels, defense
   and what comes after the round.
   - A card moves on by itself after at least 7.2 s (controls) or 5 s
     (tour), longer for a long text (`TutorialOverlay.cardTime`), because

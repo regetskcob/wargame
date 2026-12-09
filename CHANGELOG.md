@@ -14,6 +14,9 @@ step, point for point.
   sheet (sound, language, introduction) and pairing card as in Bahnbaron
 - Texts are written in normal case instead of capitals throughout menus,
   HUD and notices
+- The briefing explains three more things: the restricted zone that ends
+  a round, the rules of capture the flag, and the ways to play together
+  (room code, devices nearby, two on one screen, the phone as controller)
 - The vehicles stand in a grid that follows their number: two by two,
   three over two or three by three, never three and a single one below
 - With the sticks on screen the inventory lies in a row under the gauges
