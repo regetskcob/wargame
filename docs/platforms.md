@@ -455,6 +455,15 @@ shows is in [gameplay.md](gameplay.md); the channels (`pad-<CODE>`, one lane
 per phone) and their message budget are in
 [netcode.md → Realtime limits](netcode.md#realtime-limits).
 
+Between Apple devices in the same room the phone reaches the screen
+directly, without the server and without its delay
+([netcode.md → Devices close by](netcode.md#devices-close-by)). The same
+way carries whole rooms: "Nearby" on the start page of the iPhone, iPad,
+Mac and Apple TV opens a room for the people around or looks for one. The
+system asks for the local network once (`NSLocalNetworkUsageDescription`,
+`NSBonjourServices` with `_panzer-nah` in the three Info.plists; the Mac
+app also needs `com.apple.security.network.server`).
+
 ### Two players on one screen
 
 On the Apple TV, in the browser, on an iPad or Android tablet and on the

@@ -63,6 +63,9 @@ and [the netcode](docs/netcode.md).
 - An iMessage app that invites the chat into a room: a group fights, two
   can also hold the base together or duel, and the result of the round
   takes the place of the invitation.
+- Apple devices in the same room find each other without the server: a
+  room on the sofa and a phone steering the television play from device to
+  device, also without internet.
 - No game server: the netcode runs entirely on Supabase Realtime, and every
   message carries a tag per receiver from the sender's own key, so nobody
   can play in somebody else's name.

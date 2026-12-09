@@ -18,5 +18,8 @@ import UIKit
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "GamepadPlugin") {
       GamepadPlugin.register(with: registrar)
     }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "NearbyPlugin") {
+      NearbyPlugin.register(with: registrar)
+    }
   }
 }

@@ -9,6 +9,7 @@ import '../app/env.dart';
 import '../game/game_config.dart';
 import '../game/game_mode.dart';
 import '../game/tank_game.dart';
+import '../net/nearby_link.dart';
 import '../net/room.dart';
 import '../tv/seats.dart';
 import '../net/pad_link.dart';
@@ -22,6 +23,7 @@ import 'widgets/tablet_scale.dart';
 import 'account_page.dart';
 import 'widgets/call_sign.dart';
 import 'widgets/mute_button.dart';
+import 'widgets/nearby_rooms.dart';
 import 'widgets/panel.dart';
 import 'widgets/pilot_card.dart';
 import 'widgets/tutorial_button.dart';
@@ -240,22 +242,38 @@ class LaunchView extends StatelessWidget {
     ];
   }
 
-  /// The open rooms, while there is a server to find them on.
+  /// The open rooms, while there is a server to find them on, and those
+  /// of people close by, which need none.
   Widget _rooms({required double top}) => ValueListenableBuilder<bool>(
     valueListenable: ServerStatus.available,
-    builder: (context, online, _) =>
-        online && roomLink(game.net.room).isNotEmpty
-        ? Padding(
-            padding: EdgeInsets.only(top: top),
-            child: RoomList(game: game),
-          )
-        : const SizedBox.shrink(),
+    builder: (context, online, _) {
+      final listed = online && roomLink(game.net.room).isNotEmpty;
+      if (!listed && !NearbyLink.supported) {
+        return const SizedBox.shrink();
+      }
+      return Padding(
+        padding: EdgeInsets.only(top: top),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (listed) RoomList(game: game),
+            if (listed && NearbyLink.supported)
+              const SizedBox(height: HzSpace.s24),
+            if (NearbyLink.supported) NearbyRooms(game: game),
+          ],
+        ),
+      );
+    },
   );
 
   /// Playing with others needs the server; alone the game goes on without.
   Widget _modes(bool online) {
     VoidCallback? start(GameMode mode) =>
-        online || mode != GameMode.multi ? () => game.chooseMode(mode) : null;
+        // A room of people close by plays against each other without it.
+        online || game.net.isNearby || mode != GameMode.multi
+        ? () => game.chooseMode(mode)
+        : null;
     return LayoutBuilder(
       builder: (context, box) {
         final cards = <Widget>[

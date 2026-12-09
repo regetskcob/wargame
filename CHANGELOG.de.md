@@ -19,6 +19,11 @@ gepflegt.
   Konto-Knopf auf der Startseite
 - Ton auf iPhone, iPad, Mac und Android läuft über einen Mischer, späte
   Verteidigungswellen behalten ihre Bildrate
+- In der Nähe: iPhone, iPad, Mac und Apple TV im selben Zimmer spielen
+  direkt von Gerät zu Gerät, ohne Server und ohne Internet; so einen Raum
+  öffnest oder suchst du auf der Startseite unter „In der Nähe“
+- Ein Handy als Controller neben seinem Apple-Bildschirm steuert ihn
+  direkt, mit weniger Verzögerung, und der Raum behält seine CPU-Panzer
 - Andrang zum Start: Sind alle Räume des Servers belegt, wartet, wer in
   einen Raum kommt, in einer Warteschlange statt abgewiesen zu werden, sieht
   seinen Platz und eine ungefähre Wartezeit und kommt von selbst in den

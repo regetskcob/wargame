@@ -155,6 +155,16 @@ class SecondPlayer extends ChangeNotifier {
       net = NetService(myId: id, room: host.net.room, isHost: false, key: key);
       LocalLink(host.net, net);
       directory = _NoDirectory(room: host.net.room);
+    } else if (host.net.nearby case final nearby?) {
+      // A room of people close by: a second end on this device's link.
+      net = NetService(
+        myId: id,
+        room: host.net.room,
+        isHost: false,
+        key: key,
+        nearby: nearby,
+      );
+      directory = _NoDirectory(room: host.net.room);
     } else {
       // Only for the room's channel: no sign-in, nothing kept.
       final connection = SupabaseClient(

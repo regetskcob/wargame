@@ -240,7 +240,7 @@ extension TankGameLobby on TankGame {
         _ => null,
       },
       joinedAt: net.joinedAt,
-      pad: padSteered.value,
+      pad: padSteered.value && !padNearby.value,
       mode: isHost.value ? mode.value.name : null,
       content: GameConfig.contentLevel,
       star: owns(Product.supporter),
@@ -844,12 +844,20 @@ extension TankGameLobby on TankGame {
 
   /// Pilots in the room that Realtime carries: the second player on this
   /// device talks to this game directly and costs nothing.
-  int get _pilotsOnline =>
-      roster.value.where((member) => !net.isLocalPeer(member.id)).length;
+  int get _pilotsOnline => net.isNearby
+      // A room of people close by sends nothing over Realtime at all.
+      ? 1
+      : roster.value.where((member) => !net.isLocalPeer(member.id)).length;
 
   /// A phone steers somebody's tank in this room, this game's included.
+  ///
+  /// Only phones that reach their screen over Realtime count: those next
+  /// to it talk to it directly, and a room of people close by costs
+  /// nothing either way.
   bool get roomHasPhone =>
-      padSteered.value || roster.value.any((member) => member.pad);
+      !net.isNearby &&
+      ((padSteered.value && !padNearby.value) ||
+          roster.value.any((member) => member.pad));
 
   /// Realtime messages a second this room costs. With a phone in it there
   /// are no CPU tanks, except in defense, where the enemies are CPU tanks.

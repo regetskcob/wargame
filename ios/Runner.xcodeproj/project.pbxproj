@@ -28,6 +28,7 @@
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
 		A1D0001A2F00000200C0FFEE /* GamepadPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D000192F00000200C0FFEE /* GamepadPlugin.swift */; };
+		A1D0001A2F00000200BEEF01 /* NearbyPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D000192F00000200BEEF02 /* NearbyPlugin.swift */; };
 		D67BC765F172C47D78C07A5A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 49A765A73A84150CC3749BF1 /* PrivacyInfo.xcprivacy */; };
 		E69C754E2A4A45D5FB89CA02 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 4236D1F82F5B591110A24866 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
@@ -113,6 +114,7 @@
 		97C147001CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A1D000192F00000200C0FFEE /* GamepadPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GamepadPlugin.swift; sourceTree = "<group>"; };
+		A1D000192F00000200BEEF02 /* NearbyPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearbyPlugin.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -228,6 +230,7 @@
 				7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */,
 				4F0E1A232E9A000100A1B2C3 /* ChatResultPlugin.swift */,
 				A1D000192F00000200C0FFEE /* GamepadPlugin.swift */,
+				A1D000192F00000200BEEF02 /* NearbyPlugin.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
 				4236D1F82F5B591110A24866 /* PrivacyInfo.xcprivacy */,
 			);
@@ -489,6 +492,7 @@
 				7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */,
 				4F0E1A242E9A000100A1B2C3 /* ChatResultPlugin.swift in Sources */,
 				A1D0001A2F00000200C0FFEE /* GamepadPlugin.swift in Sources */,
+				A1D0001A2F00000200BEEF01 /* NearbyPlugin.swift in Sources */,
 				5B1E5A212F0A000100C0FFEE /* ChatResult.swift in Sources */,
 				5B1E5A332F0A000100C0FFEE /* AppConfig.swift in Sources */,
 			);

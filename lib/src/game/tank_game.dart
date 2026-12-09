@@ -483,7 +483,9 @@ class TankGame extends FlameGame
 
   /// The public list of rooms.
   late final directory =
-      _directory ?? RoomDirectory(room: net.room, offline: net.offline);
+      _directory ??
+      // A room of people close by is found close by, not in the public list.
+      RoomDirectory(room: net.room, offline: net.offline || net.isNearby);
   final RoomDirectory? _directory;
 
   /// The project-wide slots for rooms with more than one pilot.
@@ -521,6 +523,10 @@ class TankGame extends FlameGame
 
   /// Whether a paired phone steers this game's tank. Set by `PadScreen`.
   final padSteered = ValueNotifier<bool>(false);
+
+  /// Every phone steering this game reaches it directly (`NearbyLink`), so
+  /// none of them costs Realtime messages. Set by the pairing.
+  final padNearby = ValueNotifier<bool>(false);
 
   /// Whether the next round starts with red against blue.
   final teamMode = ValueNotifier<bool>(false);
@@ -703,6 +709,7 @@ class TankGame extends FlameGame
     L10n.lang.addListener(_saveLanguage);
     net.recorder = _recorder;
     padSteered.addListener(_onPadSteered);
+    padNearby.addListener(_onPadSteered);
     credits.addListener(_onFunds);
     // Guests read the host's mode and settings from its presence.
     for (final setting in <Listenable>[mode, botLevel, mapChoice, teamMode]) {

@@ -16,6 +16,13 @@ String _newCode() {
 
 bool _hosting = true;
 
+/// Rooms from device to device only exist in the apps.
+bool isNearbyRoom() => false;
+
+bool joinNearbyRoom(String room) => false;
+
+bool openNearbyRoom() => false;
+
 /// The apps follow room links opened on the device. In the browser the link
 /// is the address itself.
 void listenForRoomLinks() {}

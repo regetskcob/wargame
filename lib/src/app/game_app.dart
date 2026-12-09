@@ -19,6 +19,7 @@ import '../db/score_service.dart';
 import '../game/game_phase.dart';
 import '../game/tank_game.dart';
 import '../l10n/l10n.dart';
+import '../net/nearby_link.dart';
 import '../net/net_service.dart';
 import '../net/room_key.dart';
 import '../net/pad_link.dart';
@@ -125,6 +126,7 @@ class _GameAppState extends State<GameApp> {
     final client = Supabase.instance.client;
     // The watch plays without a room, so it needs no key to speak with.
     final watch = FlutterWatchosPlatform.isWatch;
+    final nearby = isNearbyRoom() && NearbyLink.supported;
     final key = watch ? null : RoomKey.generate();
     final myId = key?.id ?? _randomId();
     // The watch speaks as the phone's account, when it lent one.
@@ -138,7 +140,9 @@ class _GameAppState extends State<GameApp> {
               isHost: host,
               offline: watch,
               key: key,
-              registry: watch ? null : RoomRegistry(client),
+              // A room of people close by asks the server nothing.
+              registry: watch || nearby ? null : RoomRegistry(client),
+              nearby: nearby ? NearbyLink.instance : null,
             ),
             myId: myId,
             scoreService: linked == null

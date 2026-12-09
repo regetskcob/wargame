@@ -43,6 +43,12 @@ String _newCode() {
 }
 
 var _hosting = true;
+var _nearby = false;
+
+/// Whether the room of this session runs from device to device, without
+/// the server (`NearbyLink`), as opened by [openNearbyRoom] or joined by
+/// [joinNearbyRoom].
+bool isNearbyRoom() => _nearby;
 
 /// Builds the game anew for another room: the apps have no address bar to
 /// reload, so the app swaps the whole game, as a reload does in the browser.
@@ -189,8 +195,36 @@ bool joinRoom(String room) {
     return false;
   }
   _hosting = false;
+  _nearby = false;
   _current = room.trim().toUpperCase();
   switcher(_current!, host: false);
+  return true;
+}
+
+/// Switches to [room], which somebody close by plays without the server.
+bool joinNearbyRoom(String room) {
+  final switcher = onRoomSwitch;
+  if (switcher == null) {
+    return false;
+  }
+  _hosting = false;
+  _nearby = true;
+  _current = room.trim().toUpperCase();
+  switcher(_current!, host: false);
+  return true;
+}
+
+/// Opens a fresh room for people close by, hosted by this player. It runs
+/// from device to device and costs the server nothing.
+bool openNearbyRoom() {
+  final switcher = onRoomSwitch;
+  if (switcher == null) {
+    return false;
+  }
+  _hosting = true;
+  _nearby = true;
+  _current = _newCode();
+  switcher(_current!, host: true);
   return true;
 }
 
@@ -202,6 +236,7 @@ bool hostRoom(String room) {
     return false;
   }
   _hosting = true;
+  _nearby = false;
   _current = room.trim().toUpperCase();
   switcher(_current!, host: true);
   return true;
@@ -218,6 +253,7 @@ bool openFreshRoom() {
     return false;
   }
   _hosting = true;
+  _nearby = false;
   _current = _newCode();
   switcher(_current!, host: true);
   return true;

@@ -105,7 +105,10 @@ class _RoomInviteState extends State<RoomInvite> {
 
   @override
   Widget build(BuildContext context) {
-    final hasLink = _link.isNotEmpty;
+    // A room of people close by has no address: its link would lead into
+    // a room of the same code on the server, with nobody in it.
+    final nearby = widget.game.net.isNearby;
+    final hasLink = _link.isNotEmpty && !nearby;
     final details = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -165,10 +168,17 @@ class _RoomInviteState extends State<RoomInvite> {
           )
         else
           Text(
-            tr(
-              'Wer den Raumcode kennt, kann beitreten.',
-              'Anyone who knows the room code can join.',
-            ),
+            nearby
+                ? tr(
+                    'Raum in der Nähe: Wer neben dir sitzt, findet ihn auf '
+                        'der Startseite unter „In der Nähe“.',
+                    'A room nearby: whoever sits next to you finds it on '
+                        'the start page under "Nearby".',
+                  )
+                : tr(
+                    'Wer den Raumcode kennt, kann beitreten.',
+                    'Anyone who knows the room code can join.',
+                  ),
             style: GameType.caption,
           ),
       ],

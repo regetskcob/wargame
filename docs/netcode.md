@@ -19,6 +19,7 @@ Contents:
 - [Hosts, presence and rooms](#hosts-presence-and-rooms)
 - [Traffic per mode](#traffic-per-mode)
 - [Phone controller](#phone-controller)
+- [Devices close by](#devices-close-by)
 - [Recording rounds](#recording-rounds)
 - [Replays](#replays)
 - [Realtime limits](#realtime-limits)
@@ -392,6 +393,68 @@ from the screen's QR code ([`pad_link.dart`](../lib/src/net/pad_link.dart)).
   steers; when it falls silent for a moment the tank lets go.
 - The room never sees the phone. The pairing code is kept for the browser
   tab, so a new room keeps the phone.
+- A phone next to its screen talks to it directly, see
+  [Devices close by](#devices-close-by): then nothing of the above goes
+  over Realtime, every reading of the sticks goes out (25 a second) and
+  the pairing takes no share of the budget.
+
+## Devices close by
+
+People in the same room do not need the server to reach each other. On the
+iPhone, iPad, Apple TV and Mac the apps talk from device to device over
+Multipeer Connectivity (Wi-Fi and Bluetooth, encrypted, also without
+internet): [`nearby_link.dart`](../lib/src/net/nearby_link.dart) and
+`NearbyPlugin.swift`, the same file in `ios/`, `tvos/` and `macos/`.
+Realtime stays as it is; this is a second way next to it that costs none of
+its messages. Android, the browser and the watches have no Multipeer and
+stay on Realtime.
+
+**One session, many topics.** Each device holds one Multipeer session, and
+every message names its topic: `game-arena-<room>` for a room, `pad-<CODE>`
+for a pairing. A `NearbyChannel` is one topic with a presence of its own:
+every end tracks a record, sends it again when somebody joins the session
+and drops the records of devices that left it. Two games on one device (the
+second player on a television) hear each other in the app, as the session
+sends nothing back to its own device.
+
+**Who gets in.** A device shows hashes of the codes it takes part in
+(`NearbyLink.hashOf`) in its Bonjour record, and an invitation only counts
+with the code itself as its context. Seeing a hash in the air is therefore
+not enough to join. A pairing code, which steers a tank, is never shown; a
+room also shows its code, a pilot's name and the number of pilots, for the
+list of rooms close by. In a room everybody shows and looks for the code,
+and of two devices the one with the smaller name invites, so everybody is
+connected to everybody without two invitations crossing.
+
+**Phone controller.** Screen and phone join the Realtime channel as before
+and look for each other close by under the same code. An end found there
+is talked to directly, sticks and status without being sent again when
+lost, presses for sure. Realtime stays joined and silent, as the way back
+should the direct one drop, and a screen in the browser or on Android just
+never shows up close by. `PadScreen` claims a share of the budget only for
+phones that reach it over Realtime, and a game steered only by phones
+close by keeps its CPU tanks (`TankGame.padNearby`).
+
+**A room close by.** Opened from the start page under "Nearby", such a room
+is a `NetService` with `nearby` set: no channel, no entry in the public
+list, no slot of the budget (`claim_load` is never asked), and it works
+without the server. Everything above the transport is the room as on the
+server: presences, keys and a tag per receiver, plausibility checks, the
+host role by the presences (the server's order of the keys is not asked).
+`state` and `states` go out without being sent again when lost, everything
+else for sure. Others find the room by looking (`NearbyLink.scan`), which
+asks for the local network the first time, so only when somebody taps
+"Search". Rounds are recorded as in any room when the server is there,
+since `record_round` is a database call.
+
+**Not yet.** A room is either on the server or close by, never both: two
+people on one sofa playing a third one far away all go through Realtime.
+When the device everybody first connected through leaves, Multipeer is
+expected to keep the others connected, which is not tried on real devices
+yet; neither is any of this beyond simulators and the tests
+([`nearby_link_test.dart`](../test/net/nearby_link_test.dart),
+[`nearby_room_test.dart`](../test/net/nearby_room_test.dart),
+[`pad_nearby_test.dart`](../test/net/pad_nearby_test.dart)).
 
 ## Recording rounds
 
@@ -573,6 +636,9 @@ and firing, sent plus delivered.
    enemies are CPU tanks).
 9. **A lane per phone**, so in an Apple TV duel neither phone hears the
    other.
+10. **Devices close by skip Realtime.** A phone next to its screen and a
+    room of people in one place talk from device to device on the Apple
+    platforms and cost nothing, see [Devices close by](#devices-close-by).
 
 ### Rooms and room sizes
 
@@ -650,7 +716,8 @@ only marks the server as away; the heartbeat (`ping_online`, once a minute
 while the app is in front) asks again and keeps `ServerStatus.available` up
 to date. While the server is away, the start page and the waiting room say
 so, multiplayer and the room list are greyed out, and single player and
-defense on one's own go on, unrecorded.
+defense on one's own go on, unrecorded. A [room close by](#devices-close-by)
+plays every mode without the server.
 
 ### What players notice
 

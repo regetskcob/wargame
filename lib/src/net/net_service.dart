@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../db/room_registry.dart';
 import 'inbound_limiter.dart';
+import 'nearby_link.dart';
 import 'net_events.dart';
 import 'payloads/death_payload.dart';
 import 'payloads/flag_payload.dart';
@@ -36,6 +37,7 @@ class NetService {
     SupabaseClient? client,
     this.key,
     this.registry,
+    this.nearby,
   }) : assert(key == null || key.id == myId, 'the id follows the key'),
        _ownClient = client;
 
@@ -49,6 +51,22 @@ class NetService {
   /// Where the key enters the room and the server's order of the room's
   /// keys comes from, see [order].
   final RoomRegistry? registry;
+
+  /// A room of people close by: its messages go from device to device over
+  /// this link instead of a Realtime channel, so the room costs none of the
+  /// project's messages and needs no slot of its budget. Everything else
+  /// stays as in any room: presences, keys and tags, the host role by the
+  /// presences. Null for a room on the server.
+  final NearbyLink? nearby;
+
+  /// Whether this room runs from device to device, see [nearby].
+  bool get isNearby => nearby != null;
+
+  NearbyChannel? _near;
+
+  /// Events the next one of their kind replaces: over the nearby link they
+  /// go out without being sent again when lost.
+  static const _passing = {NetEvent.state, NetEvent.states};
 
   /// Plays without a room channel: the Apple Watch, which watchOS gives no
   /// WebSocket for. Rooms there never connected and retried every 30 s, so
@@ -213,6 +231,41 @@ class NetService {
       link.host._emitRoster();
       return;
     }
+    if (nearby case final nearby?) {
+      _registerHandlers(null);
+      final near = nearby.open(
+        'game-arena-$room',
+        code: room,
+        advertise: true,
+        seek: true,
+        info: _shown(me, 1),
+      );
+      _near = near;
+      near
+        ..onMessage = (name, json) {
+          final event = NetEvent.values.asNameMap()[name];
+          if (event == null || !_admit(event, json)) {
+            return;
+          }
+          _deliver(event, json);
+          final link = this.link;
+          if (link != null && link._guestIn && identical(link.host, this)) {
+            link.guest._deliver(event, json);
+          }
+        }
+        ..onPresence = _emitRoster
+        ..onLeave = (record) {
+          final id = record['id'];
+          if (id is String &&
+              id != myId &&
+              !near.others.any((other) => other['id'] == id)) {
+            onPeerLeft?.call(id);
+          }
+        };
+      _up = true;
+      _track(_tracked(me));
+      return;
+    }
     _enterRoom(0);
     final topic = 'game-arena-$room';
     final channel = _client.channel(
@@ -260,7 +313,7 @@ class NetService {
           _backoff.up();
           final me = _me;
           if (me != null) {
-            _presence?.track(_tracked(me));
+            _track(_tracked(me));
           }
         } else if (change.status == RealtimeSubscribeStatus.channelError ||
             change.status == RealtimeSubscribeStatus.closed) {
@@ -683,6 +736,10 @@ class NetService {
   @protected
   void transmit(NetEvent event, Map<String, dynamic> payload) {
     final channel = _channel;
+    if (_near case final near?) {
+      near.send(event.name, payload, reliable: !_passing.contains(event));
+      return;
+    }
     if (channel == null) {
       return;
     }
@@ -692,9 +749,22 @@ class NetService {
     );
   }
 
+  /// Shows this player's presence to the room, whichever way it runs.
+  void _track(Map<String, dynamic> record) {
+    _presence?.track(record);
+    _near?.track(record);
+  }
+
+  /// What a nearby room shows to those who look for rooms close by.
+  Map<String, String> _shown(LobbyPresence me, int players) => {
+    'r': room,
+    'n': me.name,
+    'p': '$players',
+  };
+
   Future<void> updatePresence(LobbyPresence me) async {
     _me = me;
-    _presence?.track(_tracked(me));
+    _track(_tracked(me));
     final link = this.link;
     if (link != null && identical(link.guest, this)) {
       link.host._retrack();
@@ -703,6 +773,14 @@ class NetService {
   }
 
   void _emitRoster() {
+    if (_near case final near?) {
+      final presences = near.presences;
+      if (_me case final me?) {
+        near.info = _shown(me, presences.length);
+      }
+      _rosterFrom(presences);
+      return;
+    }
     final channel = _channel;
     if (channel == null) {
       return;
@@ -813,7 +891,7 @@ class NetService {
   void _retrack() {
     final me = _me;
     if (me != null) {
-      _presence?.track(_tracked(me));
+      _track(_tracked(me));
     }
   }
 
@@ -835,6 +913,8 @@ class NetService {
     _presence?.close();
     _presence = null;
     othersPresent = false;
+    _near?.close();
+    _near = null;
     final channel = _channel;
     _channel = null;
     if (channel != null) {
@@ -847,6 +927,9 @@ class NetService {
     final link = this.link;
     if (link != null && link._guestIn) {
       link.peerOf(this)?._deliver(NetEvent.close, {'id': myId});
+    }
+    if (othersPresent) {
+      _near?.send(NetEvent.close.name, _seal(NetEvent.close, {'id': myId}));
     }
     final channel = _channel;
     if (channel != null) {

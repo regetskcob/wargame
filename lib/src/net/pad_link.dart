@@ -12,6 +12,7 @@ import '../game/touch_input.dart';
 import '../game/defense/tower.dart';
 import '../game/upgrades.dart';
 import 'payloads/lobby_presence.dart';
+import 'nearby_link.dart';
 import 'payloads/pad_payload.dart';
 import 'retry_backoff.dart';
 import 'room.dart';
@@ -102,8 +103,29 @@ enum _Event { pad, act, status }
 /// shared channel every message also reached the other phones of a duel,
 /// and Realtime counts each delivery. Ends without lanes stay on the shared
 /// channel.
+///
+/// Where both ends can (`NearbyLink.supported`), they also look for each
+/// other close by under the same code. An end found there is talked to
+/// directly: nothing for it goes over Realtime, which stays joined as the
+/// way back should the direct one drop.
 abstract class _PadChannel {
-  _PadChannel(this.role, [this._ownClient]);
+  _PadChannel(this.role, [this._ownClient, NearbyLink? nearby])
+    : _nearby = nearby ?? (NearbyLink.supported ? NearbyLink.instance : null);
+
+  /// The link to devices close by, null where there is none.
+  final NearbyLink? _nearby;
+  NearbyChannel? _near;
+
+  /// The other ends as Realtime shows them, and as the nearby link does.
+  var _netOthers = const <Map<String, dynamic>>[];
+  var _nearOthers = const <Map<String, dynamic>>[];
+
+  /// Ids of the other ends that are reached directly.
+  var _nearIds = <String>{};
+
+  /// Tests: sees every message that goes out over the nearby link.
+  @visibleForTesting
+  void Function(String event, Map<String, dynamic> payload)? onNearSend;
 
   /// `screen` or `pad`, tracked in the presence.
   final String role;
@@ -131,6 +153,9 @@ abstract class _PadChannel {
   /// Joins the channel of [code] and keeps rejoining it after a drop.
   Future<void> _connect(String code, String name) async {
     await _leave();
+    if (_code != code) {
+      _closeNear();
+    }
     _code = code;
     _name = name;
     final channel = _client.channel(
@@ -152,27 +177,42 @@ abstract class _PadChannel {
       );
     }
     void sync() {
-      final others = [
+      _netOthers = [
         for (final state in channel.presenceState())
-          for (final presence in state.presences)
-            if (presence.payload['role'] is String &&
-                presence.payload['role'] != role &&
-                presence.payload['id'] is String)
-              presence.payload,
+          for (final presence in state.presences) presence.payload,
       ];
-      _laneIds = {
-        for (final other in others)
-          if (other['lane'] == true) other['id'] as String,
-      };
-      _peersChanged([
-        for (final other in others)
-          (
-            other['id'] as String,
-            other['name'] is String
-                ? cleanCallSign(other['name'] as String)
-                : '',
-          ),
-      ]);
+      _merge();
+    }
+
+    // The direct way outlives a rejoin of the Realtime channel: without
+    // internet that one keeps dropping, and the phone next to the screen
+    // must not drop with it.
+    if (_nearby case final nearby? when _near == null) {
+      final near = nearby.open(
+        'pad-$code',
+        code: code,
+        // The screen shows itself, the phone looks for it.
+        advertise: role == 'screen',
+        seek: role != 'screen',
+      );
+      _near = near;
+      near
+        ..onMessage = (name, json) {
+          final event = _Event.values.asNameMap()[name];
+          if (event == null) {
+            return;
+          }
+          try {
+            _receive(event, json);
+          } on Object catch (error) {
+            debugPrint('Dropped pad $name: $error');
+          }
+        }
+        ..onPresence = () {
+          _nearOthers = near.others;
+          _merge();
+        }
+        ..track({'role': role, 'id': id, 'name': name, 'lane': true});
     }
 
     _subscriptions
@@ -197,6 +237,47 @@ abstract class _PadChannel {
       );
     channel.subscribe();
   }
+
+  /// The other ends from both ways as one list: who is reached directly
+  /// first, and each only once.
+  void _merge() {
+    bool other(Map<String, dynamic> record) =>
+        record['role'] is String &&
+        record['role'] != role &&
+        record['id'] is String;
+    final near = _nearOthers.where(other).toList();
+    _nearIds = {for (final record in near) record['id'] as String};
+    final others = [
+      ...near,
+      for (final record in _netOthers)
+        if (other(record) && !_nearIds.contains(record['id'])) record,
+    ];
+    _laneIds = {
+      for (final record in others)
+        if (record['lane'] == true) record['id'] as String,
+    };
+    _peersChanged([
+      for (final record in others)
+        (
+          record['id'] as String,
+          record['name'] is String
+              ? cleanCallSign(record['name'] as String)
+              : '',
+        ),
+    ]);
+  }
+
+  /// Tests: the other ends as the nearby link shows them.
+  @visibleForTesting
+  void debugNearPeers(List<Map<String, dynamic>> records) {
+    _nearOthers = records;
+    _merge();
+  }
+
+  /// Whether the other end [otherId] is reached directly; without an id,
+  /// whether any is.
+  bool reachesDirectly([String? otherId]) =>
+      otherId == null ? _nearIds.isNotEmpty : _nearIds.contains(otherId);
 
   void _scheduleRetry() {
     final code = _code;
@@ -264,6 +345,14 @@ abstract class _PadChannel {
   onSend;
 
   void _send(_Event event, Map<String, dynamic> payload, {String? lane}) {
+    // A phone talks to its screen, a screen to the phone of the lane: when
+    // that end is close by, straight to it.
+    if (role == 'screen' ? _nearIds.contains(lane) : _nearIds.isNotEmpty) {
+      onNearSend?.call(event.name, payload);
+      // Sticks and status are replaced by the next ones, presses are not.
+      _near?.send(event.name, payload, reliable: event == _Event.act);
+      return;
+    }
     onSend?.call(event.name, payload, lane);
     final channel = (lane == null ? null : _lanes[lane]) ?? _channel;
     if (channel != null) {
@@ -284,6 +373,7 @@ abstract class _PadChannel {
       await subscription.cancel();
     }
     _subscriptions.clear();
+    _netOthers = const [];
     final channel = _channel;
     _channel = null;
     if (channel != null) {
@@ -295,7 +385,15 @@ abstract class _PadChannel {
   Future<void> _close() async {
     _code = null;
     _backoff.reset();
+    _closeNear();
     await _leave();
+  }
+
+  void _closeNear() {
+    _near?.close();
+    _near = null;
+    _nearOthers = const [];
+    _nearIds = {};
   }
 
   void _receive(_Event event, Map<String, dynamic> json);
@@ -372,9 +470,15 @@ class PadScreen extends _PadChannel {
   /// room with a phone plays without CPU tanks and makes room for it.
   void _updateSteered() {
     for (final target in {?_game, ..._routes.values}) {
-      target.padSteered.value = phones.value.any(
-        (phone) => identical(_targetOf(phone.$1), target),
-      );
+      final steering = [
+        for (final (padId, _) in phones.value)
+          if (identical(_targetOf(padId), target)) padId,
+      ];
+      // Before the phone counts: a room hearing of a phone drops its CPU
+      // tanks unless it knows the phone costs nothing.
+      target.padNearby.value =
+          steering.isNotEmpty && steering.every(_nearIds.contains);
+      target.padSteered.value = steering.isNotEmpty;
     }
   }
 
@@ -390,8 +494,10 @@ class PadScreen extends _PadChannel {
       for (final (padId, _) in phones.value)
         if (_targetOf(padId) != null) padId,
     ];
+    // Phones next to the screen talk to it directly and need no slot.
+    final costly = steering.where((padId) => !_nearIds.contains(padId));
     var ok = true;
-    if (steering.isNotEmpty) {
+    if (costly.isNotEmpty) {
       // A room with a phone drops its CPU tanks for it, except in defense:
       // its lower slot first, so the phones find the room it makes.
       for (final target in {for (final padId in steering) _targetOf(padId)}) {
@@ -399,7 +505,7 @@ class PadScreen extends _PadChannel {
       }
       ok = await slots.claim(
         'pad-$pairing',
-        steering.length * GameConfig.padLoad,
+        costly.length * GameConfig.padLoad,
       );
     }
     if (busy.value != !ok) {
@@ -717,7 +823,8 @@ class PadScreen extends _PadChannel {
 /// hears back how the tank is doing.
 class PadRemote extends _PadChannel {
   /// [client] stands in for the app's own, in a test that plays both ends.
-  PadRemote(this.code, {SupabaseClient? client}) : super('pad', client);
+  PadRemote(this.code, {SupabaseClient? client, NearbyLink? nearby})
+    : super('pad', client, nearby);
 
   final String code;
 
@@ -739,6 +846,10 @@ class PadRemote extends _PadChannel {
   static const inputGap = Duration(milliseconds: 80);
   static const inputKeepalive = Duration(milliseconds: 300);
   final _inputGate = SendGate(gap: inputGap, keepalive: inputKeepalive);
+
+  /// Straight to a screen close by nothing needs sparing: every reading
+  /// of the sticks goes out, twenty-five a second.
+  final _nearGate = SendGate(gap: Duration.zero, keepalive: inputKeepalive);
 
   /// Steps the sticks are rounded to, so a resting thumb's tremor is no
   /// change: a sixteenth of the stick, a sixty-fourth of a radian.
@@ -784,7 +895,8 @@ class PadRemote extends _PadChannel {
       special: input.special,
       assist: input.assist,
     ).toJson();
-    if (_inputGate.shouldSend(pad.toString())) {
+    final gate = reachesDirectly() ? _nearGate : _inputGate;
+    if (gate.shouldSend(pad.toString())) {
       _send(_Event.pad, pad, lane: _lane);
     }
   }

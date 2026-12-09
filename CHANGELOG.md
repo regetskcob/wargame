@@ -17,6 +17,11 @@ step, point for point.
   button on the start page
 - Sound on iPhone, iPad, Mac and Android runs through one mixer, so late
   defense waves keep their frame rate
+- Nearby: iPhone, iPad, Mac and Apple TV in the same room play straight
+  from device to device, without the server and without internet; open such
+  a room or search for one under "Nearby" on the start page
+- A phone used as a controller next to its Apple screen steers it directly,
+  with less delay, and the room keeps its CPU tanks
 - Launch rush: when every room of the server is taken, a pilot who comes
   into a room waits in a queue instead of being sent away, sees their place
   and a rough wait, and joins the room by themselves on their turn

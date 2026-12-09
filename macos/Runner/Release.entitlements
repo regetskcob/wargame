@@ -14,5 +14,8 @@
 	<true/>
 	<key>com.apple.security.network.client</key>
 	<true/>
+	<!-- Multipeer takes invitations from devices nearby. -->
+	<key>com.apple.security.network.server</key>
+	<true/>
 </dict>
 </plist>

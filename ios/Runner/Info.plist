@@ -89,5 +89,12 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_panzer-nah._tcp</string>
+		<string>_panzer-nah._udp</string>
+	</array>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Findet Geräte in der Nähe, damit ein Handy das Spiel auf dem Bildschirm steuert und ihr im selben Raum ohne Server gegeneinander spielt.</string>
 </dict>
 </plist>

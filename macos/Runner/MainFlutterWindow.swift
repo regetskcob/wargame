@@ -39,6 +39,8 @@ class MainFlutterWindow: NSWindow {
     RegisterGeneratedPlugins(registry: flutterViewController)
     GamepadPlugin.register(
       with: flutterViewController.registrar(forPlugin: "GamepadPlugin"))
+    NearbyPlugin.register(
+      with: flutterViewController.registrar(forPlugin: "NearbyPlugin"))
 
     super.awakeFromNib()
   }
