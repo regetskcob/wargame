@@ -448,3 +448,51 @@ media:
     kind: photo
     size: [1080, 1080]
     alt: "Stützpunkt Stufe 3, Festung, von oben, freigestellt, alle Stufen im selben Maßstab."
+  # The app as it looks since Spielwerk (December 2026): raw phone screens
+  # without a frame, and two rounds filmed by tool/streuwerk/record_scenes.sh.
+  - id: screen-start
+    path: streuwerk/media/screens/start.png
+    kind: screenshot
+    device: phone
+    size: [1320, 2868]
+    alt: Startseite von Panzergefecht mit Einzelspieler, Mehrspieler, Verteidigung und Fahnenraub
+  - id: screen-bereitstellung
+    path: streuwerk/media/screens/bereitstellung.png
+    kind: screenshot
+    device: phone
+    size: [1320, 2868]
+    alt: Bereitstellung mit vier Fahrzeugen im Raster, Werten und Tarnungen
+  - id: screen-gefecht
+    path: streuwerk/media/screens/gefecht.png
+    kind: screenshot
+    device: phone
+    size: [1320, 2868]
+    alt: Ein Gefecht im Wald auf dem Handy, der gelbe Kreis des Sperrgebiets zieht sich zu
+  - id: screen-verteidigung
+    path: streuwerk/media/screens/verteidigung.png
+    kind: screenshot
+    device: phone
+    size: [1320, 2868]
+    alt: Verteidigung im Schnee, der Stützpunkt am Fluss mit Geschützen zur Auswahl
+  - id: screen-controller
+    path: streuwerk/media/screens/controller.png
+    kind: screenshot
+    device: phone
+    size: [2868, 1320]
+    alt: Das Handy als Controller im Querformat mit zwei Steuerknüppeln
+  - id: szene-gefecht
+    path: streuwerk/media/szenen/gefecht.mp4
+    kind: recording
+    device: phone
+    size: [1080, 2346]
+    poster: streuwerk/media/szenen/gefecht.png
+    seconds: 19.4
+    alt: Eine Runde im Wald, der Panzer weicht aus, schießt zwei CPU-Panzer ab und das Sperrgebiet rückt näher
+  - id: szene-verteidigung
+    path: streuwerk/media/szenen/verteidigung.mp4
+    kind: recording
+    device: phone
+    size: [1080, 2346]
+    poster: streuwerk/media/szenen/verteidigung.png
+    seconds: 19.7
+    alt: Verteidigung in der Wüste, Welle drei läuft, ein Hubschrauber fliegt den Stützpunkt am Fluss an
