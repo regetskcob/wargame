@@ -92,9 +92,8 @@ The typed database layer is the Supabase v3 groundwork, merged into
 [supabase-flutter](https://github.com/supabase/supabase-flutter) and
 published to pub.dev ([#1634](https://github.com/supabase/supabase-flutter/pull/1634)
 typed tables, [#1635](https://github.com/supabase/supabase-flutter/pull/1635)
-the code generator). Everything resolves from pub.dev except Horizont, a git
-dependency pinned to a tag, and Spielwerk, for now a sibling folder
-(`../spielwerk`) until its repository is published; there are no
+the code generator). Everything resolves from pub.dev except Horizont and
+Spielwerk, git dependencies pinned to a tag; there are no
 `dependency_overrides`.
 
 ## Getting started
