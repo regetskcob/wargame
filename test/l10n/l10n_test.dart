@@ -14,10 +14,10 @@ void main() {
   });
 
   test('names of data classes follow the language', () {
-    expect(BotLevel.easy.label, 'LEICHT');
+    expect(BotLevel.easy.label, 'Leicht');
     expect(Rank.of(0).title, 'Rekrut');
     L10n.lang.value = AppLang.en;
-    expect(BotLevel.easy.label, 'EASY');
+    expect(BotLevel.easy.label, 'Easy');
     expect(Rank.of(0).title, 'Recruit');
   });
 

@@ -71,7 +71,7 @@ class _WatchLobbyState extends State<WatchLobby> {
       children: [
         FittedBox(
           fit: BoxFit.scaleDown,
-          child: Text('PANZERGEFECHT', maxLines: 1, style: GameType.title),
+          child: Text('Panzergefecht', maxLines: 1, style: GameType.title),
         ),
         const SizedBox(height: HzSpace.s8),
         _CallSignButton(game: game),
@@ -99,23 +99,23 @@ class _WatchLobbyState extends State<WatchLobby> {
         ),
         const SizedBox(height: HzSpace.s8),
         WatchButton(
-          label: tr('EINZELSPIELER', 'SINGLE PLAYER'),
+          label: tr('Einzelspieler', 'Single player'),
           icon: HorizontSymbols.person,
           primary: true,
           onPressed: () => game.chooseMode(GameMode.solo),
         ),
         WatchButton(
-          label: tr('MEHRSPIELER', 'MULTIPLAYER'),
+          label: tr('Mehrspieler', 'Multiplayer'),
           icon: HorizontSymbols.groups,
           onPressed: () => game.chooseMode(GameMode.multi),
         ),
         WatchButton(
-          label: tr('VERTEIDIGUNG', 'DEFENSE'),
+          label: tr('Verteidigung', 'Defense'),
           icon: HorizontSymbols.shield,
           onPressed: () => game.chooseMode(GameMode.defense),
         ),
         WatchButton(
-          label: tr('FAHNENRAUB', 'CAPTURE THE FLAG'),
+          label: tr('Fahnenraub', 'Capture the flag'),
           icon: HorizontSymbols.outlinedFlag,
           onPressed: () => game.chooseMode(GameMode.flag),
         ),
@@ -123,7 +123,7 @@ class _WatchLobbyState extends State<WatchLobby> {
         // tanks, there are no rooms to join.
         if (!game.net.offline)
           WatchButton(
-            label: tr('OFFENE RÄUME', 'OPEN ROOMS'),
+            label: tr('Offene Räume', 'Open rooms'),
             icon: HorizontSymbols.meetingRoom,
             onPressed: () => setState(() => _rooms = true),
           ),
@@ -136,7 +136,7 @@ class _WatchLobbyState extends State<WatchLobby> {
       key: const ValueKey('rooms'),
       children: [
         WatchButton(
-          label: tr('ZURÜCK', 'BACK'),
+          label: tr('Zurück', 'Back'),
           icon: HorizontSymbols.arrowBack,
           onPressed: () => setState(() => _rooms = false),
         ),
@@ -189,10 +189,10 @@ class _WatchLobbyState extends State<WatchLobby> {
               fit: BoxFit.scaleDown,
               child: Text(
                 switch (mode) {
-                  GameMode.solo => tr('EINZELSPIELER', 'SINGLE PLAYER'),
-                  GameMode.multi => tr('MEHRSPIELER', 'MULTIPLAYER'),
-                  GameMode.defense => tr('VERTEIDIGUNG', 'DEFENSE'),
-                  GameMode.flag => tr('FAHNENRAUB', 'CAPTURE THE FLAG'),
+                  GameMode.solo => tr('Einzelspieler', 'Single player'),
+                  GameMode.multi => tr('Mehrspieler', 'Multiplayer'),
+                  GameMode.defense => tr('Verteidigung', 'Defense'),
+                  GameMode.flag => tr('Fahnenraub', 'Capture the flag'),
                 },
                 maxLines: 1,
                 style: GameType.title,
@@ -201,8 +201,8 @@ class _WatchLobbyState extends State<WatchLobby> {
             const SizedBox(height: HzSpace.s8),
             WatchButton(
               label: host
-                  ? tr('GEFECHT STARTEN', 'START BATTLE')
-                  : tr('WARTE AUF GASTGEBER', 'WAITING FOR HOST'),
+                  ? tr('Gefecht starten', 'Start battle')
+                  : tr('Warte auf Gastgeber', 'Waiting for host'),
               icon: HorizontSymbols.flag,
               primary: true,
               onPressed: host && game.liveMatch == null
@@ -217,15 +217,15 @@ class _WatchLobbyState extends State<WatchLobby> {
             ),
             if (game.liveMatch != null)
               WatchButton(
-                label: tr('ZUSEHEN', 'WATCH'),
+                label: tr('Zusehen', 'Watch'),
                 icon: HorizontSymbols.visibility,
                 onPressed: game.spectateLiveMatch,
               ),
-            WatchLabel(tr('FAHRZEUG', 'VEHICLE')),
+            WatchLabel(tr('Fahrzeug', 'Vehicle')),
             _TankPicker(game: game),
             if (host) ...[
               if (mode != GameMode.multi) ...[
-                WatchLabel(tr('SCHWIERIGKEIT', 'DIFFICULTY')),
+                WatchLabel(tr('Schwierigkeit', 'Difficulty')),
                 WatchButton(
                   label: game.botLevel.value.label,
                   icon: HorizontSymbols.tune,
@@ -238,8 +238,8 @@ class _WatchLobbyState extends State<WatchLobby> {
               if (mode == GameMode.multi && !game.net.offline)
                 WatchButton(
                   label: game.publicRoom.value
-                      ? tr('ÖFFENTLICH', 'PUBLIC')
-                      : tr('PRIVAT', 'PRIVATE'),
+                      ? tr('Öffentlich', 'Public')
+                      : tr('Privat', 'Private'),
                   icon: game.publicRoom.value
                       ? HorizontSymbols.public
                       : HorizontSymbols.lock,
@@ -247,17 +247,17 @@ class _WatchLobbyState extends State<WatchLobby> {
                       game.publicRoom.value = !game.publicRoom.value,
                 ),
               WatchButton(
-                label: tr('ZURÜCK', 'BACK'),
+                label: tr('Zurück', 'Back'),
                 icon: HorizontSymbols.arrowBack,
                 onPressed: game.changeMode,
               ),
             ],
             WatchButton(
               label: _closeArmed
-                  ? tr('WIRKLICH?', 'REALLY?')
+                  ? tr('Wirklich?', 'Really?')
                   : (host
-                        ? tr('SCHLIESSEN', 'CLOSE')
-                        : tr('VERLASSEN', 'LEAVE')),
+                        ? tr('Schließen', 'Close')
+                        : tr('Verlassen', 'Leave')),
               icon: _closeArmed
                   ? HorizontSymbols.warningAmber
                   : HorizontSymbols.close,
@@ -304,7 +304,7 @@ class _CallSignButton extends StatelessWidget {
                 maxLength: 16,
                 textAlign: TextAlign.center,
                 decoration: InputDecoration(
-                  labelText: tr('RUFNAME', 'CALL SIGN'),
+                  labelText: tr('Rufname', 'Call sign'),
                   counterText: '',
                 ),
                 onSubmitted: (value) => Navigator.pop(context, value),

@@ -387,7 +387,7 @@ extension TankGameRound on TankGame {
       seed: payload.seed,
       startedAt: payload.startedAt,
       onWave: () =>
-          showNotice(tr('FALLSCHIRMJÄGER IM ANFLUG', 'PARATROOPERS INBOUND')),
+          showNotice(tr('Fallschirmjäger im Anflug', 'Paratroopers inbound')),
       armedSides: activeRound.teamMode,
       // Soldiers keep to the land of the islands map.
       walkable: (point) =>
@@ -580,11 +580,11 @@ extension TankGameRound on TankGame {
     _weather = WeatherLayer(next)..opacity = 0;
     if (phase.value == GamePhase.playing) {
       showNotice(switch ((next.sky == now.sky, next.night)) {
-        (true, true) => tr('DIE NACHT BRICHT HEREIN', 'NIGHT IS FALLING'),
-        (true, false) => tr('DER TAG BRICHT AN', 'DAY IS BREAKING'),
+        (true, true) => tr('Die Nacht bricht herein', 'Night is falling'),
+        (true, false) => tr('Der Tag bricht an', 'Day is breaking'),
         _ => tr(
-          'WETTERUMSCHWUNG: ${next.label.toUpperCase()}',
-          'WEATHER CHANGE: ${next.label.toUpperCase()}',
+          'Wetterumschwung: ${next.label}',
+          'Weather change: ${next.label}',
         ),
       });
     }

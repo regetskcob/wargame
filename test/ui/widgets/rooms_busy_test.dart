@@ -45,9 +45,9 @@ void main() {
       find.textContaining('trägt der Server im Moment nicht'),
       findsOneWidget,
     );
-    expect(find.text('ALLE RÄUME BELEGT'), findsOneWidget);
+    expect(find.text('Alle Räume belegt'), findsOneWidget);
     // Single player stays as it was.
-    expect(find.text('ALLEIN GEGEN CPU'), findsOneWidget);
+    expect(find.text('Allein gegen CPU'), findsOneWidget);
   });
 
   testWidgets('with room in the budget the start page says nothing', (
@@ -59,7 +59,7 @@ void main() {
       find.textContaining('trägt der Server im Moment nicht'),
       findsNothing,
     );
-    expect(find.text('GEFECHT MIT ANDEREN'), findsOneWidget);
+    expect(find.text('Gefecht mit anderen'), findsOneWidget);
   });
 
   testWidgets('a waiting room cannot be joined while the budget is full', (
@@ -71,16 +71,16 @@ void main() {
     ];
     RoomSlots.load.value = GameConfig.realtimeBudget;
     await show(tester, RoomList(game: g));
-    expect(find.text('BELEGT'), findsOneWidget);
+    expect(find.text('Belegt'), findsOneWidget);
     final button = tester.widget<TextButton>(
-      find.ancestor(of: find.text('BELEGT'), matching: find.byType(TextButton)),
+      find.ancestor(of: find.text('Belegt'), matching: find.byType(TextButton)),
     );
     expect(button.onPressed, isNull);
 
     RoomSlots.load.value = 0;
     await tester.pump();
-    expect(find.text('BEITRETEN'), findsWidgets);
-    expect(find.text('BELEGT'), findsNothing);
+    expect(find.text('Beitreten'), findsWidgets);
+    expect(find.text('Belegt'), findsNothing);
   });
 
   testWidgets('a full room says so, whatever the slots', (tester) async {
@@ -95,6 +95,6 @@ void main() {
     ];
     RoomSlots.load.value = 0;
     await show(tester, RoomList(game: g));
-    expect(find.text('VOLL'), findsOneWidget);
+    expect(find.text('Voll'), findsOneWidget);
   });
 }

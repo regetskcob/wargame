@@ -73,8 +73,8 @@ class _RoomScannerState extends State<RoomScanner> {
         backgroundColor: GameColors.bg,
         title: Text(
           widget.pad
-              ? tr('BILDSCHIRM KOPPELN', 'PAIR SCREEN')
-              : tr('RAUM SCANNEN', 'SCAN ROOM'),
+              ? tr('Bildschirm koppeln', 'Pair screen')
+              : tr('Raum scannen', 'Scan room'),
         ),
       ),
       body: Stack(

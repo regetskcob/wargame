@@ -383,10 +383,10 @@ class PlayerTank extends TankBase
       gameRef.fuelNotifier.value = fuel;
     }
     if (fuel <= 0 && before > 0) {
-      gameRef.showNotice(tr('TANK LEER', 'TANK EMPTY'));
+      gameRef.showNotice(tr('Tank leer', 'Tank empty'));
     } else if (fuel <= GameConfig.fuelLowShare && !_warnedFuel) {
       _warnedFuel = true;
-      gameRef.showNotice(tr('TREIBSTOFF KNAPP', 'FUEL LOW'));
+      gameRef.showNotice(tr('Treibstoff knapp', 'Fuel low'));
     }
   }
 
@@ -542,7 +542,7 @@ class PlayerTank extends TankBase
         _fireCooldown = 0.5;
         if (!isBot) {
           AudioService.play('tick', volume: 0.6);
-          gameRef.showNotice(tr('MUNITION LEER', 'AMMO EMPTY'));
+          gameRef.showNotice(tr('Munition leer', 'Ammo empty'));
         }
         return;
       }

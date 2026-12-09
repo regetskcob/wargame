@@ -195,7 +195,7 @@ class SecondPlayer extends ChangeNotifier {
         profiles: _NoProfile(client),
         accounts: AccountService(client),
       )
-      ..myName = tr('SPIELER 2', 'PLAYER 2')
+      ..myName = tr('Spieler 2', 'Player 2')
       ..sharesScreen = true
       // Steered by a controller or a phone, never by touch.
       ..touchMode.value = false;
@@ -232,7 +232,7 @@ class SecondPlayer extends ChangeNotifier {
     final phone = _seats.length > 1 ? _seats[1].phoneName : '';
     // A phone without a call sign only says it is a phone.
     final named = phone.isNotEmpty && phone != 'Handy' && phone != 'Phone';
-    final name = named ? phone : tr('SPIELER 2', 'PLAYER 2');
+    final name = named ? phone : tr('Spieler 2', 'Player 2');
     if (guest.myName != name) {
       guest.myName = name;
       unawaited(guest.pushPresence());

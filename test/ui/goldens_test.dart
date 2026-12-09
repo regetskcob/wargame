@@ -11,7 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:horizont/horizont.dart';
-import 'package:horizont/testing.dart';
+import 'package:spielwerk/testing.dart';
 import 'package:wargame/src/game/components/tank_painter.dart';
 import 'package:wargame/src/game/game_config.dart';
 import 'package:wargame/src/game/game_mode.dart';
@@ -72,7 +72,7 @@ Future<void> _shoot(
 }
 
 void main() {
-  setUpAll(loadHorizontFonts);
+  setUpAll(loadSpielwerkFonts);
   setUp(() => L10n.lang.value = AppLang.de);
 
   // The name and the starter tank are drawn at random; the pictures need
@@ -116,9 +116,9 @@ void main() {
     );
     ChoiceRow<int> row({bool expand = false}) => ChoiceRow<int>(
       options: const [
-        (0, 'LEICHT', null),
-        (1, 'MITTEL', null),
-        (2, 'SCHWER', null),
+        (0, 'Leicht', null),
+        (1, 'Mittel', null),
+        (2, 'Schwer', null),
       ],
       selected: 0,
       expand: expand,
@@ -139,7 +139,7 @@ void main() {
       const Size(390, 180),
       'choice_row_tv',
       prepare: () async {
-        Focus.of(tester.element(find.text('SCHWER').first)).requestFocus();
+        Focus.of(tester.element(find.text('Schwer').first)).requestFocus();
         await tester.pump();
       },
     );
@@ -181,14 +181,14 @@ void main() {
                 spacing: HzSpace.s8,
                 children: [
                   ShopTab.label(
-                    label: 'GESCHÜTZE',
+                    label: 'Geschütze',
                     open: true,
                     style: style,
                     labelStyle: small,
                     onPressed: () {},
                   ),
                   ShopTab.label(
-                    label: 'AUFRÜSTUNG',
+                    label: 'Aufrüstung',
                     open: false,
                     style: style,
                     labelStyle: small,
@@ -221,7 +221,7 @@ void main() {
       const Size(390, 160),
       'shop_tabs_tv',
       prepare: () async {
-        Focus.of(tester.element(find.text('AUFRÜSTUNG').last)).requestFocus();
+        Focus.of(tester.element(find.text('Aufrüstung').last)).requestFocus();
         await tester.pump();
       },
     );

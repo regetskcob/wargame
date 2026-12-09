@@ -1,3 +1,5 @@
+import 'panel.dart';
+
 import 'package:flutter/material.dart';
 import 'package:horizont/horizont.dart';
 
@@ -34,7 +36,7 @@ class PlayerList extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Kennung(
+        SectionMark(
           tr('Besatzungen im Raum', 'Crews in the room'),
           count: members.length,
         ),

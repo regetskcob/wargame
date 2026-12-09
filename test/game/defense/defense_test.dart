@@ -28,7 +28,7 @@ void main() {
     expect(round.isEnemy('td-3-1'), isTrue);
     expect(round.isBot('td-3-1'), isTrue);
     expect(round.isEnemy('a'), isFalse);
-    expect(round.botName('td-3-1'), 'FEIND');
+    expect(round.botName('td-3-1'), 'Feind');
     expect(round.teamMode, isFalse);
   });
 
@@ -172,7 +172,7 @@ void main() {
     expect(round.isEnemy('ally-0-3'), isFalse);
     expect(round.isBot('ally-0-3'), isTrue);
     expect(round.teamOf('ally-0-3'), round.teamOf('a'));
-    expect(round.botName('ally-1-0'), 'KAMERAD 2');
+    expect(round.botName('ally-1-0'), 'Kamerad 2');
     expect(
       RoundState(
         seed: 1,
@@ -217,9 +217,9 @@ void main() {
     expect(round.isFriendlyAir('air-h-3'), isTrue);
     expect(round.isEnemy('air-h-3'), isFalse);
     expect(round.teamOf('air-j-5'), round.teamOf('a'));
-    expect(round.botName('air-h-3'), 'EIGENER HUBSCHRAUBER');
-    expect(round.botName('air-j-5'), 'EIGENER JET');
-    expect(round.botName('td-h-3-1'), 'HUBSCHRAUBER');
+    expect(round.botName('air-h-3'), 'Eigener Hubschrauber');
+    expect(round.botName('air-j-5'), 'Eigener Jet');
+    expect(round.botName('td-h-3-1'), 'Hubschrauber');
   });
 
   test('howitzer and trench come up later in the round', () {
@@ -299,10 +299,10 @@ void main() {
     expect(GameConfig.hqLevelFor(6), 3);
     expect(GameConfig.hqLevelFor(7), 4);
     expect(GameConfig.hqLevelFor(20), 4);
-    expect(GameConfig.hqName(4), 'ZITADELLE');
-    expect(GameConfig.hqName(9), 'ZITADELLE');
+    expect(GameConfig.hqName(4), 'Zitadelle');
+    expect(GameConfig.hqName(9), 'Zitadelle');
     expect(GameConfig.baseMaxHp(3), greaterThan(GameConfig.baseMaxHp(1)));
-    expect(GameConfig.hqName(2), 'KASERNE');
+    expect(GameConfig.hqName(2), 'Kaserne');
     final state = DefensePayload.fromJson(
       const DefensePayload(id: 'a', hp: 1, wave: 2, hq: 3).toJson(),
     );
@@ -342,7 +342,7 @@ void main() {
     );
     expect(round.isAlly('ally-q3-0'), isTrue);
     expect(round.teamOf('ally-q3-0'), round.teamOf('a'));
-    expect(round.botName('ally-q3-0'), 'EIGENE INFANTERIE');
+    expect(round.botName('ally-q3-0'), 'Eigene Infanterie');
     expect(
       DefenseMap.planFor(GameConfig.defenseWaves).squads,
       greaterThan(DefenseMap.planFor(1).squads),

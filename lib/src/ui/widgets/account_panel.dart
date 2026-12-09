@@ -335,8 +335,8 @@ class _AccountPanelState extends State<AccountPanel> {
                           Flexible(
                             child: Text(
                               guest
-                                  ? tr('KONTO: GAST', 'ACCOUNT: GUEST')
-                                  : '${tr('KONTO', 'ACCOUNT')}: ${widget.accounts.email ?? tr('VERKNÜPFT', 'LINKED')}',
+                                  ? tr('Konto: Gast', 'Account: guest')
+                                  : '${tr('Konto', 'Account')}: ${widget.accounts.email ?? tr('Verknüpft', 'Linked')}',
                               style: GameType.label.copyWith(
                                 fontWeight: FontWeight.w600,
                               ),
@@ -352,13 +352,13 @@ class _AccountPanelState extends State<AccountPanel> {
                         TextButton(
                           onPressed: () => setState(() => _open = true),
                           child: Text(
-                            tr('REGISTRIEREN / ANMELDEN', 'REGISTER / SIGN IN'),
+                            tr('Registrieren / anmelden', 'Register / sign in'),
                           ),
                         )
                       else if (!guest)
                         TextButton(
                           onPressed: _busy ? null : _signOut,
-                          child: Text(tr('ABMELDEN', 'SIGN OUT')),
+                          child: Text(tr('Abmelden', 'Sign out')),
                         ),
                     ],
                   ),
@@ -410,8 +410,8 @@ class _AccountPanelState extends State<AccountPanel> {
         const SizedBox(height: HzSpace.s16),
         ChoiceRow<bool>(
           options: [
-            (true, tr('ANMELDEN', 'SIGN IN'), null),
-            (false, tr('REGISTRIEREN', 'REGISTER'), null),
+            (true, tr('Anmelden', 'Sign in'), null),
+            (false, tr('Registrieren', 'Register'), null),
           ],
           selected: _signIn,
           onSelected: (v) => _switchTo(signIn: v ?? _signIn),
@@ -512,9 +512,9 @@ class _AccountPanelState extends State<AccountPanel> {
             FilledButton(
               onPressed: _busy ? null : _sendMail,
               child: Text(switch ((_signIn, fresh)) {
-                (true, _) => tr('ANMELDELINK SENDEN', 'SEND SIGN-IN LINK'),
-                (false, true) => tr('KONTO ANLEGEN', 'CREATE ACCOUNT'),
-                (false, false) => tr('REGISTRIEREN', 'REGISTER'),
+                (true, _) => tr('Anmeldelink senden', 'Send sign-in link'),
+                (false, true) => tr('Konto anlegen', 'Create account'),
+                (false, false) => tr('Registrieren', 'Register'),
               }),
             ),
             for (final (provider, label) in widget.accounts.providers.value)
@@ -560,11 +560,11 @@ class _AccountPanelState extends State<AccountPanel> {
           children: [
             FilledButton(
               onPressed: _busy ? null : _verify,
-              child: Text(tr('BESTÄTIGEN', 'CONFIRM')),
+              child: Text(tr('Bestätigen', 'Confirm')),
             ),
             TextButton(
               onPressed: () => setState(() => _step = _Step.idle),
-              child: Text(tr('ZURÜCK', 'BACK')),
+              child: Text(tr('Zurück', 'Back')),
             ),
           ],
         ),

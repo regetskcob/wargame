@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:horizont/horizont.dart';
+import 'package:spielwerk/spielwerk.dart';
 
 import '../game/tank_game.dart';
 import '../l10n/l10n.dart';
@@ -33,27 +34,12 @@ class TvControllers extends StatelessWidget {
                 TvInput.instance.count,
                 PadScreen.instance.phones,
               ]),
-              builder: (context, _) => Wrap(
-                spacing: HzSpace.s8,
-                runSpacing: HzSpace.s8,
-                children: [
-                  for (final (i, pad) in TvInput.instance.pads.indexed)
-                    _Chip(
-                      icon: pad.kind == TvPadKind.remote
-                          ? HorizontSymbols.settingsRemote
-                          : HorizontSymbols.sportsEsports,
-                      label:
-                          '${i + 1} · '
-                          '${pad.kind == TvPadKind.remote ? remoteName : 'Controller'}',
-                    ),
-                  for (final (_, name) in PadScreen.instance.phones.value)
-                    _Chip(
-                      icon: HorizontSymbols.smartphone,
-                      label: name.isEmpty ? tr('Handy', 'Phone') : name,
-                    ),
-                  if (TvInput.instance.pads.isEmpty &&
-                      PadScreen.instance.phones.value.isEmpty)
-                    Text(
+              // Who steers, as the row of places every game on Spielwerk
+              // shows at a shared screen.
+              builder: (context, _) =>
+                  TvInput.instance.pads.isEmpty &&
+                      PadScreen.instance.phones.value.isEmpty
+                  ? Text(
                       onAppleTv
                           ? tr(
                               'Kein Controller verbunden. Die Siri Remote '
@@ -70,47 +56,32 @@ class TvControllers extends StatelessWidget {
                       style: GameType.callout.copyWith(
                         color: GameColors.textMuted,
                       ),
+                    )
+                  : Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: SwSeats(
+                        strings: swStrings,
+                        seats: [
+                          for (final (i, pad) in TvInput.instance.pads.indexed)
+                            SwSeat(
+                              label: '${i + 1}',
+                              player: pad.kind == TvPadKind.remote
+                                  ? remoteName
+                                  : 'Controller',
+                            ),
+                          for (final (_, name)
+                              in PadScreen.instance.phones.value)
+                            SwSeat(
+                              label: tr('Handy', 'Phone'),
+                              player: name.isEmpty ? swStrings.connected : name,
+                            ),
+                        ],
+                      ),
                     ),
-                ],
-              ),
             ),
             const PadBusyNotice(),
             const SizedBox(height: HzSpace.s16),
             ControllerSection(game: game),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Chip extends StatelessWidget {
-  const _Chip({required this.icon, required this.label});
-
-  final IconData icon;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: ShapeDecoration(
-        color: GameColors.panel,
-        shape: GameShapes.chip(),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: HzSpace.s12,
-          vertical: HzSpace.s8,
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: HzIconSize.row, color: GameColors.textMuted),
-            const SizedBox(width: HzSpace.s8),
-            Text(
-              label,
-              style: GameType.label.copyWith(fontWeight: FontWeight.w600),
-            ),
           ],
         ),
       ),

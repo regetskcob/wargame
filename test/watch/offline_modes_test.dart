@@ -14,7 +14,7 @@ void main() {
     test(
       'the watch plays ${mode.name} alone, without a room channel',
       () async {
-        final net = NetService(myId: 'me', room: 'WATCH', offline: true);
+        final net = NetService(myId: 'me', room: 'Watch', offline: true);
         final game = await loadedGame(net: net);
         game.chooseMode(mode);
         expect(game.canStart, isTrue);

@@ -99,7 +99,7 @@ class RoundState {
   bool isBot(String id) =>
       bots.containsKey(id) || isEnemy(id) || isAlly(id) || isFriendlyAir(id);
 
-  /// "CPU-3" for the bot called `cpu-3` and "KAMERAD 2" for the comrade in
+  /// "CPU-3" for the bot called `cpu-3` and "Kamerad 2" for the comrade in
   /// slot 1. Enemies of the defense are named after what they are:
   /// `td-h-…` a helicopter, `td-j-…` a jet, `td-d-…` a drone, `td-i-…` a
   /// squad on foot and every other one a tank.
@@ -107,24 +107,24 @@ class RoundState {
     final parts = id.split('-');
     if (isFriendlyAir(id)) {
       return parts[1] == 'j'
-          ? tr('EIGENER JET', 'OWN JET')
-          : tr('EIGENER HUBSCHRAUBER', 'OWN HELICOPTER');
+          ? tr('Eigener Jet', 'Own jet')
+          : tr('Eigener Hubschrauber', 'Own helicopter');
     }
     if (isAlly(id) && parts[1].startsWith('q')) {
-      return tr('EIGENE INFANTERIE', 'OWN INFANTRY');
+      return tr('Eigene Infanterie', 'Own infantry');
     }
     if (isAlly(id)) {
-      return '${tr('KAMERAD', 'COMRADE')} ${(int.tryParse(parts[1]) ?? 0) + 1}';
+      return '${tr('Kamerad', 'Comrade')} ${(int.tryParse(parts[1]) ?? 0) + 1}';
     }
     if (!isEnemy(id)) {
       return 'CPU-${parts.last}';
     }
     return switch (parts[1]) {
-      'h' => tr('HUBSCHRAUBER', 'HELICOPTER'),
-      'j' => tr('KAMPFJET', 'FIGHTER JET'),
-      'd' => tr('FEINDDROHNE', 'ENEMY DRONE'),
-      'i' => tr('INFANTERIE', 'INFANTRY'),
-      _ => tr('FEIND', 'ENEMY'),
+      'h' => tr('Hubschrauber', 'Helicopter'),
+      'j' => tr('Kampfjet', 'Fighter jet'),
+      'd' => tr('Feinddrohne', 'Enemy drone'),
+      'i' => tr('Infanterie', 'Infantry'),
+      _ => tr('Feind', 'Enemy'),
     };
   }
 

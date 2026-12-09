@@ -133,8 +133,8 @@ extension TankGameSupply on TankGame {
     _depotHinted = true;
     showNotice(
       depot.kind == DepotKind.fuel
-          ? tr('ANHALTEN ZUM TANKEN', 'STOP TO REFUEL')
-          : tr('ANHALTEN ZUM NACHLADEN', 'STOP TO RELOAD'),
+          ? tr('Anhalten zum Tanken', 'Stop to refuel')
+          : tr('Anhalten zum Nachladen', 'Stop to reload'),
     );
   }
 
@@ -206,7 +206,7 @@ extension TankGameSupply on TankGame {
       ),
     ]);
     showNotice(
-      tr('${depot.kind.label} ZERSTÖRT', '${depot.kind.label} DESTROYED'),
+      tr('${depot.kind.label} zerstört', '${depot.kind.label} destroyed'),
     );
     if (replaying.value) {
       return;

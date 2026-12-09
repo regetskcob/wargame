@@ -30,7 +30,11 @@ dependencies:
     git:
       url: https://github.com/regetskcob/horizont.git
       path: flutter
-      ref: v0.16.0
+      ref: v0.26.2
+  # The games' design system on top of Horizont; both on the same Horizont
+  # tag. A sibling folder until the repository is published, then a Git tag.
+  spielwerk:
+    path: ../spielwerk
   http: ^1.6.0
   in_app_purchase: ^3.3.1
   path_provider: ^2.1.5

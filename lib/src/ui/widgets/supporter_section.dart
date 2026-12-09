@@ -51,7 +51,7 @@ class SupporterSection extends StatelessWidget {
             else
               OutlinedButton(
                 onPressed: busy ? null : () => unawaited(shop.restore()),
-                child: Text(tr('KÄUFE WIEDERHERSTELLEN', 'RESTORE PURCHASES')),
+                child: Text(tr('Käufe wiederherstellen', 'Restore purchases')),
               ),
             if (shop.message.value case final message?) ...[
               const SizedBox(height: HzSpace.s8),
@@ -90,7 +90,7 @@ class SupporterSection extends StatelessWidget {
                   size: HzIconSize.row,
                 ),
                 const SizedBox(width: HzSpace.s8),
-                Kennung(product.title),
+                SectionMark(product.title),
               ],
             ),
             const SizedBox(height: HzSpace.s8),
@@ -118,7 +118,7 @@ class SupporterSection extends StatelessWidget {
                     ? null
                     : () => unawaited(shop.buy(product)),
                 child: Text(
-                  tr('FÜR ${offer.price} KAUFEN', 'BUY FOR ${offer.price}'),
+                  tr('Für ${offer.price} kaufen', 'Buy for ${offer.price}'),
                 ),
               ),
             ],

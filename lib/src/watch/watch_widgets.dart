@@ -1,3 +1,5 @@
+import '../ui/widgets/panel.dart';
+
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -138,7 +140,7 @@ class WatchLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(top: HzSpace.s4, bottom: HzSpace.s8),
-    child: Kennung(text),
+    child: SectionMark(text),
   );
 }
 

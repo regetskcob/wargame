@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:horizont/horizont.dart';
+import 'package:spielwerk/spielwerk.dart';
 
 import '../theme.dart';
 
-/// The shapes of every box in the game, Horizont's soft style: no bevels, no
-/// shadows, one quiet hairline in `line`. A free-standing card or plate takes
-/// the card radius (`HzSoft.card`, 14), whatever stands in a row with buttons
-/// and fields (a slot, a chip, a plate inside a panel) takes their radius
+/// The shapes of every box in the game: no bevels, one quiet hairline in
+/// `line`. A free-standing card or plate takes the card radius of Spielwerk
+/// (`SwRadius.plate`, 20), whatever stands in a row with buttons and fields
+/// (a slot, a chip, a plate inside a panel) takes their radius
 /// (`HzSoft.control`, 8).
 class GameShapes {
   static RoundedRectangleBorder card({
     Color? edge,
     double width = HzLine.hairline,
   }) => RoundedRectangleBorder(
-    borderRadius: BorderRadius.circular(HzSoft.card),
+    borderRadius: BorderRadius.circular(SwRadius.plate),
     side: BorderSide(color: edge ?? GameColors.line, width: width),
   );
 
@@ -58,8 +59,9 @@ class Plate extends StatelessWidget {
   }
 }
 
-/// The plate of every HUD element and floating menu: the surface, a little
-/// see-through over the round, with the one outline.
+/// The plate of every HUD element and floating menu: Spielwerk's floating
+/// plate, a little see-through over the round, with the one outline and the
+/// shadow that lifts it off the ground.
 class Panel extends StatelessWidget {
   const Panel({
     required this.child,
@@ -75,9 +77,48 @@ class Panel extends StatelessWidget {
     return DecoratedBox(
       decoration: ShapeDecoration(
         color: GameColors.panel,
-        shape: GameShapes.card(),
+        shape: GameShapes.card(edge: GameColors.panelEdge),
+        shadows: spielwerk.lift,
       ),
       child: Padding(padding: padding, child: child),
+    );
+  }
+}
+
+/// A small heading that names a section or a situation, written as it
+/// stands. Takes the place of Horizont's `Kennung`, which sets its text in
+/// capitals: the game avoids capitals, they read as shouting on a screen
+/// full of short labels.
+class SectionMark extends StatelessWidget {
+  const SectionMark(
+    this.text, {
+    this.count,
+    this.oneLine = false,
+    this.color,
+    super.key,
+  });
+
+  final String text;
+
+  /// An optional count after the term.
+  final int? count;
+
+  /// Whether the term is cut to one line.
+  final bool oneLine;
+
+  /// Overrides the muted text colour.
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = color == null
+        ? GameType.kennung
+        : GameType.kennung.copyWith(color: color);
+    return Text(
+      count == null ? text : '$text$horizontMetaSeparator$count',
+      style: style,
+      maxLines: oneLine ? 1 : null,
+      overflow: oneLine ? TextOverflow.ellipsis : null,
     );
   }
 }

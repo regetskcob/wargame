@@ -91,7 +91,7 @@ TvPadKind get tvPadForTutorial =>
 
 List<TutorialStep> get _gamepad => [
   TutorialStep(
-    title: tr('FAHREN', 'DRIVE'),
+    title: tr('Fahren', 'Drive'),
     icon: HorizontSymbols.sportsEsports,
     scene: DemoScene.drive,
     text: tr(
@@ -102,7 +102,7 @@ List<TutorialStep> get _gamepad => [
     ),
   ),
   TutorialStep(
-    title: tr('ZIELEN', 'AIM'),
+    title: tr('Zielen', 'Aim'),
     icon: HorizontSymbols.trackChanges,
     scene: DemoScene.aim,
     text: tr(
@@ -114,7 +114,7 @@ List<TutorialStep> get _gamepad => [
     ),
   ),
   TutorialStep(
-    title: tr('FEUERN', 'FIRE'),
+    title: tr('Feuern', 'Fire'),
     icon: HorizontSymbols.localFireDepartment,
     scene: DemoScene.fire,
     text: tr(
@@ -125,7 +125,7 @@ List<TutorialStep> get _gamepad => [
     ),
   ),
   TutorialStep(
-    title: tr('INVENTAR', 'INVENTORY'),
+    title: tr('Inventar', 'Inventory'),
     icon: HorizontSymbols.inventory2,
     scene: DemoScene.inventory,
     text: tr(
@@ -138,7 +138,7 @@ List<TutorialStep> get _gamepad => [
     ),
   ),
   TutorialStep(
-    title: tr('SPEZIALWAFFE', 'SPECIAL WEAPON'),
+    title: tr('Spezialwaffe', 'Special weapon'),
     icon: HorizontSymbols.sportsBaseball,
     scene: DemoScene.special,
     text: tr(
@@ -147,7 +147,7 @@ List<TutorialStep> get _gamepad => [
     ),
   ),
   TutorialStep(
-    title: tr('VERTEIDIGUNG', 'DEFENSE'),
+    title: tr('Verteidigung', 'Defense'),
     icon: HorizontSymbols.shield,
     scene: DemoScene.defense,
     text: tr(
@@ -168,7 +168,7 @@ String get _playEn => onAppleTv ? 'play/pause' : 'play/pause (or menu)';
 
 List<TutorialStep> get _remote => [
   TutorialStep(
-    title: tr('FAHREN', 'DRIVE'),
+    title: tr('Fahren', 'Drive'),
     icon: HorizontSymbols.settingsRemote,
     scene: DemoScene.drive,
     text: onAppleTv
@@ -189,7 +189,7 @@ List<TutorialStep> get _remote => [
           ),
   ),
   TutorialStep(
-    title: tr('ZIELEN', 'AIM'),
+    title: tr('Zielen', 'Aim'),
     icon: HorizontSymbols.trackChanges,
     scene: DemoScene.aim,
     text: tr(
@@ -200,7 +200,7 @@ List<TutorialStep> get _remote => [
     ),
   ),
   TutorialStep(
-    title: tr('FEUERN', 'FIRE'),
+    title: tr('Feuern', 'Fire'),
     icon: HorizontSymbols.localFireDepartment,
     scene: DemoScene.fire,
     text: onAppleTv
@@ -220,7 +220,7 @@ List<TutorialStep> get _remote => [
           ),
   ),
   TutorialStep(
-    title: tr('INVENTAR', 'INVENTORY'),
+    title: tr('Inventar', 'Inventory'),
     icon: HorizontSymbols.inventory2,
     scene: DemoScene.inventory,
     text: tr(
@@ -231,7 +231,7 @@ List<TutorialStep> get _remote => [
     ),
   ),
   TutorialStep(
-    title: tr('SPEZIALWAFFE', 'SPECIAL WEAPON'),
+    title: tr('Spezialwaffe', 'Special weapon'),
     icon: HorizontSymbols.sportsBaseball,
     scene: DemoScene.special,
     text: tr(
@@ -242,7 +242,7 @@ List<TutorialStep> get _remote => [
     ),
   ),
   TutorialStep(
-    title: tr('VERTEIDIGUNG', 'DEFENSE'),
+    title: tr('Verteidigung', 'Defense'),
     icon: HorizontSymbols.shield,
     scene: DemoScene.defense,
     text: tr(
@@ -258,7 +258,7 @@ List<TutorialStep> get _remote => [
 
 List<TutorialStep> get _touch => [
   TutorialStep(
-    title: tr('FAHREN', 'DRIVE'),
+    title: tr('Fahren', 'Drive'),
     icon: HorizontSymbols.openWith,
     scene: DemoScene.drive,
     text: tr(
@@ -271,7 +271,7 @@ List<TutorialStep> get _touch => [
     ),
   ),
   TutorialStep(
-    title: tr('ZIELEN', 'AIM'),
+    title: tr('Zielen', 'Aim'),
     icon: HorizontSymbols.trackChanges,
     scene: DemoScene.aim,
     text: tr(
@@ -282,7 +282,7 @@ List<TutorialStep> get _touch => [
     ),
   ),
   TutorialStep(
-    title: tr('FEUERN', 'FIRE'),
+    title: tr('Feuern', 'Fire'),
     icon: HorizontSymbols.localFireDepartment,
     scene: DemoScene.fire,
     text: tr(
@@ -294,20 +294,20 @@ List<TutorialStep> get _touch => [
     ),
   ),
   TutorialStep(
-    title: tr('ZIELHILFE', 'AIM ASSIST'),
+    title: tr('Zielhilfe', 'Aim assist'),
     icon: HorizontSymbols.gpsFixed,
     scene: DemoScene.assist,
     text: tr(
       'Ruht der rechte Daumen, dreht die Zielhilfe den Turm auf den '
           'nächsten Gegner in Reichweite und feuert, auf jeder Stufe. Der '
-          'Knopf ZIELHILFE über dem Stick schaltet sie aus und wieder an.',
+          'Knopf „Zielhilfe“ über dem Stick schaltet sie aus und wieder an.',
       'While the right thumb rests, the aim assist turns the turret to the '
-          'nearest enemy in range and fires, on every level. The AIM ASSIST '
+          'nearest enemy in range and fires, on every level. The “Aim assist” '
           'button above the stick switches it off and on again.',
     ),
   ),
   TutorialStep(
-    title: tr('INVENTAR', 'INVENTORY'),
+    title: tr('Inventar', 'Inventory'),
     icon: HorizontSymbols.inventory2,
     scene: DemoScene.inventory,
     text: tr(
@@ -318,7 +318,7 @@ List<TutorialStep> get _touch => [
     ),
   ),
   TutorialStep(
-    title: tr('SPEZIALWAFFE', 'SPECIAL WEAPON'),
+    title: tr('Spezialwaffe', 'Special weapon'),
     icon: HorizontSymbols.sportsBaseball,
     scene: DemoScene.special,
     text: tr(
@@ -331,7 +331,7 @@ List<TutorialStep> get _touch => [
     ),
   ),
   TutorialStep(
-    title: tr('VERTEIDIGUNG', 'DEFENSE'),
+    title: tr('Verteidigung', 'Defense'),
     icon: HorizontSymbols.shield,
     scene: DemoScene.defense,
     text: tr(
@@ -349,7 +349,7 @@ List<TutorialStep> get _touch => [
 /// and a pinch fires. Inventory and defense work as on a tablet.
 List<TutorialStep> get _vision => [
   TutorialStep(
-    title: tr('FAHREN', 'DRIVE'),
+    title: tr('Fahren', 'Drive'),
     icon: HorizontSymbols.openWith,
     scene: DemoScene.drive,
     text: tr(
@@ -361,7 +361,7 @@ List<TutorialStep> get _vision => [
     ),
   ),
   TutorialStep(
-    title: tr('ZIELEN', 'AIM'),
+    title: tr('Zielen', 'Aim'),
     icon: HorizontSymbols.visibility,
     scene: DemoScene.aim,
     text: tr(
@@ -372,7 +372,7 @@ List<TutorialStep> get _vision => [
     ),
   ),
   TutorialStep(
-    title: tr('FEUERN', 'FIRE'),
+    title: tr('Feuern', 'Fire'),
     icon: HorizontSymbols.localFireDepartment,
     scene: DemoScene.fire,
     text: tr(
@@ -385,21 +385,21 @@ List<TutorialStep> get _vision => [
     ),
   ),
   TutorialStep(
-    title: tr('ZIELHILFE', 'AIM ASSIST'),
+    title: tr('Zielhilfe', 'Aim assist'),
     icon: HorizontSymbols.gpsFixed,
     scene: DemoScene.assist,
     text: tr(
       'Solange du die Finger nicht zusammenführst, dreht die Zielhilfe den '
-          'Turm auf den nächsten Gegner in Reichweite und feuert. Der Knopf ZIELHILFE unten rechts schaltet '
+          'Turm auf den nächsten Gegner in Reichweite und feuert. Der Knopf „Zielhilfe“ unten rechts schaltet '
           'sie aus und wieder an.',
       'Without a pinch the aim assist turns the turret to the nearest enemy '
-          'in range and fires. The AIM ASSIST button at the lower right '
+          'in range and fires. The “Aim assist” button at the lower right '
           'switches it off and on again.',
     ),
   ),
   ..._touch.skip(4).take(1),
   TutorialStep(
-    title: tr('SPEZIALWAFFE', 'SPECIAL WEAPON'),
+    title: tr('Spezialwaffe', 'Special weapon'),
     icon: HorizontSymbols.sportsBaseball,
     scene: DemoScene.special,
     text: tr(
@@ -416,7 +416,7 @@ List<TutorialStep> get _vision => [
 
 List<TutorialStep> get _desktop => [
   TutorialStep(
-    title: tr('FAHREN', 'DRIVE'),
+    title: tr('Fahren', 'Drive'),
     icon: HorizontSymbols.keyboard,
     scene: DemoScene.drive,
     text: tr(
@@ -427,7 +427,7 @@ List<TutorialStep> get _desktop => [
     ),
   ),
   TutorialStep(
-    title: tr('ZIELEN', 'AIM'),
+    title: tr('Zielen', 'Aim'),
     icon: HorizontSymbols.mouse,
     scene: DemoScene.aim,
     text: tr(
@@ -438,7 +438,7 @@ List<TutorialStep> get _desktop => [
     ),
   ),
   TutorialStep(
-    title: tr('FEUERN', 'FIRE'),
+    title: tr('Feuern', 'Fire'),
     icon: HorizontSymbols.localFireDepartment,
     scene: DemoScene.fire,
     text: tr(
@@ -449,7 +449,7 @@ List<TutorialStep> get _desktop => [
     ),
   ),
   TutorialStep(
-    title: tr('INVENTAR', 'INVENTORY'),
+    title: tr('Inventar', 'Inventory'),
     icon: HorizontSymbols.inventory2,
     scene: DemoScene.inventory,
     text: tr(
@@ -462,7 +462,7 @@ List<TutorialStep> get _desktop => [
     ),
   ),
   TutorialStep(
-    title: tr('SPEZIALWAFFE', 'SPECIAL WEAPON'),
+    title: tr('Spezialwaffe', 'Special weapon'),
     icon: HorizontSymbols.sportsBaseball,
     scene: DemoScene.special,
     text: tr(
@@ -473,7 +473,7 @@ List<TutorialStep> get _desktop => [
     ),
   ),
   TutorialStep(
-    title: tr('VERTEIDIGUNG', 'DEFENSE'),
+    title: tr('Verteidigung', 'Defense'),
     icon: HorizontSymbols.shield,
     scene: DemoScene.defense,
     text: tr(
@@ -487,7 +487,7 @@ List<TutorialStep> get _desktop => [
 
 List<TutorialStep> get _tour => [
   TutorialStep(
-    title: tr('VIER WEGE ZU SPIELEN', 'FOUR WAYS TO PLAY'),
+    title: tr('Vier Wege zu spielen', 'Four ways to play'),
     icon: HorizontSymbols.flag,
     text: tr(
       'Allein gegen CPU-Panzer, mit anderen per Link, Code oder Raumliste, '
@@ -500,20 +500,20 @@ List<TutorialStep> get _tour => [
     chips: [
       TutorialChip(
         HorizontSymbols.person,
-        tr('EINZELSPIELER', 'SINGLE PLAYER'),
+        tr('Einzelspieler', 'Single player'),
       ),
-      TutorialChip(HorizontSymbols.groups, tr('MEHRSPIELER', 'MULTIPLAYER')),
+      TutorialChip(HorizontSymbols.groups, tr('Mehrspieler', 'Multiplayer')),
       TutorialChip(
         HorizontSymbols.compareArrows,
-        tr('FAHNENRAUB', 'CAPTURE THE FLAG'),
+        tr('Fahnenraub', 'Capture the flag'),
       ),
-      TutorialChip(HorizontSymbols.shield, tr('VERTEIDIGUNG', 'DEFENSE')),
+      TutorialChip(HorizontSymbols.shield, tr('Verteidigung', 'Defense')),
     ],
   ),
   TutorialStep(
     title: tr(
-      '${_count(TankType.values.length)} FAHRZEUGE',
-      '${_countEn(TankType.values.length)} VEHICLES',
+      '${_count(TankType.values.length)} Fahrzeuge',
+      '${_countEn(TankType.values.length)} vehicles',
     ),
     icon: HorizontSymbols.directionsCar,
     scene: DemoScene.vehicles,
@@ -525,7 +525,7 @@ List<TutorialStep> get _tour => [
     ),
   ),
   TutorialStep(
-    title: tr('KISTEN', 'CRATES'),
+    title: tr('Kisten', 'Crates'),
     icon: HorizontSymbols.allInbox,
     text: tr(
       'Im Feld liegen Kisten mit Hilfe für den Notfall.',
@@ -537,7 +537,7 @@ List<TutorialStep> get _tour => [
     ],
   ),
   TutorialStep(
-    title: 'GEMS',
+    title: 'Gems',
     icon: HorizontSymbols.diamond,
     text: tr(
       'Gems bringen Munition, Treibstoff und Spezialwaffen, bis hin zu '
@@ -551,7 +551,7 @@ List<TutorialStep> get _tour => [
     ],
   ),
   TutorialStep(
-    title: tr('NACHSCHUB', 'SUPPLIES'),
+    title: tr('Nachschub', 'Supplies'),
     icon: HorizontSymbols.localGasStation,
     text: tr(
       'Ab Mittel stehen Tankstellen und Munitionsdepots auf der Karte. '
@@ -577,7 +577,7 @@ List<TutorialStep> get _tour => [
     ],
   ),
   TutorialStep(
-    title: tr('GELÄNDE UND WETTER', 'TERRAIN AND WEATHER'),
+    title: tr('Gelände und Wetter', 'Terrain and weather'),
     icon: HorizontSymbols.terrain,
     text: tr(
       'Sechs Gelände, auf denen Tag und Nacht sich abwechseln, mit Regen, '
@@ -592,25 +592,19 @@ List<TutorialStep> get _tour => [
           'trees can be shot to pieces.',
     ),
     chips: [
-      TutorialChip(HorizontSymbols.park, MapTheme.forest.name.toUpperCase()),
-      TutorialChip(HorizontSymbols.wbSunny, MapTheme.desert.name.toUpperCase()),
-      TutorialChip(HorizontSymbols.acUnit, MapTheme.winter.name.toUpperCase()),
-      TutorialChip(
-        HorizontSymbols.locationCity,
-        MapTheme.city.name.toUpperCase(),
-      ),
-      TutorialChip(
-        HorizontSymbols.terrain,
-        MapTheme.mountainForest.name.toUpperCase(),
-      ),
-      TutorialChip(HorizontSymbols.waves, MapTheme.isles.name.toUpperCase()),
-      TutorialChip(HorizontSymbols.waterDrop, tr('REGEN', 'RAIN')),
-      TutorialChip(HorizontSymbols.blurOn, tr('NEBEL', 'FOG')),
-      TutorialChip(HorizontSymbols.nightlightRound, tr('NACHT', 'NIGHT')),
+      TutorialChip(HorizontSymbols.park, MapTheme.forest.name),
+      TutorialChip(HorizontSymbols.wbSunny, MapTheme.desert.name),
+      TutorialChip(HorizontSymbols.acUnit, MapTheme.winter.name),
+      TutorialChip(HorizontSymbols.locationCity, MapTheme.city.name),
+      TutorialChip(HorizontSymbols.terrain, MapTheme.mountainForest.name),
+      TutorialChip(HorizontSymbols.waves, MapTheme.isles.name),
+      TutorialChip(HorizontSymbols.waterDrop, tr('Regen', 'Rain')),
+      TutorialChip(HorizontSymbols.blurOn, tr('Nebel', 'Fog')),
+      TutorialChip(HorizontSymbols.nightlightRound, tr('Nacht', 'Night')),
     ],
   ),
   TutorialStep(
-    title: tr('DREI SCHWIERIGKEITEN', 'THREE DIFFICULTIES'),
+    title: tr('Drei Schwierigkeiten', 'Three difficulties'),
     icon: HorizontSymbols.signalCellularAlt,
     text: tr(
       'Leicht: flaches Land, Treibstoff und Munition gehen nie aus. '
@@ -634,7 +628,7 @@ List<TutorialStep> get _tour => [
     ],
   ),
   TutorialStep(
-    title: tr('STÜTZPUNKT HALTEN', 'HOLD THE BASE'),
+    title: tr('Stützpunkt halten', 'Hold the base'),
     icon: HorizontSymbols.fort,
     text: tr(
       'Geschütze, Gräben und Upgrades für den Panzer. Hält der Stützpunkt '
@@ -650,11 +644,11 @@ List<TutorialStep> get _tour => [
     chips: [
       for (final kind in TowerKind.values)
         TutorialChip(_towerIcon(kind), kind.label),
-      TutorialChip(HorizontSymbols.upgrade, tr('AUFRÜSTUNG', 'UPGRADES')),
+      TutorialChip(HorizontSymbols.upgrade, tr('Aufrüstung', 'Upgrades')),
     ],
   ),
   TutorialStep(
-    title: tr('NACH DER RUNDE', 'AFTER THE ROUND'),
+    title: tr('Nach der Runde', 'After the round'),
     icon: HorizontSymbols.emojiEvents,
     text: tr(
       'Ein neues Spiel auf Knopfdruck, die letzte Runde als Wiederholung, dazu '
@@ -663,20 +657,20 @@ List<TutorialStep> get _tour => [
           'ranks, rating, badges and leaderboards.',
     ),
     chips: [
-      TutorialChip(HorizontSymbols.replay, tr('NEUES SPIEL', 'NEW GAME')),
-      TutorialChip(HorizontSymbols.movie, tr('WIEDERHOLUNG', 'REPLAY')),
-      TutorialChip(HorizontSymbols.militaryTech, tr('RÄNGE', 'RANKS')),
-      TutorialChip(HorizontSymbols.workspacePremium, tr('ABZEICHEN', 'BADGES')),
+      TutorialChip(HorizontSymbols.replay, tr('Neues Spiel', 'New game')),
+      TutorialChip(HorizontSymbols.movie, tr('Wiederholung', 'Replay')),
+      TutorialChip(HorizontSymbols.militaryTech, tr('Ränge', 'Ranks')),
+      TutorialChip(HorizontSymbols.workspacePremium, tr('Abzeichen', 'Badges')),
       TutorialChip(
         HorizontSymbols.leaderboard,
-        tr('BESTENLISTE', 'LEADERBOARD'),
+        tr('Bestenliste', 'Leaderboard'),
       ),
     ],
   ),
 ];
 
 TutorialStep get _ready => TutorialStep(
-  title: tr('BEREIT, KOMMANDANT', 'READY, COMMANDER'),
+  title: tr('Bereit, Kommandant', 'Ready, commander'),
   icon: HorizontSymbols.militaryTech,
   scene: DemoScene.ready,
   text: tr(
@@ -698,17 +692,17 @@ IconData _towerIcon(TowerKind kind) => switch (kind) {
 
 /// Small numbers spelled out, as on the cards.
 String _count(int n) => switch (n) {
-  7 => 'SIEBEN',
-  8 => 'ACHT',
-  9 => 'NEUN',
-  10 => 'ZEHN',
+  7 => 'Sieben',
+  8 => 'Acht',
+  9 => 'Neun',
+  10 => 'Zehn',
   _ => '$n',
 };
 
 String _countEn(int n) => switch (n) {
-  7 => 'SEVEN',
-  8 => 'EIGHT',
-  9 => 'NINE',
-  10 => 'TEN',
+  7 => 'Seven',
+  8 => 'Eight',
+  9 => 'Nine',
+  10 => 'Ten',
   _ => '$n',
 };

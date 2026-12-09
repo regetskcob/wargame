@@ -17,8 +17,8 @@ enum DepotKind {
   ammo;
 
   String get label => switch (this) {
-    DepotKind.fuel => tr('TANKSTELLE', 'FUEL STATION'),
-    DepotKind.ammo => tr('MUNITIONSDEPOT', 'AMMO DEPOT'),
+    DepotKind.fuel => tr('Tankstelle', 'Fuel station'),
+    DepotKind.ammo => tr('Munitionsdepot', 'Ammo depot'),
   };
 
   Color get color => switch (this) {

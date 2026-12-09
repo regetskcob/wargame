@@ -40,12 +40,12 @@ void main() {
                 ),
               ),
             ),
-            child: const Text('KONTO'),
+            child: const Text('Konto'),
           ),
         ),
       ),
     );
-    await tester.tap(find.text('KONTO'));
+    await tester.tap(find.text('Konto'));
     await tester.pumpAndSettle();
     expect(find.byType(AccountPanel), findsOneWidget);
   }
@@ -55,7 +55,7 @@ void main() {
     final accounts = FakeAccounts();
     await open(tester, accounts);
 
-    await tester.tap(find.text('ABMELDEN'));
+    await tester.tap(find.text('Abmelden'));
     await tester.pumpAndSettle();
 
     expect(accounts.signOuts, 1);
@@ -74,7 +74,7 @@ void main() {
     final accounts = FakeAccounts(fails: true);
     await open(tester, accounts);
 
-    await tester.tap(find.text('ABMELDEN'));
+    await tester.tap(find.text('Abmelden'));
     await tester.pumpAndSettle();
 
     expect(find.byType(AccountPanel), findsOneWidget);

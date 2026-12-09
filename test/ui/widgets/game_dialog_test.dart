@@ -18,16 +18,16 @@ void main() {
               answer = await showGameDialog<bool>(
                 context: context,
                 builder: (context) => AlertDialog.adaptive(
-                  title: const Text('KONTO LÖSCHEN?'),
+                  title: const Text('Konto löschen?'),
                   actions: [
                     horizontDialogAction(
                       context,
-                      label: 'ABBRECHEN',
+                      label: 'Abbrechen',
                       onPressed: () => Navigator.of(context).pop(false),
                     ),
                     horizontDialogAction(
                       context,
-                      label: 'LÖSCHEN',
+                      label: 'Löschen',
                       primary: true,
                       destructive: true,
                       onPressed: () => Navigator.of(context).pop(true),
@@ -51,7 +51,7 @@ void main() {
     await ask(tester);
     expect(find.byType(CupertinoAlertDialog), findsOneWidget);
     expect(find.byType(CupertinoDialogAction), findsNWidgets(2));
-    await tester.tap(find.text('LÖSCHEN'));
+    await tester.tap(find.text('Löschen'));
     await tester.pumpAndSettle();
     expect(find.byType(CupertinoAlertDialog), findsNothing);
     debugDefaultTargetPlatformOverride = null;
@@ -62,7 +62,7 @@ void main() {
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     await ask(tester);
     expect(find.byType(CupertinoAlertDialog), findsNothing);
-    expect(find.widgetWithText(FilledButton, 'LÖSCHEN'), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'Löschen'), findsOneWidget);
     debugDefaultTargetPlatformOverride = null;
   });
 }

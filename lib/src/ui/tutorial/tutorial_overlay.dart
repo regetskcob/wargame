@@ -518,7 +518,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
         const SizedBox(width: HzSpace.s8),
         Expanded(
           child: Text(
-            tr('EINWEISUNG', 'BRIEFING'),
+            tr('Einweisung', 'Briefing'),
             overflow: TextOverflow.ellipsis,
             style: GameType.title,
           ),
@@ -526,7 +526,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
         TextButton.icon(
           onPressed: widget.onClose,
           icon: const Icon(HorizontSymbols.close, size: HzIconSize.row),
-          label: Text(tr('ÜBERSPRINGEN', 'SKIP')),
+          label: Text(tr('Überspringen', 'Skip')),
         ),
       ],
     );
@@ -535,22 +535,22 @@ class _TutorialOverlayState extends State<TutorialOverlay>
   Widget _card(TutorialStep step) {
     final controls = controlSteps(touch: _touch);
     final kicker = _index < controls
-        ? '${tr('STEUERUNG', 'CONTROLS')} '
+        ? '${tr('Steuerung', 'Controls')} '
               '${onTv
-                  ? (tvPadForTutorial == TvPadKind.gamepad ? 'CONTROLLER' : remoteName.toUpperCase())
+                  ? (tvPadForTutorial == TvPadKind.gamepad ? 'Controller' : remoteName)
                   : _touch
-                  ? 'TOUCH'
-                  : tr('TASTATUR & MAUS', 'KEYBOARD & MOUSE')} · '
+                  ? 'Touch'
+                  : tr('Tastatur & Maus', 'Keyboard & mouse')} · '
               '${_index + 1}/$controls'
         : step.quick
-        ? '${tr('SCHNELLDURCHLAUF', 'QUICK TOUR')} · '
+        ? '${tr('Schnelldurchlauf', 'Quick tour')} · '
               '${_index - controls + 1}/${_steps.length - controls - 1}'
-        : tr('ABGESCHLOSSEN', 'COMPLETE');
+        : tr('Abgeschlossen', 'Complete');
     // The stage says GESCHAFFT under the card; WEITER lights up with it.
     final done = _practice?.done ?? false;
     final heading = _practice == null
         ? kicker
-        : '$kicker · ${tr('DU STEUERST', 'YOUR TURN')}';
+        : '$kicker · ${tr('Du steuerst', 'Your turn')}';
     final auto = _autoTime != null;
     // Phones in landscape: title and buttons share a line, so the scene
     // keeps room below the card.
@@ -565,7 +565,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
         const SizedBox(width: HzSpace.s8),
         Expanded(
           child: Text(
-            step.title.toUpperCase(),
+            step.title,
             overflow: TextOverflow.ellipsis,
             style: GameType.title,
           ),
@@ -594,7 +594,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
         ),
         _keep(
           _index > 0,
-          TextButton(onPressed: _back, child: Text(tr('ZURÜCK', 'BACK'))),
+          TextButton(onPressed: _back, child: Text(tr('Zurück', 'Back'))),
         ),
         const SizedBox(width: HzSpace.s4),
         FilledButton.icon(
@@ -615,8 +615,8 @@ class _TutorialOverlayState extends State<TutorialOverlay>
           label: Stack(
             alignment: Alignment.center,
             children: [
-              _keep(!_last, Text(tr('WEITER', 'NEXT'))),
-              _keep(_last, Text(tr("LOS GEHT'S", "LET'S GO"))),
+              _keep(!_last, Text(tr('Weiter', 'Next'))),
+              _keep(_last, Text(tr("Los geht's", "Let's go"))),
             ],
           ),
         ),
@@ -645,7 +645,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
                 children: [
                   // The player's own turn is theirs: then in the accent.
                   Expanded(
-                    child: Kennung(
+                    child: SectionMark(
                       heading,
                       color: _practice == null ? null : GameColors.accentText,
                     ),

@@ -59,7 +59,7 @@ class LocalDuoPanel extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Kennung(tr('CONTROLLER', 'CONTROLLERS')),
+                          Kennung(tr('Controller', 'Controllers')),
                           const SizedBox(height: HzSpace.s4),
                           Text(
                             two
@@ -97,12 +97,12 @@ class LocalDuoPanel extends StatelessWidget {
                             const SizedBox(height: HzSpace.s12),
                             ChoiceRow<bool>(
                               options: [
-                                (false, tr('ALLEIN', 'ALONE'), null),
+                                (false, tr('Allein', 'Alone'), null),
                                 (
                                   true,
                                   tr(
-                                    'ZU ZWEIT MIT TASTATUR',
-                                    'TWO WITH THE KEYBOARD',
+                                    'Zu zweit mit Tastatur',
+                                    'Two with the keyboard',
                                   ),
                                   null,
                                 ),

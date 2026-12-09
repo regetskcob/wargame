@@ -211,8 +211,8 @@ class GameConfig {
   /// step adds hit points, a comrade, room for two more guns and a gun on
   /// the base itself.
   static const hqCount = 4;
-  static const _hqNamesDe = ['WACHTURM', 'KASERNE', 'FESTUNG', 'ZITADELLE'];
-  static const _hqNamesEn = ['WATCHTOWER', 'BARRACKS', 'FORTRESS', 'CITADEL'];
+  static const _hqNamesDe = ['Wachturm', 'Kaserne', 'Festung', 'Zitadelle'];
+  static const _hqNamesEn = ['Watchtower', 'Barracks', 'Fortress', 'Citadel'];
   static const hqCleanWaves = [0, 2, 4, 7];
   static const hqCleanLoss = 0.15;
   static const hqHpStep = 500.0;
@@ -568,24 +568,24 @@ class GameConfig {
   ];
 
   static const _colorNamesDe = [
-    'FLECKTARN',
-    'WÜSTENTARN',
-    'WINTERTARN',
-    'NATO-GRAU',
-    'MARINEBLAU',
-    'NACHTSCHWARZ',
-    'ROSTROT',
-    'EHRENGOLD',
+    'Flecktarn',
+    'Wüstentarn',
+    'Wintertarn',
+    'NATO-Grau',
+    'Marineblau',
+    'Nachtschwarz',
+    'Rostrot',
+    'Ehrengold',
   ];
   static const _colorNamesEn = [
-    'WOODLAND',
-    'DESERT',
-    'WINTER',
-    'NATO GREY',
-    'NAVY BLUE',
-    'MIDNIGHT BLACK',
-    'RUST RED',
-    'HONOUR GOLD',
+    'Woodland',
+    'Desert',
+    'Winter',
+    'NATO grey',
+    'Navy blue',
+    'Midnight black',
+    'Rust red',
+    'Honour gold',
   ];
 
   /// Name of the paint scheme at [index].
@@ -608,16 +608,16 @@ class GameConfig {
   ];
 
   static const _supporterNamesDe = [
-    'DÄMMERVIOLETT',
-    'TIEFSEEGRÜN',
-    'PLATIN',
-    'BORDEAUX',
+    'Dämmerviolett',
+    'Tiefseegrün',
+    'Platin',
+    'Bordeaux',
   ];
   static const _supporterNamesEn = [
-    'DUSK VIOLET',
-    'DEEP SEA GREEN',
-    'PLATINUM',
-    'BORDEAUX',
+    'Dusk violet',
+    'Deep sea green',
+    'Platinum',
+    'Bordeaux',
   ];
 
   /// Name of the supporter paint at [index].
@@ -678,7 +678,7 @@ class GameConfig {
   static List<Color> get teamColors => swapSides ? _swappedColors : sideColors;
 
   static List<String> get teamNames {
-    final names = ['', tr('ROT', 'RED'), tr('BLAU', 'BLUE')];
+    final names = ['', tr('Rot', 'Red'), tr('Blau', 'Blue')];
     return swapSides ? [names[0], names[2], names[1]] : names;
   }
 

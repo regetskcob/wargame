@@ -80,7 +80,7 @@ void main() {
     tester,
   ) async {
     final input = await pump(tester, assist: false);
-    expect(find.text('ZIELHILFE'), findsNothing);
+    expect(find.text('Zielhilfe'), findsNothing);
     expect(input.assist, isFalse);
   });
 
@@ -88,16 +88,16 @@ void main() {
       'takes over while held', (tester) async {
     final input = await pump(tester);
     expect(input.assist, isTrue);
-    await tester.tap(find.text('ZIELHILFE AN'));
+    await tester.tap(find.text('Zielhilfe an'));
     await tester.pump();
     expect(input.assist, isFalse);
-    await tester.tap(find.text('ZIELHILFE AUS'));
+    await tester.tap(find.text('Zielhilfe aus'));
     await tester.pump();
     expect(input.assist, isTrue);
 
     // The switch sits right above the aim stick, in reach of the thumb.
-    final toggle = tester.getRect(find.text('ZIELHILFE AN'));
-    final label = tester.getRect(find.text('ZIELEN · FEUER'));
+    final toggle = tester.getRect(find.text('Zielhilfe an'));
+    final label = tester.getRect(find.text('Zielen · Feuer'));
     expect(toggle.bottom, lessThan(label.top));
     expect(label.top - toggle.bottom, lessThan(40));
 
@@ -127,7 +127,7 @@ void main() {
         ),
       ),
     );
-    for (final label in ['FAHREN', 'ZIELEN · FEUER']) {
+    for (final label in ['Fahren', 'Zielen · Feuer']) {
       final rect = tester.getRect(find.text(label));
       expect(rect.left, greaterThanOrEqualTo(0), reason: label);
       expect(rect.right, lessThanOrEqualTo(844), reason: label);
@@ -143,8 +143,8 @@ void main() {
     ) async {
       Offset? looked;
       final input = await pump(tester, onLook: (at) => looked = at);
-      expect(find.text('ZIELEN · FEUER'), findsNothing);
-      expect(find.text('HINSEHEN · PINCH'), findsOneWidget);
+      expect(find.text('Zielen · Feuer'), findsNothing);
+      expect(find.text('Hinsehen · Pinch'), findsOneWidget);
 
       final pinch = await tester.startGesture(const Offset(300, 150));
       await tester.pump();

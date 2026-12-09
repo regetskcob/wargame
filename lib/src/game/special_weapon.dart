@@ -8,8 +8,8 @@ import '../l10n/l10n.dart';
 enum SpecialWeapon {
   /// Lobs shells over walls and trees onto the spot under the cursor.
   grenades(
-    'GRANATWERFER',
-    'GRENADE LAUNCHER',
+    'Granatwerfer',
+    'Grenade launcher',
     Color(0xFFEF5350),
     charges: GameConfig.grenadeCharges,
     cooldown: GameConfig.grenadeCooldown,
@@ -23,8 +23,8 @@ enum SpecialWeapon {
 
   /// Launches a kamikaze drone that hunts the nearest enemy on its own.
   drone(
-    'DROHNE',
-    'DRONE',
+    'Drohne',
+    'Drone',
     Color(0xFFB388FF),
     charges: GameConfig.droneCharges,
     cooldown: GameConfig.droneCooldown,
@@ -35,8 +35,8 @@ enum SpecialWeapon {
   /// A light mortar: a long, high arc onto the spot under the cursor. It
   /// hits tanks harder than the grenade launcher.
   mortar(
-    'MÖRSER',
-    'MORTAR',
+    'Mörser',
+    'Mortar',
     Color(0xFFFF8A65),
     charges: GameConfig.mortarCharges,
     cooldown: GameConfig.mortarCooldown,
@@ -51,8 +51,8 @@ enum SpecialWeapon {
   /// The shell of a mortar emplacement in a defense round. No tank carries
   /// it.
   shell(
-    'MÖRSERSTELLUNG',
-    'MORTAR EMPLACEMENT',
+    'Mörserstellung',
+    'Mortar emplacement',
     Color(0xFFFFAB40),
     charges: 0,
     cooldown: 0,

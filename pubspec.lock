@@ -379,11 +379,11 @@ packages:
     dependency: "direct main"
     description:
       path: flutter
-      ref: "v0.16.0"
-      resolved-ref: "500fa6675af925f5a2eb9e9475ee2e66feec5383"
+      ref: "v0.26.2"
+      resolved-ref: "9ccb2d5248f9d67063202d9c4e71b392b3d14766"
       url: "https://github.com/regetskcob/horizont.git"
     source: git
-    version: "0.16.0"
+    version: "0.26.2"
   http:
     dependency: "direct main"
     description:
@@ -858,6 +858,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.10.2"
+  spielwerk:
+    dependency: "direct main"
+    description:
+      path: "../spielwerk"
+      relative: true
+    source: path
+    version: "0.1.0"
   stack_trace:
     dependency: transitive
     description:

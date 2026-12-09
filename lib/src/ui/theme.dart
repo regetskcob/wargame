@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:horizont/horizont.dart';
+import 'package:spielwerk/spielwerk.dart';
 
 import 'product.dart';
 
@@ -81,56 +82,59 @@ abstract final class GameColors {
   /// Background of [info].
   static final infoTint = _c.infoTint;
 
-  /// A HUD plate over the running round: [surface] at 90 %, so the ground
-  /// under the corners stays readable. Game-only: Horizont's surfaces are
-  /// opaque, but a plate here floats over a moving picture, so the
-  /// see-through stays with the game and is derived, not a token.
-  static final panel = _c.surface.withAlpha(0xE6);
+  /// A HUD plate over the running round: Spielwerk's floating plate, the
+  /// surface a little see-through, so the ground under the corners stays
+  /// readable.
+  static final panel = spielwerk.plate;
+
+  /// The outline of a floating plate.
+  static final panelEdge = spielwerk.plateEdge;
 }
 
-/// The type of the game, from Horizont's three voices: Mona Sans to operate,
-/// Monaspace for every value that is counted or measured, and for headlines
-/// Mona Sans Display Expanded in capitals, the game's character.
+/// What Spielwerk adds to Horizont for the game: the floating plate and the
+/// display voice. Read without a context, like [GameColors]: the game has
+/// one theme.
+final SwTheme spielwerk = buildSpielwerkTheme(
+  panzergefechtGame,
+  Brightness.dark,
+).extension<SwTheme>()!;
+
+/// The type of the game: Mona Sans to operate and for headlines, Monaspace
+/// for every value that is counted or measured. No serif anywhere: the
+/// display voice of Spielwerk is set to Mona Sans for this game.
 ///
-/// Widgets uppercase the text themselves where a style says capitals, never
-/// the strings in `l10n.dart`.
-///
-/// The three Expanded headlines are the one place where the game leaves
-/// Horizont's type scale, as CLAUDE.md of Horizont allows: Display Expanded
-/// in capitals runs much wider than Literata, so each sits a step
-/// under its Literata counterpart to keep the same measure on a phone:
-/// display 40/44 (scale 44/48), headline 28/34 (scale 30/36), title 18/24
-/// (scale title-3 17/24, same line). Everything else is a step of the scale.
+/// Nothing is set in capitals: texts are written as they stand in
+/// `l10n.dart` and at their call sites, and no widget uppercases them.
+/// Capitals read as shouting on a screen full of short labels.
 abstract final class GameType {
-  static TextStyle _expanded(double size, double line, FontWeight weight) =>
-      TextStyle(
-        fontFamily: HzFont.sansExpanded,
-        package: HzFont.package,
-        fontSize: size,
-        height: line / size,
-        fontWeight: weight,
-        letterSpacing: 0.02 * size,
-        color: GameColors.text,
-        leadingDistribution: TextLeadingDistribution.even,
-      );
+  static TextStyle _sans(HzTypeSpec step, FontWeight weight) =>
+      horizontTextStyle(step, GameColors.text).copyWith(fontWeight: weight);
 
-  /// The name of the game on the title screens. In capitals.
-  static final display = _expanded(40, 44, FontWeight.w900);
+  /// The name of the game on the title screens.
+  static final display = spielwerk.display.copyWith(
+    fontSize: 30,
+    height: 36 / 30,
+    letterSpacing: 0,
+  );
 
-  /// Headline of a screen or an overlay (round over, waiting room). In
-  /// capitals.
-  static final headline = _expanded(28, 34, FontWeight.w900);
+  /// A word that fills the screen for a moment (destroyed, fire at will).
+  static final banner = _sans(
+    HzType.title1,
+    FontWeight.w800,
+  ).copyWith(fontSize: 40, height: 44 / 40);
 
-  /// Title of a panel or a dialog. In capitals.
-  static final title = _expanded(18, 24, FontWeight.w700);
+  /// Headline of a screen or an overlay (round over, waiting room).
+  static final headline = _sans(HzType.title1, FontWeight.w800);
 
-  /// Kennung: small tracked capitals naming a section or a situation
-  /// (`WARTERAUM · CODE UNM3C`). In Mona Sans, as Horizont's soft style sets
-  /// it: a heading in a menu is operated, not measured. Uppercase the text.
+  /// Title of a panel or a dialog.
+  static final title = _sans(HzType.title3, FontWeight.w700);
+
+  /// A small heading naming a section or a situation
+  /// (`Warteraum · Code UNM3C`), in Mona Sans.
   static final kennung = horizontTextStyle(
     HzType.caption,
     GameColors.textMuted,
-  ).copyWith(fontWeight: FontWeight.w600, letterSpacing: 0.5);
+  ).copyWith(fontWeight: FontWeight.w600);
 
   /// A small mark on the HUD over the running round, mostly with a measured
   /// value beside it (`STÜTZPUNKT · NORD  120`, `85 %`, `340 m`): Horizont's
@@ -177,27 +181,19 @@ abstract final class GameType {
 /// Horizont's soft style.
 final hairline = BorderSide(color: GameColors.line);
 
-/// Horizont's dark theme for Panzergefecht with the game's headlines, in
-/// Horizont's soft style (the default since 0.13.0): rounder corners, quiet
-/// outlines, the selection as a tint.
+/// Spielwerk's dark theme for Panzergefecht: Horizont's soft style with the
+/// floating plate, the rounder sheets and the display voice of the games.
 ///
 /// The game has no light mode: it is played on its ground, and menus sit on
 /// top of a round. Its menus keep touch density everywhere, also with a
 /// pointer: they are full-screen panels played with a pad, a remote or a
 /// thumb as often as with a mouse, and 28 pt controls looked lost on them.
 ThemeData buildGameTheme() {
-  final base = buildHorizontTheme(
-    panzergefecht,
-    Brightness.dark,
-    density: HorizontDensity.touch,
-  );
+  final base = buildSpielwerkTheme(panzergefechtGame, Brightness.dark);
   return base.copyWith(
-    // A control in focus (keyboard, remote, controller) takes the tint of
-    // the selection under its focus ring instead of Material's grey.
-    focusColor: GameColors.accentTint,
     textTheme: base.textTheme.copyWith(
-      displayLarge: GameType.display,
-      displayMedium: GameType.display,
+      displayLarge: GameType.banner,
+      displayMedium: GameType.banner,
       headlineLarge: GameType.headline,
       headlineMedium: GameType.headline,
       headlineSmall: GameType.title,

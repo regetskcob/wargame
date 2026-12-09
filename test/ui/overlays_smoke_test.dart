@@ -9,7 +9,7 @@ import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:horizont/testing.dart';
+import 'package:spielwerk/testing.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 import 'package:wargame/src/app/overlay_ids.dart';
@@ -187,7 +187,7 @@ void _startNow(TankGame game, GameMode mode) {
 
 /// The game's own font instead of the test font, whose square glyphs are
 /// far wider: an overflow here is one a player would see.
-Future<void> _loadFonts() => loadHorizontFonts();
+Future<void> _loadFonts() => loadSpielwerkFonts();
 
 /// The start page for a guest who has not chosen yet, choosing the mode,
 /// its settings, then the room of each mode.

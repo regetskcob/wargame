@@ -138,8 +138,8 @@ class HealthBar extends StatelessWidget {
                 Flexible(
                   child: Text(
                     tr(
-                      'PANZERUNG ${hp.ceil().clamp(0, maxHp.ceil())}',
-                      'ARMOUR ${hp.ceil().clamp(0, maxHp.ceil())}',
+                      'Panzerung ${hp.ceil().clamp(0, maxHp.ceil())}',
+                      'Armour ${hp.ceil().clamp(0, maxHp.ceil())}',
                     ),
                     maxLines: 1,
                     softWrap: false,

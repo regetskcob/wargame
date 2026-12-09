@@ -94,7 +94,7 @@ class LeaveRoundPrompt extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    tr('Runde verlassen?', 'Leave the round?').toUpperCase(),
+                    tr('Runde verlassen?', 'Leave the round?'),
                     textAlign: TextAlign.center,
                     style: GameType.title,
                   ),
@@ -119,8 +119,8 @@ class LeaveRoundPrompt extends StatelessWidget {
                         onPressed: () => game.leaveAsked.value = false,
                         child: Text(
                           keys
-                              ? tr('WEITERSPIELEN (ESC)', 'KEEP PLAYING (ESC)')
-                              : tr('WEITERSPIELEN', 'KEEP PLAYING'),
+                              ? tr('Weiterspielen (Esc)', 'Keep playing (Esc)')
+                              : tr('Weiterspielen', 'Keep playing'),
                         ),
                       ),
                       if (won && host)
@@ -131,7 +131,7 @@ class LeaveRoundPrompt extends StatelessWidget {
                             game.withdrawDefense();
                           },
                           icon: const Icon(HorizontSymbols.flag),
-                          label: Text(tr('RUNDE BEENDEN', 'WIN · END')),
+                          label: Text(tr('Runde beenden', 'Win · End')),
                         ),
                       (won && host ? OutlinedButton.new : FilledButton.new)(
                         // Leaving is the irreversible action: critical,
@@ -148,8 +148,8 @@ class LeaveRoundPrompt extends StatelessWidget {
                         },
                         child: Text(
                           keys
-                              ? tr('VERLASSEN (ENTER)', 'LEAVE (ENTER)')
-                              : tr('VERLASSEN', 'LEAVE'),
+                              ? tr('Verlassen (Enter)', 'Leave (Enter)')
+                              : tr('Verlassen', 'Leave'),
                         ),
                       ),
                     ],

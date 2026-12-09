@@ -79,7 +79,7 @@ class _Bases extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    '${tr('WELLE', 'WAVE')} $wave',
+                    '${tr('Welle', 'Wave')} $wave',
                     style: GameType.dataLarge,
                   ),
                   Text(
@@ -113,7 +113,7 @@ class _Bases extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          '${lane == 0 ? tr('ROT', 'RED') : tr('BLAU', 'BLUE')} · '
+          '${lane == 0 ? tr('Rot', 'Red') : tr('Blau', 'Blue')} · '
           '${GameConfig.hqName(hq)}  ${hp.ceil()}',
           style: GameType.data.copyWith(
             fontWeight: FontWeight.w600,
@@ -179,7 +179,7 @@ class _PlayerPanel extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  '${tr('SPIELER', 'PLAYER')} ${player + 1}',
+                  '${tr('Spieler', 'Player')} ${player + 1}',
                   style: GameType.title.copyWith(color: color),
                 ),
                 const SizedBox(height: HzSpace.s8),
@@ -199,8 +199,8 @@ class _PlayerPanel extends StatelessWidget {
                   ),
                 const SizedBox(height: HzSpace.s8),
                 Text(
-                  '${tr('MUNITION', 'AMMO')} ${game.ammoNotifier.value}'
-                  '   ·   ${tr('MÜNZEN', 'COINS')} ${game.credits.value}',
+                  '${tr('Munition', 'Ammo')} ${game.ammoNotifier.value}'
+                  '   ·   ${tr('Münzen', 'Coins')} ${game.credits.value}',
                   style: GameType.data.copyWith(fontWeight: FontWeight.w600),
                 ),
                 Text(
@@ -289,10 +289,10 @@ class DuelOverviewResult extends StatelessWidget {
     final fell = game.defense.value?.fell ?? -1;
     final winner = fell == 0 ? 1 : (fell == 1 ? 0 : -1);
     final title = winner < 0
-        ? tr('UNENTSCHIEDEN', 'DRAW')
+        ? tr('Unentschieden', 'Draw')
         : winner == 0
-        ? tr('ROT GEWINNT', 'RED WINS')
-        : tr('BLAU GEWINNT', 'BLUE WINS');
+        ? tr('Rot gewinnt', 'Red wins')
+        : tr('Blau gewinnt', 'Blue wins');
     return ColoredBox(
       color: GameColors.bg.withValues(alpha: 0.6),
       child: Center(

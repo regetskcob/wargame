@@ -17,10 +17,10 @@ import 'defense_map.dart';
 
 enum AirKind {
   /// Flies in, hovers at a distance and fires rockets at tanks and the base.
-  helicopter('HUBSCHRAUBER', GameConfig.helicopterHp),
+  helicopter('Hubschrauber', GameConfig.helicopterHp),
 
   /// Races across the field once and drops a string of bombs on its target.
-  jet('KAMPFJET', GameConfig.jetHp);
+  jet('Kampfjet', GameConfig.jetHp);
 
   const AirKind(this.label, this.maxHp);
 

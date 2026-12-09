@@ -1,7 +1,9 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:horizont/horizont.dart';
+import 'package:spielwerk/spielwerk.dart';
 
 import '../db/room_slots.dart';
 import '../db/server_status.dart';
@@ -22,7 +24,7 @@ import 'widgets/legal.dart';
 import 'widgets/tablet_scale.dart';
 import 'account_page.dart';
 import 'widgets/call_sign.dart';
-import 'widgets/mute_button.dart';
+import '../audio/audio_service.dart';
 import 'widgets/nearby_rooms.dart';
 import 'widgets/panel.dart';
 import 'widgets/pilot_card.dart';
@@ -130,9 +132,9 @@ class LaunchView extends StatelessWidget {
               fit: BoxFit.scaleDown,
               alignment: Alignment.centerLeft,
               child: Text(
-                'PANZERGEFECHT',
+                'Panzergefecht',
                 maxLines: 1,
-                style: Theme.of(context).textTheme.headlineLarge,
+                style: GameType.display,
               ),
             ),
           );
@@ -150,7 +152,7 @@ class LaunchView extends StatelessWidget {
                       placement: TutorialPlacement.afterDone,
                     ),
                     AccountButton(game: game),
-                    const MuteButton(),
+                    _SettingsButton(game: game),
                   ],
                 ),
                 const SizedBox(height: 8),
@@ -178,7 +180,7 @@ class LaunchView extends StatelessWidget {
                 placement: TutorialPlacement.afterDone,
               ),
               AccountButton(game: game),
-              const MuteButton(),
+              _SettingsButton(game: game),
             ],
           );
         },
@@ -282,7 +284,7 @@ class LaunchView extends StatelessWidget {
               icon: option.icon,
               title: option.title,
               kicker: option.mode == GameMode.multi && RoomSlots.allTaken
-                  ? tr('ALLE RÄUME BELEGT', 'ALL ROOMS TAKEN')
+                  ? tr('Alle Räume belegt', 'All rooms taken')
                   : option.kicker,
               onTap: start(option.mode),
             ),
@@ -327,6 +329,53 @@ class LaunchView extends StatelessWidget {
   }
 }
 
+/// Opens the settings every game on Spielwerk shares: sound, language and
+/// the way back into the introduction, in the same order everywhere.
+class _SettingsButton extends StatelessWidget {
+  const _SettingsButton({required this.game});
+
+  final TankGame game;
+
+  /// The phone, tablet, watch and television apps follow the silent switch
+  /// and the volume keys of the device; a browser tab and a Mac app have
+  /// neither.
+  static bool get _ownSound =>
+      kIsWeb || defaultTargetPlatform == TargetPlatform.macOS;
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      tooltip: swStrings.settings,
+      icon: const Icon(HorizontSymbols.settings),
+      onPressed: () => unawaited(
+        showSwSettings(
+          context,
+          listenable: Listenable.merge([AudioService.muted, L10n.lang]),
+          strings: () => swStrings,
+          settings: () => SwSettings(
+            sound: !AudioService.muted.value,
+            onSound: _ownSound ? (on) => AudioService.muted.value = !on : null,
+            language: L10n.current.name,
+            languages: [for (final l in AppLang.values) l.name],
+            onLanguage: (code) =>
+                unawaited(L10n.set(AppLang.values.byName(code))),
+            after: [
+              ListTile(
+                leading: const Icon(HorizontSymbols.school),
+                title: Text(swStrings.intro),
+                onTap: () {
+                  Navigator.of(context).pop();
+                  game.showTutorial();
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// Straight into a solo round with the tank and difficulty used last.
 class _LastPlayed extends StatelessWidget {
   const _LastPlayed({required this.game});
@@ -352,7 +401,7 @@ class _LastPlayed extends StatelessWidget {
           label: FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(
-              '${tr('ZULETZT GESPIELT', 'LAST PLAYED')}$horizontMetaSeparator'
+              '${tr('Zuletzt gespielt', 'Last played')}$horizontMetaSeparator'
               '$tank$horizontMetaSeparator${game.botLevel.value.label}',
               maxLines: 1,
             ),
@@ -400,8 +449,8 @@ class _GuestCard extends StatelessWidget {
                   children: [
                     Text(
                       tr(
-                        'ALS GAST · ANMELDEN ODER KONTO ANLEGEN',
-                        'GUEST · SIGN IN OR CREATE AN ACCOUNT',
+                        'Als Gast · Anmelden oder Konto anlegen',
+                        'Guest · Sign in or create an account',
                       ),
                       style: GameType.kennung,
                     ),
@@ -445,26 +494,26 @@ List<_Option> get _options => [
   (
     mode: GameMode.solo,
     icon: HorizontSymbols.person,
-    title: tr('EINZELSPIELER', 'SINGLE PLAYER'),
-    kicker: tr('ALLEIN GEGEN CPU', 'ALONE AGAINST THE CPU'),
+    title: tr('Einzelspieler', 'Single player'),
+    kicker: tr('Allein gegen CPU', 'Alone against the CPU'),
   ),
   (
     mode: GameMode.multi,
     icon: HorizontSymbols.groups,
-    title: tr('MEHRSPIELER', 'MULTIPLAYER'),
-    kicker: tr('GEFECHT MIT ANDEREN', 'BATTLE WITH OTHERS'),
+    title: tr('Mehrspieler', 'Multiplayer'),
+    kicker: tr('Gefecht mit anderen', 'Battle with others'),
   ),
   (
     mode: GameMode.defense,
     icon: HorizontSymbols.shield,
-    title: tr('VERTEIDIGUNG', 'DEFENSE'),
-    kicker: tr('STÜTZPUNKT HALTEN', 'HOLD THE BASE'),
+    title: tr('Verteidigung', 'Defense'),
+    kicker: tr('Stützpunkt halten', 'Hold the base'),
   ),
   (
     mode: GameMode.flag,
     icon: HorizontSymbols.flag,
-    title: tr('FAHNENRAUB', 'CAPTURE THE FLAG'),
-    kicker: tr('ROT GEGEN BLAU', 'RED AGAINST BLUE'),
+    title: tr('Fahnenraub', 'Capture the flag'),
+    kicker: tr('Rot gegen Blau', 'Red against Blue'),
   ),
 ];
 
@@ -522,7 +571,7 @@ class _ModeCard extends StatelessWidget {
                     const SizedBox(height: HzSpace.s4),
                     Text(
                       onTap == null
-                          ? tr('GERADE NICHT VERFÜGBAR', 'NOT AVAILABLE NOW')
+                          ? tr('Gerade nicht verfügbar', 'Not available now')
                           : kicker,
                       style: GameType.kennung,
                     ),
@@ -559,10 +608,10 @@ class _DuelCard extends StatelessWidget {
   Widget _card(BuildContext context, int count) {
     return _ModeCard(
       icon: HorizontSymbols.splitscreen,
-      title: tr('DUELL', 'DUEL'),
+      title: tr('Duell', 'Duel'),
       kicker: count >= 2
-          ? tr('ROT GEGEN BLAU · STÜTZPUNKTE', 'RED AGAINST BLUE · BASES')
-          : tr('ZWEITER SPIELER FEHLT', 'NEEDS A SECOND PLAYER'),
+          ? tr('Rot gegen Blau · Stützpunkte', 'Red against Blue · Bases')
+          : tr('Zweiter Spieler fehlt', 'Needs a second player'),
       onTap: () => count >= 2
           ? game.chooseMode(GameMode.defense, duel: true)
           : unawaited(_explain(context)),
@@ -573,7 +622,7 @@ class _DuelCard extends StatelessWidget {
     return showDialog<void>(
       context: context,
       builder: (dialog) => AlertDialog(
-        title: Text(tr('ZWEI SPIELER', 'TWO PLAYERS')),
+        title: Text(tr('Zwei Spieler', 'Two players')),
         content: Text(
           onAppleTv
               ? tr(

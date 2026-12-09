@@ -143,16 +143,16 @@ extension TankGameAir on TankGame {
     if (friendly) {
       showNotice(
         kind == AirKind.jet
-            ? tr('EIGENER LUFTSCHLAG IM ANFLUG', 'OWN AIR STRIKE INBOUND')
-            : tr('LUFTUNTERSTÜTZUNG IM ANFLUG', 'AIR SUPPORT INBOUND'),
+            ? tr('Eigener Luftschlag im Anflug', 'Own air strike inbound')
+            : tr('Luftunterstützung im Anflug', 'Air support inbound'),
       );
       AudioService.play('go', volume: 0.5);
       return;
     }
     showNotice(
       kind == AirKind.jet
-          ? tr('LUFTANGRIFF!', 'AIR RAID!')
-          : tr('HUBSCHRAUBER IM ANFLUG', 'HELICOPTER INBOUND'),
+          ? tr('Luftschlag!', 'Air raid!')
+          : tr('Hubschrauber im Anflug', 'Helicopter inbound'),
     );
     AudioService.play('tick');
   }

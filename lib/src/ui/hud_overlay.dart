@@ -148,7 +148,7 @@ class _HudOverlayState extends State<HudOverlay> {
     final elapsed =
         (DateTime.now().millisecondsSinceEpoch - round.startedAt) / 1000;
     final clock = match.overtime(elapsed)
-        ? tr('VERLÄNGERUNG', 'OVERTIME')
+        ? tr('Verlängerung', 'Overtime')
         : () {
             final left = (GameConfig.flagRoundSeconds - max(0, elapsed))
                 .ceil()
@@ -209,15 +209,15 @@ class _HudOverlayState extends State<HudOverlay> {
     if (last == null) {
       // A duel past the regular waves, or an older host's endless extension.
       return short
-          ? tr('$wave · VERL.', '$wave · EXT.')
-          : tr('WELLE $wave · VERLÄNGERUNG', 'WAVE $wave · EXTENSION');
+          ? tr('$wave · Verl.', '$wave · Ext.')
+          : tr('Welle $wave · Verlängerung', 'Wave $wave · Extension');
     }
     if (short) {
       return '$wave/$last';
     }
     return extended
-        ? tr('WELLE $wave/$last · VERL.', 'WAVE $wave/$last · EXT.')
-        : tr('WELLE $wave/$last', 'WAVE $wave/$last');
+        ? tr('Welle $wave/$last · Verl.', 'Wave $wave/$last · Ext.')
+        : tr('Welle $wave/$last', 'Wave $wave/$last');
   }
 
   /// Wave, enemies and comrades in one short line, for the phone panel.
@@ -230,10 +230,10 @@ class _HudOverlayState extends State<HudOverlay> {
     final state = game.defense.value;
     final wave = state?.lastWave == null
         ? _wave(state)
-        : '${tr('WELLE', 'WAVE')} ${_wave(state, short: true)}';
+        : '${tr('Welle', 'Wave')} ${_wave(state, short: true)}';
     return '$wave'
-        ' · ${tr('FEINDE', 'ENEMIES')} ${game.enemiesOnField}'
-        ' · ${tr('KAM.', 'ALLIES')} $allies';
+        ' · ${tr('Feinde', 'Enemies')} ${game.enemiesOnField}'
+        ' · ${tr('Kam.', 'Allies')} $allies';
   }
 
   @override
@@ -273,36 +273,40 @@ class _HudOverlayState extends State<HudOverlay> {
                   ),
           ),
         LayoutBuilder(
-          builder: (context, constraints) => SafeArea(
-            minimum: const EdgeInsets.all(8),
-            child: Align(
-              alignment: Alignment(
-                -1,
-                _inventoryAlign(game, touch, constraints.maxHeight),
-              ),
-              child: _HudButtons(
-                game: game,
-                child: steeredByPad(game)
-                    ? ValueListenableBuilder<TvPadKind>(
-                        valueListenable: TvInput.instance.kind,
-                        builder: (context, kind, _) => InventoryBar(
-                          inventory: game.inventory,
-                          onUse: game.useItem,
-                          labels: kind == TvPadKind.remote
-                              ? const ['⏯']
-                              : (game.round?.duel ?? false)
-                              ? tvDuelSlotLabels
-                              : tvGamepadSlotLabels,
-                        ),
-                      )
-                    : InventoryBar(
-                        inventory: game.inventory,
-                        onUse: game.useItem,
-                        compact: touch,
-                      ),
-              ),
-            ),
-          ),
+          builder: (context, constraints) =>
+              // A phone held sideways carries it under the gauges instead.
+              _inventoryInRow(touch, constraints.biggest)
+              ? const SizedBox.shrink()
+              : SafeArea(
+                  minimum: const EdgeInsets.all(8),
+                  child: Align(
+                    alignment: Alignment(
+                      -1,
+                      _inventoryAlign(game, touch, constraints.maxHeight),
+                    ),
+                    child: _HudButtons(
+                      game: game,
+                      child: steeredByPad(game)
+                          ? ValueListenableBuilder<TvPadKind>(
+                              valueListenable: TvInput.instance.kind,
+                              builder: (context, kind, _) => InventoryBar(
+                                inventory: game.inventory,
+                                onUse: game.useItem,
+                                labels: kind == TvPadKind.remote
+                                    ? const ['⏯']
+                                    : (game.round?.duel ?? false)
+                                    ? tvDuelSlotLabels
+                                    : tvGamepadSlotLabels,
+                              ),
+                            )
+                          : InventoryBar(
+                              inventory: game.inventory,
+                              onUse: game.useItem,
+                              compact: touch,
+                            ),
+                    ),
+                  ),
+                ),
         ),
         if (game.round?.defense ?? false)
           _DefensePanel(
@@ -338,12 +342,12 @@ class _HudOverlayState extends State<HudOverlay> {
           // a bare "2/8" stood there already at 1024 px, which says less.
           List<String> lines(DefensePayload? state) => [
             '${_wave(state)}   '
-                '${tr('FEINDE', 'ENEMIES')} $enemies   '
-                '${tr('KAMERADEN', 'COMRADES')} $allies',
+                '${tr('Feinde', 'Enemies')} $enemies   '
+                '${tr('Kameraden', 'Comrades')} $allies',
             for (final short in const [false, true])
               '${_wave(state, short: short)}   '
-                  '${tr('FEINDE', 'ENEMIES')} $enemies   '
-                  '${tr('KAM.', 'ALLIES')} $allies',
+                  '${tr('Feinde', 'Enemies')} $enemies   '
+                  '${tr('Kam.', 'Allies')} $allies',
           ];
           return ValueListenableBuilder<DefensePayload?>(
             valueListenable: game.defense,
@@ -374,16 +378,16 @@ class _HudOverlayState extends State<HudOverlay> {
             TextSpan(
               children: [
                 TextSpan(
-                  text: '${tr('ROT', 'RED')} ${match.score[1]}',
+                  text: '${tr('Rot', 'Red')} ${match.score[1]}',
                   style: TextStyle(color: GameConfig.teamColors[1]),
                 ),
                 const TextSpan(text: ' : '),
                 TextSpan(
-                  text: '${match.score[2]} ${tr('BLAU', 'BLUE')}',
+                  text: '${match.score[2]} ${tr('Blau', 'Blue')}',
                   style: TextStyle(color: GameConfig.teamColors[2]),
                 ),
                 TextSpan(
-                  text: '  ${tr('BIS', 'TO')} ${GameConfig.flagCaptures}',
+                  text: '  ${tr('Bis', 'To')} ${GameConfig.flagCaptures}',
                   style: TextStyle(color: GameColors.textMuted),
                 ),
               ],
@@ -396,12 +400,12 @@ class _HudOverlayState extends State<HudOverlay> {
             TextSpan(
               children: [
                 TextSpan(
-                  text: '${tr('ROT', 'RED')} ${round.aliveIn(1)}',
+                  text: '${tr('Rot', 'Red')} ${round.aliveIn(1)}',
                   style: TextStyle(color: GameConfig.teamColors[1]),
                 ),
                 const TextSpan(text: '   '),
                 TextSpan(
-                  text: '${tr('BLAU', 'BLUE')} ${round.aliveIn(2)}',
+                  text: '${tr('Blau', 'Blue')} ${round.aliveIn(2)}',
                   style: TextStyle(color: GameConfig.teamColors[2]),
                 ),
               ],
@@ -410,7 +414,7 @@ class _HudOverlayState extends State<HudOverlay> {
           );
         }
         return Text(
-          tr('$alive PANZER IM FELD', '$alive TANKS IN THE FIELD'),
+          tr('$alive Panzer im Feld', '$alive tanks in the field'),
           style: style,
         );
       },
@@ -458,6 +462,22 @@ class _HudOverlayState extends State<HudOverlay> {
                         ),
                       ),
                     ),
+                    if (_inventoryInRow(
+                      game.touchMode.value,
+                      MediaQuery.sizeOf(context),
+                    ))
+                      Padding(
+                        padding: const EdgeInsets.only(top: HzSpace.s8),
+                        child: _HudButtons(
+                          game: game,
+                          child: InventoryBar(
+                            inventory: game.inventory,
+                            onUse: game.useItem,
+                            compact: true,
+                            axis: Axis.horizontal,
+                          ),
+                        ),
+                      ),
                     if (upright) ...[
                       const SizedBox(height: HzSpace.s8),
                       IgnorePointer(child: map),
@@ -580,7 +600,7 @@ class _HudOverlayState extends State<HudOverlay> {
                           vertical: HzSpace.s8,
                         ),
                         child: Text(
-                          text.toUpperCase(),
+                          text,
                           textAlign: TextAlign.center,
                           style: touch ? GameType.title : GameType.headline,
                         ),
@@ -612,7 +632,7 @@ class _HudOverlayState extends State<HudOverlay> {
                                   ),
                                   const SizedBox(width: HzSpace.s8),
                                   Text(
-                                    tr('ZERSTÖRT', 'DESTROYED'),
+                                    tr('Zerstört', 'Destroyed'),
                                     style: GameType.title.copyWith(
                                       color: GameColors.critical,
                                     ),
@@ -648,8 +668,8 @@ class _HudOverlayState extends State<HudOverlay> {
                           ),
                           child: Text(
                             tr(
-                              'SCHNELLFEUER  $seconds s',
-                              'RAPID FIRE  $seconds s',
+                              'Schnellfeuer  $seconds s',
+                              'Rapid fire  $seconds s',
                             ),
                             style: GameType.data,
                           ),
@@ -668,7 +688,7 @@ class _HudOverlayState extends State<HudOverlay> {
                             vertical: HzSpace.s8,
                           ),
                           child: Text(
-                            tr('SCHILD  $seconds s', 'SHIELD  $seconds s'),
+                            tr('Schild  $seconds s', 'Shield  $seconds s'),
                             style: GameType.data,
                           ),
                         ),
@@ -695,6 +715,15 @@ class _HudOverlayState extends State<HudOverlay> {
       ),
     );
   }
+
+  /// Whether the inventory lies in a row under the gauges instead of down
+  /// the left edge: with the sticks on screen, on everything wider than an
+  /// upright phone. The drive stick owns the lower left there, and a column
+  /// of four items ran into it on a phone held sideways and touched it on a
+  /// tablet. An upright phone has the height for the column and not the
+  /// width for the row.
+  bool _inventoryInRow(bool touch, Size screen) =>
+      touch && screen.width >= _uprightWidth;
 
   /// Where the inventory sits on the left edge, as the y of an [Alignment]:
   /// a little below the middle, except in a defense round on a keyboard
@@ -815,7 +844,7 @@ class _HudOverlayState extends State<HudOverlay> {
                                 builder: (context, n, _) => n == 0
                                     ? const SizedBox()
                                     : Text(
-                                        tr('ÜBERROLLT: $n', 'RUN OVER: $n'),
+                                        tr('Überrollt: $n', 'Run over: $n'),
                                         style: GameType.data.copyWith(
                                           color: GameColors.critical,
                                         ),
@@ -962,18 +991,18 @@ class _DefensePanelState extends State<_DefensePanel> {
       icon: const Icon(HorizontSymbols.upgrade, size: HzIconSize.inline),
       label: Text(
         !near.kind.upgradable
-            ? tr('${near.kind.label} BESETZT', '${near.kind.label} OCCUPIED')
+            ? tr('${near.kind.label} besetzt', '${near.kind.label} occupied')
             : near.level >= TowerKind.maxLevel
             ? tr(
-                '${near.kind.label} HÖCHSTE STUFE',
-                '${near.kind.label} MAXIMUM LEVEL',
+                '${near.kind.label} höchste Stufe',
+                '${near.kind.label} maximum level',
               )
             : near.level >= _towerLimit
             ? tr(
-                '${near.kind.label} STUFE ${near.level + 1} IN VERLÄNGERUNG',
-                '${near.kind.label} LEVEL ${near.level + 1} IN EXTENSION',
+                '${near.kind.label} Stufe ${near.level + 1} in Verlängerung',
+                '${near.kind.label} level ${near.level + 1} in extension',
               )
-            : '${near.kind.label} ${tr('AUFRÜSTEN', 'UPGRADE')}  '
+            : '${near.kind.label} ${tr('Aufrüsten', 'Upgrade')}  '
                   '${near.kind.upgradeCost(near.level)}',
         style: _small,
       ),
@@ -1009,7 +1038,7 @@ class _DefensePanelState extends State<_DefensePanel> {
                 child: Text(
                   kind.unlockedIn(wave, extended: extended)
                       ? '${kind.label} ${game.buildCost(kind)}'
-                      : '${kind.label} ${tr('AB W', 'FROM W')}${kind.fromWave}',
+                      : '${kind.label} ${tr('AB W', 'From W')}${kind.fromWave}',
                   style: _small,
                 ),
               ),
@@ -1039,7 +1068,7 @@ class _DefensePanelState extends State<_DefensePanel> {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          '${tr('MÜNZEN', 'COINS')} $credits   ·   ${_buildKeys(game)}'
+          '${tr('Münzen', 'Coins')} $credits   ·   ${_buildKeys(game)}'
           '${(game.round?.duel ?? false) ? tr('   ·   ${steeredByPad(game) ? 'Y' : 'T'} schickt Panzer ${GameConfig.troopCost}', '   ·   ${steeredByPad(game) ? 'Y' : 'T'} sends a tank ${GameConfig.troopCost}') : ''}',
           style: GameType.label.copyWith(fontWeight: FontWeight.w700),
         ),
@@ -1062,8 +1091,8 @@ class _DefensePanelState extends State<_DefensePanel> {
           spacing: HzSpace.s8,
           runSpacing: HzSpace.s4,
           children: [
-            _deskTab(tr('GESCHÜTZE', 'GUNS'), _Shop.towers),
-            _deskTab(tr('AUFRÜSTUNG', 'UPGRADES'), _Shop.upgrades),
+            _deskTab(tr('Geschütze', 'Guns'), _Shop.towers),
+            _deskTab(tr('Aufrüstung', 'Upgrades'), _Shop.upgrades),
             if (game.canCallWave) _callWave(),
           ],
         ),
@@ -1119,8 +1148,8 @@ class _DefensePanelState extends State<_DefensePanel> {
       icon: const Icon(HorizontSymbols.fastForward, size: HzIconSize.inline),
       label: Text(
         touch || steeredByPad(game)
-            ? tr('WELLE JETZT', 'WAVE NOW')
-            : tr('WELLE JETZT (N)', 'WAVE NOW (N)'),
+            ? tr('Welle jetzt', 'Wave now')
+            : tr('Welle jetzt (N)', 'Wave now (N)'),
         style: _small,
       ),
     );
@@ -1294,8 +1323,8 @@ class _DefensePanelState extends State<_DefensePanel> {
                   Flexible(
                     child: Text(
                       tr(
-                        'WELLE ${state.wave} GEHALTEN · GEWONNEN',
-                        'WAVE ${state.wave} HELD · VICTORY SECURED',
+                        'Welle ${state.wave} gehalten · Gewonnen',
+                        'Wave ${state.wave} held · Victory secured',
                       ),
                       textAlign: align,
                       style: GameType.label.copyWith(
@@ -1351,7 +1380,7 @@ class _DefensePanelState extends State<_DefensePanel> {
                             size: HzIconSize.inline,
                           ),
                           label: Text(
-                            tr('$more WELLEN', '$more WAVES'),
+                            tr('$more Wellen', '$more waves'),
                             style: _small,
                           ),
                         ),
@@ -1364,7 +1393,7 @@ class _DefensePanelState extends State<_DefensePanel> {
                           HorizontSymbols.flag,
                           size: HzIconSize.inline,
                         ),
-                        label: Text(tr('BEENDEN', 'END'), style: _small),
+                        label: Text(tr('Beenden', 'End'), style: _small),
                       ),
                     ],
                   ),
@@ -1394,7 +1423,7 @@ class _DefensePanelState extends State<_DefensePanel> {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          '${tr('GEGNER', 'RIVAL')} · ${GameConfig.hqName(state.hqOf(lane))}'
+          '${tr('Gegner', 'Rival')} · ${GameConfig.hqName(state.hqOf(lane))}'
           '  ${hp.ceil()}',
           style: GameType.hudMark.copyWith(
             color: GameConfig.teamColors[lane + 1],
@@ -1438,7 +1467,7 @@ class _DefensePanelState extends State<_DefensePanel> {
               child: Text(
                 touch
                     ? '${hp.ceil()}'
-                    : '${tr('STÜTZPUNKT', 'BASE')} · ${GameConfig.hqName(hq)}  ${hp.ceil()}',
+                    : '${tr('Stützpunkt', 'Base')} · ${GameConfig.hqName(hq)}  ${hp.ceil()}',
                 style: GameType.hudMark.copyWith(color: stockColor(status)),
               ),
             ),
@@ -1614,8 +1643,8 @@ class _TvMenuButtons extends StatelessWidget {
       children: [
         Text(
           tr(
-            'MENÜ · Wischen wählt, Klick oder Play/Pause löst aus, Menü schließt',
-            'MENU · swipe to choose, click or play/pause to press, Menu closes',
+            'Menü · Wischen wählt, Klick oder Play/Pause löst aus, Menü schließt',
+            'Menu · swipe to choose, click or play/pause to press, Menu closes',
           ),
           style: GameType.kennung,
         ),
@@ -1630,7 +1659,7 @@ class _TvMenuButtons extends StatelessWidget {
                 HorizontSymbols.playArrow,
                 size: HzIconSize.inline,
               ),
-              label: Text(tr('WEITERSPIELEN', 'KEEP PLAYING')),
+              label: Text(tr('Weiterspielen', 'Keep playing')),
             ),
             OutlinedButton.icon(
               onPressed: () {
@@ -1638,7 +1667,7 @@ class _TvMenuButtons extends StatelessWidget {
                 game.leaveAsked.value = true;
               },
               icon: const Icon(HorizontSymbols.logout, size: HzIconSize.inline),
-              label: Text(tr('RUNDE VERLASSEN', 'LEAVE ROUND')),
+              label: Text(tr('Runde verlassen', 'Leave round')),
             ),
           ],
         ),

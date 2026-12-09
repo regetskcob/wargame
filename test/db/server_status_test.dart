@@ -155,14 +155,14 @@ void main() {
 
     testWidgets('says why and keeps single player open', (tester) async {
       final game = await show(tester, online: false);
-      expect(find.textContaining('nicht verfügbar'), findsOneWidget);
-      expect(find.text('GERADE NICHT VERFÜGBAR'), findsOneWidget);
+      expect(find.textContaining('ist gerade nicht verfügbar'), findsOneWidget);
+      expect(find.text('Gerade nicht verfügbar'), findsOneWidget);
 
-      await tester.tap(find.text('MEHRSPIELER'));
+      await tester.tap(find.text('Mehrspieler'));
       await tester.pump();
       expect(game.choosingMode.value, isTrue, reason: 'still on the page');
 
-      await tester.tap(find.text('EINZELSPIELER'));
+      await tester.tap(find.text('Einzelspieler'));
       await tester.pump();
       expect(game.choosingMode.value, isFalse);
       expect(game.mode.value, GameMode.solo);
@@ -171,7 +171,7 @@ void main() {
     testWidgets('with the server back the notice is gone', (tester) async {
       final game = await show(tester, online: true);
       expect(find.textContaining('nicht verfügbar'), findsNothing);
-      await tester.tap(find.text('MEHRSPIELER'));
+      await tester.tap(find.text('Mehrspieler'));
       await tester.pump();
       expect(game.mode.value, GameMode.multi);
       expect(game.choosingMode.value, isFalse);

@@ -56,10 +56,10 @@ class _RoundOverOverlayState extends State<RoundOverOverlay>
             ? GameColors.critical
             : GameColors.text;
         final title = won
-            ? tr('GEWONNEN', 'VICTORY')
+            ? tr('Gewonnen', 'Victory')
             : lost
-            ? tr('NIEDERLAGE', 'DEFEAT')
-            : tr('GEFECHT BEENDET', 'BATTLE OVER');
+            ? tr('Niederlage', 'Defeat')
+            : tr('Gefecht beendet', 'Battle over');
         return AnimatedBuilder(
           animation: _controller,
           builder: (context, _) {
@@ -201,7 +201,7 @@ class _RoundOverOverlayState extends State<RoundOverOverlay>
             if (_placeOf(game, lost: lost) case (:final place, :final of)) ...[
               const SizedBox(height: HzSpace.s8),
               Text(
-                tr('PLATZ $place VON $of', 'PLACE $place OF $of'),
+                tr('Platz $place von $of', 'Place $place of $of'),
                 style: GameType.kennung,
               ),
             ],
@@ -234,8 +234,8 @@ class _RoundOverOverlayState extends State<RoundOverOverlay>
                         icon: const Icon(HorizontSymbols.replay),
                         label: Text(
                           host
-                              ? tr('NEUES SPIEL', 'NEW GAME')
-                              : tr('WARTE AUF GASTGEBER', 'WAITING FOR HOST'),
+                              ? tr('Neues Spiel', 'New game')
+                              : tr('Warte auf Gastgeber', 'Waiting for host'),
                         ),
                       ),
                       OutlinedButton(
@@ -248,7 +248,7 @@ class _RoundOverOverlayState extends State<RoundOverOverlay>
                       OutlinedButton.icon(
                         onPressed: game.watchReplay,
                         icon: const Icon(HorizontSymbols.movie),
-                        label: Text(tr('WIEDERHOLUNG', 'REPLAY')),
+                        label: Text(tr('Wiederholung', 'Replay')),
                       ),
                     ],
                   ),
@@ -300,8 +300,8 @@ class _LobbyLabelState extends State<_LobbyLabel> {
   @override
   Widget build(BuildContext context) {
     final label = widget.withOthers
-        ? tr('ZUM WARTERAUM', 'TO THE WAITING ROOM')
-        : tr('ZUR BEREITSTELLUNG', 'TO GET READY');
+        ? tr('Zum Warteraum', 'To the waiting room')
+        : tr('Zur Bereitstellung', 'To get ready');
     final at = widget.lobbyAt;
     if (at == null) {
       return Text(label);
@@ -418,11 +418,11 @@ class _StatsRow extends StatelessWidget {
         ? '-'
         : '${(stats.accuracy * 100).round()} %';
     final tiles = [
-      (tr('ABSCHÜSSE', 'KILLS'), '${stats.kills}'),
-      (tr('SCHADEN', 'DAMAGE'), '${stats.damage.round()}'),
-      (tr('TREFFERQUOTE', 'ACCURACY'), accuracy),
+      (tr('Abschüsse', 'Kills'), '${stats.kills}'),
+      (tr('Schaden', 'Damage'), '${stats.damage.round()}'),
+      (tr('Trefferquote', 'Accuracy'), accuracy),
       (
-        respawns ? tr('DAUER', 'DURATION') : tr('ÜBERLEBT', 'SURVIVED'),
+        respawns ? tr('Dauer', 'Duration') : tr('Überlebt', 'Survived'),
         _time(stats.survived),
       ),
     ];

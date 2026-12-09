@@ -44,7 +44,7 @@ void main() {
         home: Scaffold(body: HudOverlay(game: game)),
       ),
     );
-    final armour = find.textContaining('PANZERUNG');
+    final armour = find.textContaining('Panzerung');
     expect(tester.getRect(armour.first).left, lessThan(60));
 
     game.inventory.add(PowerUpType.repair);
@@ -167,18 +167,18 @@ void main() {
         home: Scaffold(body: HudOverlay(game: game)),
       ),
     );
-    expect(find.text('WEITERSPIELEN'), findsNothing);
+    expect(find.text('Weiterspielen'), findsNothing);
 
     game.tvMenu.value = true;
     await tester.pump();
     await tester.pump();
-    expect(find.text('WEITERSPIELEN'), findsOneWidget);
+    expect(find.text('Weiterspielen'), findsOneWidget);
     // The focus sits on the menu's first button, the swipes walk the guns.
     final first = FocusManager.instance.primaryFocus!;
     expect(
       find.descendant(
         of: find.byElementPredicate((e) => e == first.context),
-        matching: find.text('WEITERSPIELEN'),
+        matching: find.text('Weiterspielen'),
       ),
       findsOneWidget,
     );

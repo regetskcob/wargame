@@ -64,16 +64,16 @@ void main() {
       );
     await tester.pump();
 
-    expect(find.text('RUNDE GEWONNEN'), findsOneWidget);
-    await tester.tap(find.text('GESCHÜTZE'));
+    expect(find.text('Runde gewonnen'), findsOneWidget);
+    await tester.tap(find.text('Geschütze'));
     await tester.pump();
-    await tester.tap(find.text('KANONE 100'));
+    await tester.tap(find.text('Kanone 100'));
     // Too dear: nothing goes out.
-    await tester.tap(find.text('HAUBITZE 220'), warnIfMissed: false);
-    await tester.tap(find.text('AUFRÜSTUNG'));
+    await tester.tap(find.text('Haubitze 220'), warnIfMissed: false);
+    await tester.tap(find.text('Aufrüstung'));
     await tester.pump();
-    await tester.tap(find.textContaining('PANZERUNG'));
-    await tester.tap(find.text('4 WELLEN'));
+    await tester.tap(find.textContaining('Panzerung'));
+    await tester.tap(find.text('4 Wellen'));
     expect(tester.takeException(), isNull);
     expect(
       [for (final action in sent) (action['k'], action['i'])],
@@ -104,10 +104,10 @@ void main() {
         ),
       ),
     );
-    expect(find.text('NUR AUF DEM HANDY'), findsOneWidget);
+    expect(find.text('Nur auf dem Handy'), findsOneWidget);
     expect(find.byType(TouchControls), findsNothing);
 
-    await tester.tap(find.text('ZUM SPIEL'));
+    await tester.tap(find.text('Zum Spiel'));
     expect(closed, isTrue);
   });
 
@@ -175,7 +175,7 @@ void main() {
     await drive.moveBy(const Offset(40, -30));
     final aim = await finger(const Offset(730, 340));
     await aim.moveBy(const Offset(-60, 0));
-    final weapon = await finger(tester.getCenter(find.text('DROHNE')));
+    final weapon = await finger(tester.getCenter(find.text('Drohne')));
     final rest = await finger(const Offset(420, 200));
     await tester.pump();
     var sent = sendNow();

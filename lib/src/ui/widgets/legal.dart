@@ -23,7 +23,7 @@ class LegalLinks extends StatelessWidget {
           TextButton(
             onPressed: () => _show(
               context,
-              tr('IMPRESSUM', 'LEGAL NOTICE'),
+              tr('Impressum', 'Legal notice'),
               L10n.current == AppLang.de ? imprint : imprintEn,
             ),
             child: Text(tr('Impressum', 'Legal notice'), style: style),
@@ -32,7 +32,7 @@ class LegalLinks extends StatelessWidget {
           TextButton(
             onPressed: () => _show(
               context,
-              tr('DATENSCHUTZ', 'PRIVACY POLICY'),
+              tr('Datenschutz', 'Privacy policy'),
               L10n.current == AppLang.de ? privacy : privacyEn,
             ),
             child: Text(tr('Datenschutz', 'Privacy'), style: style),
@@ -41,7 +41,7 @@ class LegalLinks extends StatelessWidget {
           TextButton(
             onPressed: () => _show(
               context,
-              tr('LIZENZEN', 'LICENCES'),
+              tr('Lizenzen', 'Licences'),
               L10n.current == AppLang.de ? licenses : licensesEn,
               action: (
                 tr(
@@ -130,7 +130,7 @@ class LegalLinks extends StatelessWidget {
                                   top: HzSpace.s16,
                                   bottom: HzSpace.s4,
                                 ),
-                                child: Kennung(block.heading!),
+                                child: SectionMark(block.heading!),
                               ),
                             // Long text to read: Literata.
                             Text(block.body, style: GameType.reading),

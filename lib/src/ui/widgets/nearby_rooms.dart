@@ -1,3 +1,5 @@
+import 'panel.dart';
+
 import 'package:flutter/material.dart';
 import 'package:horizont/horizont.dart';
 
@@ -40,7 +42,7 @@ class _NearbyRoomsState extends State<NearbyRooms> {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Kennung(tr('In der Nähe', 'Nearby')),
+        SectionMark(tr('In der Nähe', 'Nearby')),
         const SizedBox(height: HzSpace.s8),
         Text(
           here
@@ -69,7 +71,7 @@ class _NearbyRoomsState extends State<NearbyRooms> {
             child: TextButton(
               onPressed: openFreshRoom,
               style: TextButton.styleFrom(foregroundColor: GameColors.text),
-              child: Text(tr('ZURÜCK INS NETZ', 'BACK ONLINE')),
+              child: Text(tr('Zurück ins Netz', 'Back online')),
             ),
           )
         else
@@ -79,14 +81,14 @@ class _NearbyRoomsState extends State<NearbyRooms> {
               TextButton(
                 onPressed: openNearbyRoom,
                 style: TextButton.styleFrom(foregroundColor: GameColors.text),
-                child: Text(tr('RAUM ÖFFNEN', 'OPEN A ROOM')),
+                child: Text(tr('Raum öffnen', 'Open a room')),
               ),
               TextButton(
                 onPressed: _link.scanning
                     ? null
                     : () => setState(() => _link.scan(on: true)),
                 style: TextButton.styleFrom(foregroundColor: GameColors.text),
-                child: Text(tr('SUCHEN', 'SEARCH')),
+                child: Text(tr('Suchen', 'Search')),
               ),
             ],
           ),
@@ -134,7 +136,7 @@ class _NearbyRoomsState extends State<NearbyRooms> {
           ),
           TextButton(
             onPressed: full ? null : () => joinNearbyRoom(room.room),
-            child: Text(full ? tr('VOLL', 'FULL') : tr('BEITRETEN', 'JOIN')),
+            child: Text(full ? tr('Voll', 'Full') : tr('Beitreten', 'Join')),
           ),
         ],
       ),

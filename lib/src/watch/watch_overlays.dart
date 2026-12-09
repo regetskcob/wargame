@@ -506,10 +506,10 @@ class WatchRoundOver extends StatelessWidget {
                       ],
                       Text(
                         won
-                            ? tr('GEWONNEN', 'VICTORY')
+                            ? tr('Gewonnen', 'Victory')
                             : lost
-                            ? tr('NIEDERLAGE', 'DEFEAT')
-                            : tr('BEENDET', 'OVER'),
+                            ? tr('Niederlage', 'Defeat')
+                            : tr('Beendet', 'Over'),
                         maxLines: 1,
                         style: GameType.title.copyWith(color: color),
                       ),
@@ -529,14 +529,14 @@ class WatchRoundOver extends StatelessWidget {
                 ValueListenableBuilder<bool>(
                   valueListenable: game.isHost,
                   builder: (context, host, _) => WatchButton(
-                    label: tr('NEUES SPIEL', 'NEW GAME'),
+                    label: tr('Neues Spiel', 'New game'),
                     icon: HorizontSymbols.replay,
                     primary: true,
                     onPressed: host ? game.rematch : null,
                   ),
                 ),
                 WatchButton(
-                  label: tr('WARTERAUM', 'WAITING ROOM'),
+                  label: tr('Warteraum', 'Waiting room'),
                   icon: HorizontSymbols.exitToApp,
                   onPressed: game.backToLobby,
                 ),
@@ -590,7 +590,7 @@ class WatchSpectator extends StatelessWidget {
           right: watchRound ? d * 0.25 : HzSpace.s12,
           bottom: watchRound ? d * 0.03 : HzSpace.s8,
           child: WatchButton(
-            label: tr('WEITER', 'NEXT'),
+            label: tr('Weiter', 'Next'),
             icon: HorizontSymbols.skipNext,
             onPressed: game.spectateNext,
           ),
@@ -620,7 +620,7 @@ class WatchClosed extends StatelessWidget {
         ),
         const SizedBox(height: HzSpace.s12),
         WatchButton(
-          label: tr('STARTSEITE', 'START PAGE'),
+          label: tr('Startseite', 'Start page'),
           icon: HorizontSymbols.home,
           primary: true,
           onPressed: game.backToStart,

@@ -38,7 +38,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   const rounds = int.fromEnvironment('ROUNDS', defaultValue: 3);
-  const wave = int.fromEnvironment('WAVE', defaultValue: 3);
+  const wave = int.fromEnvironment('Wave', defaultValue: 3);
   const step = Duration(microseconds: 33333);
   const seconds = 90.0;
 

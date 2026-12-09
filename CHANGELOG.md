@@ -7,6 +7,19 @@ store texts for a release live in `store/ios/metadata/*/release_notes.txt`.
 The German version is [`CHANGELOG.de.md`](CHANGELOG.de.md); keep both in
 step, point for point.
 
+## Next
+
+- Menus and HUD follow Spielwerk, the look the games of Kalkar IT share:
+  rounder floating plates, and the same settings
+  sheet (sound, language, introduction) and pairing card as in Bahnbaron
+- Texts are written in normal case instead of capitals throughout menus,
+  HUD and notices
+- The vehicles stand in a grid that follows their number: two by two,
+  three over two or three by three, never three and a single one below
+- With the sticks on screen the inventory lies in a row under the gauges
+  on phones held sideways and on tablets, instead of running into the
+  drive stick
+
 ## 1.9.0 (24) – 2026-11-22
 
 - Enemy jets are tougher (150 instead of 80 armour), drop four bombs and

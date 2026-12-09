@@ -161,13 +161,13 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
     final game = widget.game;
     return _Section(
       icon: HorizontSymbols.tune,
-      title: tr('EINSATZ', 'MISSION'),
+      title: tr('Einsatz', 'Mission'),
       child: ValueListenableBuilder<GameMode>(
         valueListenable: game.mode,
         builder: (context, mode, _) => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _label(context, tr('SCHWIERIGKEIT', 'DIFFICULTY')),
+            _label(context, tr('Schwierigkeit', 'Difficulty')),
             ValueListenableBuilder<BotLevel>(
               valueListenable: game.botLevel,
               builder: (context, level, _) => Column(
@@ -209,13 +209,13 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
             ),
             if (mode == GameMode.multi) ...[
               const SizedBox(height: HzSpace.s16),
-              _label(context, tr('CPU-PANZER', 'CPU TANKS')),
+              _label(context, tr('CPU-Panzer', 'CPU tanks')),
               ValueListenableBuilder<bool>(
                 valueListenable: game.fillWithBots,
                 builder: (context, fill, _) => ChoiceRow<bool>(
                   options: [
-                    (false, tr('NUR MENSCHEN', 'HUMANS ONLY'), null),
-                    (true, tr('MIT CPU AUFFÜLLEN', 'FILL WITH CPU'), null),
+                    (false, tr('Nur Menschen', 'Humans only'), null),
+                    (true, tr('Mit CPU auffüllen', 'Fill with CPU'), null),
                   ],
                   selected: fill,
                   onSelected: (v) => game.fillWithBots.value = v ?? false,
@@ -242,13 +242,13 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
             if (mode == GameMode.flag) ...[
               if (game.partner != null) ...[
                 const SizedBox(height: HzSpace.s16),
-                _label(context, tr('ZU ZWEIT', 'TWO PLAYERS')),
+                _label(context, tr('Zu zweit', 'Two players')),
                 ValueListenableBuilder<bool>(
                   valueListenable: game.duoTogether,
                   builder: (context, together, _) => ChoiceRow<bool>(
                     options: [
-                      (true, tr('ZUSAMMEN', 'TOGETHER'), null),
-                      (false, tr('GEGENEINANDER', 'AGAINST EACH OTHER'), null),
+                      (true, tr('Zusammen', 'Together'), null),
+                      (false, tr('Gegeneinander', 'Against each other'), null),
                     ],
                     selected: together,
                     onSelected: (v) => game.duoTogether.value = v ?? together,
@@ -256,7 +256,7 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
                 ),
               ],
               const SizedBox(height: HzSpace.s16),
-              _label(context, 'TEAM'),
+              _label(context, 'Team'),
               _teamPickRow(),
               const SizedBox(height: HzSpace.s8),
               _hint(
@@ -273,7 +273,7 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
               ),
             ] else if (mode != GameMode.defense) ...[
               const SizedBox(height: HzSpace.s16),
-              _label(context, tr('MODUS', 'MODE')),
+              _label(context, tr('Modus', 'Mode')),
               _teamChoice(),
             ],
           ],
@@ -292,8 +292,8 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
         children: [
           ChoiceRow<bool>(
             options: [
-              (false, tr('ALLE GEGEN ALLE', 'FREE FOR ALL'), null),
-              (true, 'TEAMS', null),
+              (false, tr('Alle gegen alle', 'Free for all'), null),
+              (true, 'Teams', null),
             ],
             selected: teams,
             onSelected: (v) => game.teamMode.value = v ?? false,
@@ -304,8 +304,8 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
             const SizedBox(height: HzSpace.s8),
             _hint(
               tr(
-                'AUTO teilt nach Fahrzeug: Neulinge spielen mit Erfahrenen.',
-                'AUTO splits by vehicle: new players team up with veterans.',
+                'Auto teilt nach Fahrzeug: Neulinge spielen mit Erfahrenen.',
+                'Auto splits by vehicle: new players team up with veterans.',
               ),
             ),
           ],
@@ -318,9 +318,9 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
   Widget _teamPickRow() {
     return ChoiceRow<int>(
       options: [
-        (0, 'AUTO', null),
-        (1, tr('ROT', 'RED'), GameConfig.teamColors[1]),
-        (2, tr('BLAU', 'BLUE'), GameConfig.teamColors[2]),
+        (0, 'Auto', null),
+        (1, tr('Rot', 'Red'), GameConfig.teamColors[1]),
+        (2, tr('Blau', 'Blue'), GameConfig.teamColors[2]),
       ],
       selected: _teamPick,
       onSelected: (v) {
@@ -364,7 +364,7 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
     final game = widget.game;
     return [
       const SizedBox(height: HzSpace.s12),
-      Text(tr('WETTER ZUM START', 'OPENING WEATHER'), style: GameType.kennung),
+      Text(tr('Wetter zum Start', 'Opening weather'), style: GameType.kennung),
       const SizedBox(height: HzSpace.s4),
       ValueListenableBuilder<SkyWish>(
         valueListenable: game.skyWish,
@@ -375,9 +375,9 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
               allowNone: true,
               balance: true,
               options: [
-                (Sky.clear, tr('KLAR', 'CLEAR'), null),
-                (Sky.precipitation, tr('NIEDERSCHLAG', 'RAIN, SNOW'), null),
-                (Sky.fog, tr('NEBEL', 'FOG'), null),
+                (Sky.clear, tr('Klar', 'Clear'), null),
+                (Sky.precipitation, tr('Niederschlag', 'Rain, snow'), null),
+                (Sky.fog, tr('Nebel', 'Fog'), null),
               ],
               selected: wish.sky,
               onSelected: (v) =>
@@ -388,8 +388,8 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
               allowNone: true,
               balance: true,
               options: [
-                (false, tr('TAG', 'DAY'), null),
-                (true, tr('NACHT', 'NIGHT'), null),
+                (false, tr('Tag', 'Day'), null),
+                (true, tr('Nacht', 'Night'), null),
               ],
               selected: wish.night,
               onSelected: (v) =>
@@ -406,7 +406,7 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
     final game = widget.game;
     return _Section(
       icon: HorizontSymbols.landscape,
-      title: tr('GELÄNDE', 'TERRAIN'),
+      title: tr('Gelände', 'Terrain'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -417,7 +417,7 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
               balance: true,
               options: [
                 for (var i = 0; i < MapTheme.all.length; i++)
-                  (i, MapTheme.all[i].name.toUpperCase(), null),
+                  (i, MapTheme.all[i].name, null),
               ],
               selected: choice,
               onSelected: (v) => game.mapChoice.value = v,
@@ -460,7 +460,7 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
     final game = widget.game;
     return _Section(
       icon: HorizontSymbols.shield,
-      title: tr('DEIN PANZER', 'YOUR TANK'),
+      title: tr('Dein Panzer', 'Your tank'),
       // Wide, the bars and the paint stand beside the vehicles instead of
       // stretching across the whole width below them.
       child: LayoutBuilder(
@@ -476,7 +476,7 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
                 : Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _label(context, tr('TARNUNG', 'CAMOUFLAGE')),
+                      _label(context, tr('Tarnung', 'Camouflage')),
                       ListenableBuilder(
                         listenable: Listenable.merge([
                           game.progress.rank,
@@ -581,43 +581,49 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
       builder: (context, _) => LayoutBuilder(
         builder: (context, box) {
           final offered = _offeredVehicles();
-          final fit = (((box.maxWidth + 8) / 104).floor()).clamp(
-            2,
-            max(2, offered.length),
-          );
-          // As many on each row as the rows need, so four cards that do
-          // not fit in one row stand two by two instead of three and one.
+          // A grid that follows the count: up to three side by side, and
+          // as many on each row as the rows need. Four stand two by two,
+          // five and six three over two or three, up to nine three by
+          // three; never three and a single one below.
+          final fit = (((box.maxWidth + 8) / 104).floor()).clamp(2, 3);
           final rows = (offered.length / fit).ceil();
-          final columns = max(2, (offered.length / max(1, rows)).ceil());
-          // Phones keep the cards as tall as ever, so the start stays in
-          // reach below them.
+          final columns = min(
+            fit,
+            max(2, (offered.length / max(1, rows)).ceil()),
+          );
+          // Phones keep the cards about as tall as ever, so the start
+          // stays in reach below them.
           final width = min(
             (box.maxWidth - 8 * (columns - 1)) / columns,
             MediaQuery.sizeOf(context).shortestSide >= tabletShortSide
                 ? TankChoice.maxWidth
-                : 112.0,
-          );
+                : 132.0,
+          ).floorToDouble();
           // A last card alone on its row sits in the middle, not at the
           // left edge under the others. The full width, so the rows sit in
           // the middle of the box too: on phones, where the cards keep
           // their size, they stood at the left with a third left empty.
-          return SizedBox(
-            width: double.infinity,
-            child: Wrap(
-              alignment: WrapAlignment.center,
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final type in offered)
-                  TankChoice(
-                    type: type,
-                    width: width.floorToDouble(),
-                    color: game.lobbyColorOf(game.myId, _colorIndex),
-                    selected: type == GameConfig.typeOf(_colorIndex),
-                    locked: !game.progress.vehicleUnlocked(type),
-                    onTap: () => _pick(type: type.index),
-                  ),
-              ],
+          return Center(
+            // Exactly as wide as the columns, so the wrap cannot put one
+            // more card on a row than the grid means to.
+            child: SizedBox(
+              width: columns * width + 8 * (columns - 1),
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final type in offered)
+                    TankChoice(
+                      type: type,
+                      width: width,
+                      color: game.lobbyColorOf(game.myId, _colorIndex),
+                      selected: type == GameConfig.typeOf(_colorIndex),
+                      locked: !game.progress.vehicleUnlocked(type),
+                      onTap: () => _pick(type: type.index),
+                    ),
+                ],
+              ),
             ),
           );
         },
@@ -658,7 +664,7 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
           leave = OutlinedButton.icon(
             onPressed: game.changeMode,
             icon: const Icon(HorizontSymbols.arrowBack),
-            label: _oneLine(tr('ZURÜCK', 'BACK')),
+            label: _oneLine(tr('Zurück', 'Back')),
           );
         } else {
           leave = OutlinedButton.icon(
@@ -678,10 +684,10 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
             // Short enough for half a phone width at full size; the red
             // frame and the warning icon say that the second tap counts.
             label: _oneLine(switch ((_closeArmed, game.isHost.value)) {
-              (true, true) => tr('SCHLIESSEN', 'CLOSE'),
-              (true, false) => tr('VERLASSEN', 'LEAVE'),
-              (false, true) => tr('RAUM SCHLIESSEN', 'CLOSE ROOM'),
-              (false, false) => tr('RAUM VERLASSEN', 'LEAVE ROOM'),
+              (true, true) => tr('Schließen', 'Close'),
+              (true, false) => tr('Verlassen', 'Leave'),
+              (false, true) => tr('Raum schließen', 'Close room'),
+              (false, false) => tr('Raum verlassen', 'Leave room'),
             }),
           );
         }
@@ -706,8 +712,8 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
                       icon: const Icon(HorizontSymbols.flag),
                       label: _oneLine(
                         game.canStart
-                            ? tr('STARTEN', 'START')
-                            : tr('WARTE AUF GASTGEBER', 'WAITING FOR HOST'),
+                            ? tr('Starten', 'Start')
+                            : tr('Warte auf Gastgeber', 'Waiting for host'),
                       ),
                     ),
                   ),
@@ -732,7 +738,7 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
                           onPressed: null,
                           icon: const Icon(HorizontSymbols.movie),
                           label: Text(
-                            tr('WIEDERHOLUNG ANSEHEN', 'WATCH REPLAY'),
+                            tr('Wiederholung ansehen', 'Watch replay'),
                           ),
                         ),
                       ),
@@ -749,8 +755,8 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
                               icon: const Icon(HorizontSymbols.visibility),
                               label: Text(
                                 tr(
-                                  'LAUFENDES GEFECHT BEOBACHTEN',
-                                  'WATCH THE BATTLE IN PROGRESS',
+                                  'Laufendes Gefecht beobachten',
+                                  'Watch the battle in progress',
                                 ),
                               ),
                             ),
@@ -759,14 +765,14 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
                               onPressed: game.watchReplay,
                               icon: const Icon(HorizontSymbols.movie),
                               label: Text(
-                                tr('WIEDERHOLUNG ANSEHEN', 'WATCH REPLAY'),
+                                tr('Wiederholung ansehen', 'Watch replay'),
                               ),
                             ),
                           if (_archive)
                             OutlinedButton.icon(
                               onPressed: () => showReplayArchive(context, game),
                               icon: const Icon(HorizontSymbols.inventory2),
-                              label: Text(tr('ARCHIV', 'ARCHIVE')),
+                              label: Text(tr('Archiv', 'Archive')),
                             ),
                         ],
                       ),
@@ -795,7 +801,7 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
     showGameDialog<void>(
       context: context,
       builder: (dialog) => AlertDialog.adaptive(
-        title: Text(tr('STEUERUNG', 'CONTROLS')),
+        title: Text(tr('Steuerung', 'Controls')),
         content: Text(
           onTv
               ? tr(
@@ -846,7 +852,7 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
         actions: [
           horizontDialogAction(
             dialog,
-            label: tr('EINWEISUNG', 'BRIEFING'),
+            label: tr('Einweisung', 'Briefing'),
             onPressed: () {
               Navigator.of(dialog).pop();
               game.showTutorial();
@@ -880,7 +886,7 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
 
   Widget _label(BuildContext context, String text) => Padding(
     padding: const EdgeInsets.only(top: HzSpace.s4, bottom: HzSpace.s8),
-    child: Kennung(text),
+    child: SectionMark(text),
   );
 
   Widget _hint(String text) => Text(text, style: GameType.caption);
@@ -955,7 +961,7 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _header(context, tr('EINSTELLUNGEN', 'SETTINGS')),
+        _header(context, tr('Einstellungen', 'Settings')),
         const SizedBox(height: HzSpace.s16),
         _columns(
           [_battleSection(context)],
@@ -971,7 +977,7 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
               child: OutlinedButton.icon(
                 onPressed: game.changeMode,
                 icon: const Icon(HorizontSymbols.swapHoriz),
-                label: _oneLine(tr('MODUS WECHSELN', 'CHANGE MODE')),
+                label: _oneLine(tr('Modus wechseln', 'Change mode')),
               ),
             ),
             const SizedBox(width: 12),
@@ -979,7 +985,7 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
               child: FilledButton.icon(
                 onPressed: game.closeSettings,
                 icon: const Icon(HorizontSymbols.check),
-                label: _oneLine(tr('FERTIG', 'DONE')),
+                label: _oneLine(tr('Fertig', 'Done')),
               ),
             ),
           ],
@@ -1013,12 +1019,12 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
         final parts = [
           (host ? game.botLevel.value : theirs!.level).label,
           map == null
-              ? tr('GELÄNDE ZUFÄLLIG', 'RANDOM TERRAIN')
-              : MapTheme.all[map].name.toUpperCase(),
+              ? tr('Gelände zufällig', 'Random terrain')
+              : MapTheme.all[map].name,
           if (mode == GameMode.solo || mode == GameMode.multi)
             (host ? game.teamMode.value : theirs!.teams)
-                ? 'TEAMS'
-                : tr('ALLE GEGEN ALLE', 'FREE FOR ALL'),
+                ? 'Teams'
+                : tr('Alle gegen alle', 'Free for all'),
         ];
         return Align(
           alignment: Alignment.centerLeft,
@@ -1039,7 +1045,7 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
             label: FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(
-                parts.join(horizontMetaSeparator).toUpperCase(),
+                parts.join(horizontMetaSeparator),
                 maxLines: 1,
                 style: GameType.kennung.copyWith(
                   color: host ? GameColors.accentText : GameColors.textMuted,
@@ -1077,8 +1083,8 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
             _header(
               context,
               mode.withOthers
-                  ? tr('WARTERAUM', 'WAITING ROOM')
-                  : tr('BEREITSTELLUNG', 'GET READY'),
+                  ? tr('Warteraum', 'Waiting room')
+                  : tr('Bereitstellung', 'Get ready'),
               extra: [
                 IconButton(
                   tooltip: tr('Steuerung', 'Controls'),
@@ -1300,7 +1306,7 @@ class _Section extends StatelessWidget {
                     color: GameColors.textMuted,
                   ),
                   const SizedBox(width: HzSpace.s8),
-                  Kennung(title!),
+                  SectionMark(title!),
                 ],
               ),
               const SizedBox(height: HzSpace.s12),

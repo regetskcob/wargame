@@ -92,7 +92,7 @@ class TouchControls extends StatelessWidget {
                 width: zoneWidth,
                 child: _FloatingStick(
                   size: stick,
-                  label: tr('FAHREN', 'DRIVE'),
+                  label: tr('Fahren', 'Drive'),
                   homeOnRight: false,
                   onChanged: (v) =>
                       input.drive = v.distance > 0.18 ? (v.dx, v.dy) : null,
@@ -107,7 +107,7 @@ class TouchControls extends StatelessWidget {
                   width: zoneWidth,
                   child: _FloatingStick(
                     size: stick,
-                    label: tr('ZIELEN · FEUER', 'AIM · FIRE'),
+                    label: tr('Zielen · Feuer', 'Aim · Fire'),
                     homeOnRight: true,
                     ring: fireRing,
                     onChanged: (v) {
@@ -230,7 +230,7 @@ class _LookToFireState extends State<_LookToFire> {
           child: Padding(
             padding: const EdgeInsets.all(HzSpace.s8),
             child: IgnorePointer(
-              child: _StickLabel(tr('HINSEHEN · PINCH', 'LOOK · PINCH')),
+              child: _StickLabel(tr('Hinsehen · Pinch', 'Look · Pinch')),
             ),
           ),
         ),
@@ -313,8 +313,8 @@ class _AssistToggleState extends State<_AssistToggle> {
               children: [
                 Text(
                   on
-                      ? tr('ZIELHILFE AN', 'AIM ASSIST ON')
-                      : tr('ZIELHILFE AUS', 'AIM ASSIST OFF'),
+                      ? tr('Zielhilfe an', 'Aim assist on')
+                      : tr('Zielhilfe aus', 'Aim assist off'),
                   style: GameType.hudMark.copyWith(color: color),
                 ),
                 // It also pulls the trigger, which spends the shells: say so.
@@ -426,9 +426,9 @@ class _SpecialButtonState extends State<_SpecialButton> {
               color: color,
             ),
             Text(switch (widget.weapon) {
-              SpecialWeapon.drone => tr('DROHNE', 'DRONE'),
-              SpecialWeapon.mortar => tr('MÖRSER', 'MORTAR'),
-              _ => tr('GRANATE', 'GRENADE'),
+              SpecialWeapon.drone => tr('Drohne', 'Drone'),
+              SpecialWeapon.mortar => tr('Mörser', 'Mortar'),
+              _ => tr('Granate', 'Grenade'),
             }, style: mark),
             Text('×${widget.charges}', style: mark),
           ],

@@ -41,7 +41,7 @@ class ClosedOverlay extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    tr('WARTERAUM GESCHLOSSEN', 'WAITING ROOM CLOSED'),
+                    tr('Warteraum geschlossen', 'Waiting room closed'),
                     style: Theme.of(context).textTheme.headlineMedium,
                   ),
                   const SizedBox(height: HzSpace.s12),
@@ -59,7 +59,7 @@ class ClosedOverlay extends StatelessWidget {
                   FilledButton.icon(
                     onPressed: game.backToStart,
                     icon: const Icon(HorizontSymbols.home),
-                    label: Text(tr('ZUR STARTSEITE', 'TO THE START PAGE')),
+                    label: Text(tr('Zur Startseite', 'To the start page')),
                   ),
                 ],
               ),

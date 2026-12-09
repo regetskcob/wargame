@@ -21,8 +21,8 @@ import '../../l10n/l10n.dart';
 /// after a few waves.
 enum TowerKind {
   cannon(
-    'KANONE',
-    'CANNON',
+    'Kanone',
+    'Cannon',
     cost: 100,
     range: 420,
     cooldown: 0.45,
@@ -30,8 +30,8 @@ enum TowerKind {
     shotSpeed: 560,
   ),
   flak(
-    'FLAK',
-    'FLAK',
+    'Flak',
+    'Flak',
     cost: 120,
     range: 600,
     cooldown: 0.16,
@@ -43,8 +43,8 @@ enum TowerKind {
     traverse: 10,
   ),
   mortar(
-    'MÖRSER',
-    'MORTAR',
+    'Mörser',
+    'Mortar',
     cost: 150,
     range: 620,
     cooldown: 2.4,
@@ -53,8 +53,8 @@ enum TowerKind {
     minRange: 130,
   ),
   howitzer(
-    'HAUBITZE',
-    'HOWITZER',
+    'Haubitze',
+    'Howitzer',
     cost: 220,
     range: 1050,
     cooldown: 4.2,
@@ -67,8 +67,8 @@ enum TowerKind {
   // Its rifles and machine gun take turns: [cooldown] is the gap between
   // two shots of the whole trench, as long as all its men are there.
   trench(
-    'GRABEN',
-    'TRENCH',
+    'Graben',
+    'Trench',
     cost: 60,
     range: 260,
     cooldown: 0.35,
@@ -78,8 +78,8 @@ enum TowerKind {
     fromWave: 2,
   ),
   rockets(
-    'RAKETEN',
-    'ROCKETS',
+    'Raketen',
+    'Rockets',
     cost: 260,
     range: 640,
     cooldown: 1.4,

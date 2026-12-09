@@ -60,10 +60,7 @@ class _CountdownOverlayState extends State<CountdownOverlay> {
                   ValueListenableBuilder<String>(
                     valueListenable: widget.game.mapName,
                     builder: (context, name, _) => Text(
-                      tr(
-                        'GELÄNDE: ${name.toUpperCase()}',
-                        'TERRAIN: ${name.toUpperCase()}',
-                      ),
+                      tr('Gelände: $name', 'Terrain: $name'),
                       style: GameType.title,
                     ),
                   ),
@@ -74,10 +71,7 @@ class _CountdownOverlayState extends State<CountdownOverlay> {
                         : Padding(
                             padding: const EdgeInsets.only(top: HzSpace.s4),
                             child: Text(
-                              tr(
-                                'WETTER: ${label.toUpperCase()}',
-                                'WEATHER: ${label.toUpperCase()}',
-                              ),
+                              tr('Wetter: $label', 'Weather: $label'),
                               style: GameType.kennung,
                             ),
                           ),
@@ -87,13 +81,13 @@ class _CountdownOverlayState extends State<CountdownOverlay> {
                   Text(
                     seconds > 0
                         ? '$seconds'
-                        : tr('Feuer frei!', 'Fire at will!').toUpperCase(),
+                        : tr('Feuer frei!', 'Fire at will!'),
                     style: seconds > 0
                         ? GameType.dataLarge.copyWith(fontSize: 96, height: 1.2)
                         // Same line height as the number: the plate
                         // keeps its height when the count runs out.
-                        : GameType.display.copyWith(
-                            height: 96 * 1.2 / GameType.display.fontSize!,
+                        : GameType.banner.copyWith(
+                            height: 96 * 1.2 / GameType.banner.fontSize!,
                           ),
                   ),
                   ValueListenableBuilder<bool>(
@@ -103,8 +97,8 @@ class _CountdownOverlayState extends State<CountdownOverlay> {
                             padding: const EdgeInsets.only(top: HzSpace.s12),
                             child: Text(
                               tr(
-                                'LINKS FAHREN  ·  RECHTS DEN TURM ZIELEN',
-                                'LEFT TO DRIVE  ·  RIGHT TO AIM THE TURRET',
+                                'Links fahren  ·  Rechts den Turm zielen',
+                                'Left to drive  ·  Right to aim the turret',
                               ),
                               style: GameType.kennung.copyWith(
                                 color: GameColors.text,

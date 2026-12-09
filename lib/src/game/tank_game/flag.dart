@@ -131,8 +131,8 @@ extension TankGameFlag on TankGame {
         _flagOvertime = true;
         showNotice(
           tr(
-            'VERLÄNGERUNG: DIE NÄCHSTE FAHNE ENTSCHEIDET',
-            'OVERTIME: THE NEXT FLAG DECIDES',
+            'Verlängerung: die nächste Fahne entscheidet',
+            'Overtime: the next flag decides',
           ),
         );
       }
@@ -189,8 +189,8 @@ extension TankGameFlag on TankGame {
     activeRound
       ..left.remove(to)
       ..flagHost = to;
-    final name = to == myId ? tr('DU', 'YOU') : _nameOf(to).toUpperCase();
-    showNotice(tr('$name FÜHRT JETZT DIE FAHNEN', '$name NOW RUNS THE FLAGS'));
+    final name = to == myId ? tr('Du', 'You') : _nameOf(to);
+    showNotice(tr('$name führt jetzt die Fahnen', '$name now runs the flags'));
   }
 
   /// What a flag message means for this player, said in a few words.
@@ -204,35 +204,35 @@ extension TankGameFlag on TankGame {
     final who = by == null
         ? ''
         : by == myId
-        ? tr('DU', 'YOU')
-        : _nameOf(by).toUpperCase();
+        ? tr('Du', 'You')
+        : _nameOf(by);
     final side = GameConfig.teamNames[payload.team];
     final other = GameConfig.teamNames[FlagMatch.otherTeam(payload.team)];
     final score = '${payload.red}:${payload.blue}';
     showNotice(switch (payload.action) {
       FlagAction.take when by == myId => tr(
-        'DU HAST DIE FAHNE! AB ZUM EIGENEN STÜTZPUNKT',
-        'YOU HAVE THE FLAG! BACK TO YOUR BASE',
+        'Du hast die Fahne! Ab zum eigenen Stützpunkt',
+        'You have the flag! Back to your base',
       ),
       FlagAction.take when mine => tr(
-        '$who HAT EURE FAHNE!',
-        '$who HAS YOUR FLAG!',
+        '$who hat eure Fahne!',
+        '$who has your flag!',
       ),
       FlagAction.take => tr(
-        '$who HAT DIE FAHNE VON $side',
-        '$who HAS THE $side FLAG',
+        '$who hat die Fahne von $side',
+        '$who has the $side flag',
       ),
       FlagAction.drop => tr(
-        'FAHNE VON $side LIEGT IM FELD',
-        'THE $side FLAG IS DOWN',
+        'Fahne von $side liegt im Feld',
+        'The $side flag is down',
       ),
       FlagAction.back => tr(
-        'FAHNE VON $side IST ZURÜCK',
-        'THE $side FLAG IS BACK',
+        'Fahne von $side ist zurück',
+        'The $side flag is back',
       ),
       FlagAction.capture => tr(
-        '$other EROBERT DIE FAHNE · $score',
-        '$other CAPTURES THE FLAG · $score',
+        '$other erobert die Fahne · $score',
+        '$other captures the flag · $score',
       ),
       FlagAction.sync => '',
     });

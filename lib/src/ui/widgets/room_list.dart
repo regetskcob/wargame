@@ -1,3 +1,5 @@
+import 'panel.dart';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:horizont/horizont.dart';
@@ -55,7 +57,7 @@ class _RoomListState extends State<RoomList> {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Kennung(tr('Offene Räume', 'Open rooms')),
+        SectionMark(tr('Offene Räume', 'Open rooms')),
         const SizedBox(height: HzSpace.s8),
         ListenableBuilder(
           listenable: Listenable.merge([
@@ -110,7 +112,7 @@ class _RoomListState extends State<RoomList> {
                   // the field, the code itself is set in mono.
                   style: GameType.data.copyWith(letterSpacing: 0.08 * 14),
                   decoration: InputDecoration(
-                    hintText: tr('RAUMCODE', 'ROOM CODE'),
+                    hintText: tr('Raumcode', 'Room code'),
                     counterText: '',
                   ),
                   onSubmitted: _join,
@@ -121,7 +123,7 @@ class _RoomListState extends State<RoomList> {
             TextButton(
               onPressed: () => _join(_code.text),
               style: TextButton.styleFrom(foregroundColor: GameColors.text),
-              child: Text(tr('BEITRETEN', 'JOIN')),
+              child: Text(tr('Beitreten', 'Join')),
             ),
           ],
         ),
@@ -156,12 +158,12 @@ class _RoomListState extends State<RoomList> {
             onPressed: full || taken ? null : () => _join(room.room),
             child: Text(
               full
-                  ? tr('VOLL', 'FULL')
+                  ? tr('Voll', 'Full')
                   : taken
-                  ? tr('BELEGT', 'TAKEN')
+                  ? tr('Belegt', 'Taken')
                   : room.inMatch
-                  ? tr('ZUSEHEN', 'WATCH')
-                  : tr('BEITRETEN', 'JOIN'),
+                  ? tr('Zusehen', 'Watch')
+                  : tr('Beitreten', 'Join'),
             ),
           ),
         ],

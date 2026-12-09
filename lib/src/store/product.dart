@@ -22,8 +22,8 @@ enum Product {
   String get storeId => 'de.regetskcob.wargame.$key';
 
   String get title => switch (this) {
-    supporter => tr('UNTERSTÜTZER', 'SUPPORTER'),
-    commander => tr('KOMMANDEUR', 'COMMANDER'),
+    supporter => tr('Unterstützer', 'Supporter'),
+    commander => tr('Kommandeur', 'Commander'),
   };
 
   String get benefit => switch (this) {

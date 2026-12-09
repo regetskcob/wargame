@@ -76,7 +76,7 @@ class _PilotCardState extends State<PilotCard> {
                       children: [
                         Text(
                           '${supporter ? '★ ' : ''}${commander ? '◆ ' : ''}'
-                          '${rank.title.toUpperCase()} · ${tr('STUFE', 'LEVEL')} ${rank.level}',
+                          '${rank.title} · ${tr('Stufe', 'Level')} ${rank.level}',
                           style: GameType.kennung,
                         ),
                         const SizedBox(height: HzSpace.s4),
@@ -118,7 +118,7 @@ class _PilotCardState extends State<PilotCard> {
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      Kennung(tr('Wertung', 'Rating')),
+                      SectionMark(tr('Wertung', 'Rating')),
                     ],
                   ),
                 ],
@@ -169,7 +169,7 @@ class _PilotCardState extends State<PilotCard> {
       ..sort((a, b) => (b.rounds ?? 0).compareTo(a.rounds ?? 0));
     return [
       const SizedBox(height: HzSpace.s12),
-      Kennung(tr('Einsatzakte', 'Service record')),
+      SectionMark(tr('Einsatzakte', 'Service record')),
       const SizedBox(height: HzSpace.s4),
       if (rows.isEmpty)
         Text(
@@ -319,7 +319,7 @@ class BadgeChip extends StatelessWidget {
             ),
             const SizedBox(width: HzSpace.s4),
             Text(
-              achievement.title.toUpperCase(),
+              achievement.title,
               style: GameType.kennung.copyWith(color: color),
             ),
           ],

@@ -152,10 +152,10 @@ class StatBars extends StatelessWidget {
   static List<(String, double)> rowsOf(TankType type) {
     final stats = TankStats.of(type);
     return [
-      (tr('PANZERUNG', 'ARMOUR'), stats.maxHp / _max((s) => s.maxHp)),
-      (tr('TEMPO', 'SPEED'), stats.speed / _max((s) => s.speed)),
-      (tr('WENDIGKEIT', 'AGILITY'), stats.turnRate / _max((s) => s.turnRate)),
-      (tr('FEUERKRAFT', 'FIREPOWER'), stats.dps / _max((s) => s.dps)),
+      (tr('Panzerung', 'Armour'), stats.maxHp / _max((s) => s.maxHp)),
+      (tr('Tempo', 'Speed'), stats.speed / _max((s) => s.speed)),
+      (tr('Wendigkeit', 'Agility'), stats.turnRate / _max((s) => s.turnRate)),
+      (tr('Feuerkraft', 'Firepower'), stats.dps / _max((s) => s.dps)),
     ];
   }
 

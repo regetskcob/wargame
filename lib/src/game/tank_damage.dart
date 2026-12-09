@@ -6,9 +6,9 @@ import '../l10n/l10n.dart';
 enum DamageStage {
   intact(0, null, null),
   scratched(0.15, null, null),
-  damaged(0.4, 'KETTE BESCHÄDIGT', 'TRACK DAMAGED'),
-  crippled(0.65, 'MOTOR BESCHÄDIGT', 'ENGINE DAMAGED'),
-  burning(0.82, 'PANZER BRENNT', 'TANK ON FIRE');
+  damaged(0.4, 'Kette beschädigt', 'Track damaged'),
+  crippled(0.65, 'Motor beschädigt', 'Engine damaged'),
+  burning(0.82, 'Panzer brennt', 'Tank on fire');
 
   const DamageStage(this.threshold, this._noticeDe, this._noticeEn);
 

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:horizont/testing.dart';
+import 'package:spielwerk/testing.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 import 'package:horizont/horizont.dart';
@@ -16,7 +16,7 @@ import '../../helpers/fakes.dart';
 void main() {
   // The real font: the test font is far wider and would wrap the rows.
   setUpAll(() async {
-    await loadHorizontFonts();
+    await loadSpielwerkFonts();
   });
 
   setUp(() async {
@@ -47,7 +47,7 @@ void main() {
 
   testWidgets('copy and share sit side by side in the invite', (tester) async {
     await show(tester, RoomInvite(game: offlineGame()));
-    final copy = tester.getRect(find.text('KOPIEREN'));
+    final copy = tester.getRect(find.text('Kopieren'));
     final share = tester.getRect(find.byIcon(HorizontSymbols.iosShare));
     expect(share.center.dy, closeTo(copy.center.dy, 1));
     expect(find.text('TEILEN'), findsNothing);
@@ -65,8 +65,8 @@ void main() {
           ),
         )
         .inflate(HzLine.hairline);
-    final private = chip('PRIVAT');
-    final public = chip('ÖFFENTLICH');
+    final private = chip('Privat');
+    final public = chip('Öffentlich');
     expect(private.width, closeTo(public.width, 1));
     expect(private.top, greaterThan(copyButton.bottom));
     expect(copyButton.height, 48);
@@ -78,7 +78,7 @@ void main() {
   testWidgets('the room code, join and scan share one row', (tester) async {
     await show(tester, RoomList(game: offlineGame()));
     final field = tester.getRect(find.byType(TextField));
-    final join = tester.getRect(find.text('BEITRETEN'));
+    final join = tester.getRect(find.text('Beitreten'));
     expect(join.center.dy, closeTo(field.center.dy, 12));
     expect(find.text('QR-CODE SCANNEN'), findsNothing);
     expect(tester.takeException(), isNull);

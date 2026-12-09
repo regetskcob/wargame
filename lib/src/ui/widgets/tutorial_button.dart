@@ -34,7 +34,7 @@ class TutorialButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final label = tr('EINWEISUNG', 'BRIEFING');
+    final label = tr('Einweisung', 'Briefing');
     return ValueListenableBuilder<bool>(
       valueListenable: game.tutorialDone,
       builder: (context, done, _) => switch ((placement, done)) {

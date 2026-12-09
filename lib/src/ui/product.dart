@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:horizont/horizont.dart';
+import 'package:spielwerk/spielwerk.dart';
 
 /// Panzergefecht as a product on Horizont: the accent "Signalgelb" and the glyph.
 ///
@@ -35,6 +36,16 @@ const panzergefecht = HorizontProduct(
     textFaint: Color(0xFF7D8466),
   ),
   mark: HorizontGlyph(_tank),
+);
+
+/// Panzergefecht as a game on Spielwerk, the design system the games of
+/// Kalkar IT share: the product above, played on the dark ground only, with
+/// Mona Sans as the display voice: the game carries no serif, unlike
+/// Bahnbaron (Playfair).
+const panzergefechtGame = SwGame(
+  product: panzergefecht,
+  display: SwDisplay.sans,
+  brightness: Brightness.dark,
 );
 
 // The tank in side view on the line. Drawn in a box of 100 by 100 with the

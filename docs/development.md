@@ -510,9 +510,11 @@ python3 -m http.server -d /tmp/site 8000
 
 ## Fonts
 
-The game uses the four typefaces of the design system
-[Horizont](https://github.com/regetskcob/horizont): Mona Sans for everything
-you operate, Mona Sans Display Expanded in capitals for headlines,
+The game uses the typefaces of the design system
+[Horizont](https://github.com/regetskcob/horizont) , through Spielwerk,
+the layer the games share on top of it. No serif is used. Nothing is set in capitals: texts are written in normal
+case and no widget uppercases them. From Horizont: Mona Sans for everything
+you operate and for headlines,
 Monaspace Argon with tabular figures for every value that is measured
 (scores, times, codes, the HUD's marks), and Literata for long reading text.
 The menus follow Horizont's soft style: section labels (Kennungen) and

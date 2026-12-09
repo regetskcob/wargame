@@ -24,8 +24,8 @@ class WelcomeView extends StatelessWidget {
   Widget build(BuildContext context) {
     final account = _Box(
       icon: HorizontSymbols.verifiedUser,
-      title: tr('MIT KONTO', 'WITH ACCOUNT'),
-      kicker: tr('FORTSCHRITT AUF JEDEM GERÄT', 'PROGRESS ON EVERY DEVICE'),
+      title: tr('Mit Konto', 'With account'),
+      kicker: tr('Fortschritt auf jedem Gerät', 'Progress on every device'),
       child: AccountPanel(
         accounts: game.accounts,
         embedded: true,
@@ -37,8 +37,8 @@ class WelcomeView extends StatelessWidget {
     // button sits on the same line as the account's.
     Widget guest({bool stretched = false}) => _Box(
       icon: HorizontSymbols.person,
-      title: tr('ALS GAST', 'AS GUEST'),
-      kicker: tr('OHNE KONTO SPIELEN', 'PLAY WITHOUT AN ACCOUNT'),
+      title: tr('Als Gast', 'As guest'),
+      kicker: tr('Ohne Konto spielen', 'Play without an account'),
       stretched: stretched,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -60,7 +60,7 @@ class WelcomeView extends StatelessWidget {
           FilledButton.icon(
             onPressed: game.playAsGuest,
             icon: const Icon(HorizontSymbols.chevronRight),
-            label: Text(tr('ALS GAST SPIELEN', 'PLAY AS GUEST')),
+            label: Text(tr('Als Gast spielen', 'Play as guest')),
           ),
         ],
       ),
@@ -75,9 +75,9 @@ class WelcomeView extends StatelessWidget {
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  'PANZERGEFECHT',
+                  'Panzergefecht',
                   maxLines: 1,
-                  style: Theme.of(context).textTheme.headlineLarge,
+                  style: GameType.display,
                 ),
               ),
             ),
@@ -188,7 +188,7 @@ class _Box extends StatelessWidget {
             const SizedBox(height: HzSpace.s12),
             Text(title, style: GameType.title),
             const SizedBox(height: HzSpace.s4),
-            Kennung(kicker),
+            SectionMark(kicker),
             if (stretched) Expanded(child: child) else child,
           ],
         ),

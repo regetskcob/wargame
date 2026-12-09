@@ -116,7 +116,7 @@ class _AccountPageState extends State<AccountPage> {
     final confirmed = await showGameDialog<bool>(
       context: context,
       builder: (context) => AlertDialog.adaptive(
-        title: Text(tr('KONTO LÖSCHEN?', 'DELETE ACCOUNT?')),
+        title: Text(tr('Konto löschen?', 'Delete account?')),
         content: Text(
           tr(
             'Dein Konto ${_game.accounts.email ?? ''} wird mit Rang, Wertung, '
@@ -131,12 +131,12 @@ class _AccountPageState extends State<AccountPage> {
         actions: [
           horizontDialogAction(
             context,
-            label: tr('ABBRECHEN', 'CANCEL'),
+            label: tr('Abbrechen', 'Cancel'),
             onPressed: () => Navigator.of(context).pop(false),
           ),
           horizontDialogAction(
             context,
-            label: tr('ENDGÜLTIG LÖSCHEN', 'DELETE PERMANENTLY'),
+            label: tr('Endgültig löschen', 'Delete permanently'),
             primary: true,
             destructive: true,
             onPressed: () => Navigator.of(context).pop(true),
@@ -282,7 +282,7 @@ class _AccountPageState extends State<AccountPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      tr('VIBRATION', 'VIBRATION'),
+                      tr('Vibration', 'Vibration'),
                       style: GameType.label.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
@@ -335,7 +335,7 @@ class _AccountPageState extends State<AccountPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const SizedBox(height: HzSpace.s24),
-                  Kennung(tr('KONTO LÖSCHEN', 'DELETE ACCOUNT')),
+                  SectionMark(tr('Konto löschen', 'Delete account')),
                   const SizedBox(height: HzSpace.s8),
                   Text(
                     tr(
@@ -366,7 +366,7 @@ class _AccountPageState extends State<AccountPage> {
                             ),
                           )
                         : const Icon(HorizontSymbols.deleteForever),
-                    label: Text(tr('KONTO LÖSCHEN', 'DELETE ACCOUNT')),
+                    label: Text(tr('Konto löschen', 'Delete account')),
                   ),
                   if (_error != null) ...[
                     const SizedBox(height: HzSpace.s8),
@@ -468,7 +468,7 @@ class _AccountPageState extends State<AccountPage> {
   Widget _title(BuildContext context, {required bool narrow}) {
     final title = Row(
       children: [
-        Expanded(child: Text(tr('KONTO', 'ACCOUNT'), style: GameType.headline)),
+        Expanded(child: Text(tr('Konto', 'Account'), style: GameType.headline)),
         if (!narrow) const _Language(),
         const SizedBox(width: HzSpace.s4),
         IconButton(
@@ -524,7 +524,7 @@ class _ControllerBox extends StatelessWidget {
                   size: HzIconSize.row,
                 ),
                 const SizedBox(width: HzSpace.s8),
-                Kennung(tr('CONTROLLER', 'CONTROLLERS')),
+                SectionMark(tr('Controller', 'Controllers')),
               ],
             ),
             const SizedBox(height: HzSpace.s8),
@@ -551,8 +551,7 @@ class _Language extends StatelessWidget {
         child: ChoiceRow<AppLang>(
           minHeight: 32,
           options: [
-            for (final lang in AppLang.values)
-              (lang, lang.label.toUpperCase(), null),
+            for (final lang in AppLang.values) (lang, lang.label, null),
           ],
           selected: current,
           onSelected: (lang) {

@@ -1,3 +1,5 @@
+import 'panel.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -146,7 +148,7 @@ class _LeaderboardState extends State<Leaderboard> {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Kennung(tr('Bestenliste', 'Leaderboard')),
+        SectionMark(tr('Bestenliste', 'Leaderboard')),
         const SizedBox(height: HzSpace.s8),
         _total(context),
       ],
@@ -213,7 +215,7 @@ class _LeaderboardState extends State<Leaderboard> {
               ),
               TextButton(
                 onPressed: () => setState(_reload),
-                child: Text(tr('NEU LADEN', 'RELOAD')),
+                child: Text(tr('Neu laden', 'Reload')),
               ),
             ],
           );
@@ -282,10 +284,10 @@ class _LeaderboardState extends State<Leaderboard> {
   // The rank column has no heading, its numbers speak for themselves.
   static List<String> get _labels => [
     '',
-    'PILOT',
-    tr('PUNKTE', 'POINTS'),
-    tr('GEWONNEN', 'WINS'),
-    tr('ABSCHÜSSE', 'KILLS'),
+    'Pilot',
+    tr('Punkte', 'Points'),
+    tr('Gewonnen', 'Wins'),
+    tr('Abschüsse', 'Kills'),
   ];
 
   TableRow _headerOf(List<String> labels) {

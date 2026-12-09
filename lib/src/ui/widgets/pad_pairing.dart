@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:horizont/horizont.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import 'package:spielwerk/spielwerk.dart';
 
 import '../../game/tank_game.dart';
 import '../../net/pad_link.dart';
@@ -40,7 +41,7 @@ class ControllerSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (heading) ...[
-          Kennung(tr('CONTROLLER', 'CONTROLLER')),
+          SectionMark(tr('Controller', 'Controller')),
           const SizedBox(height: HzSpace.s8),
         ],
         if (phone) _BecomePad(game: game) else _ScreenPairing(game: game),
@@ -128,15 +129,15 @@ class _ScreenPairing extends StatelessWidget {
                 icon: const Icon(HorizontSymbols.qrCode2),
                 label: Text(
                   paired != null
-                      ? tr('CODE ZEIGEN', 'SHOW CODE')
-                      : tr('HANDY KOPPELN', 'PAIR PHONE'),
+                      ? tr('Code zeigen', 'Show code')
+                      : tr('Handy koppeln', 'Pair phone'),
                 ),
               ),
               if (paired != null)
                 OutlinedButton.icon(
                   onPressed: () => unawaited(pad.close()),
                   icon: const Icon(HorizontSymbols.linkOff),
-                  label: Text(tr('TRENNEN', 'UNPAIR')),
+                  label: Text(tr('Trennen', 'Unpair')),
                 ),
             ],
           ),
@@ -193,11 +194,11 @@ class _BecomePad extends StatelessWidget {
             FilledButton.icon(
               onPressed: () => _scan(context),
               icon: const Icon(HorizontSymbols.qrCodeScanner),
-              label: Text(tr('ALS CONTROLLER NUTZEN', 'USE AS CONTROLLER')),
+              label: Text(tr('Als Controller nutzen', 'Use as controller')),
             ),
             TextButton(
               onPressed: () => _type(context),
-              child: Text(tr('CODE EINGEBEN', 'ENTER CODE')),
+              child: Text(tr('Code eingeben', 'Enter code')),
             ),
           ],
         ),
@@ -235,7 +236,7 @@ class _CodeDialogState extends State<_CodeDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog.adaptive(
-      title: Text(tr('KOPPLUNGSCODE', 'PAIRING CODE')),
+      title: Text(tr('Kopplungscode', 'Pairing code')),
       // The Cupertino dialog on iOS and macOS has no Material for the field.
       content: Material(
         type: MaterialType.transparency,
@@ -259,12 +260,12 @@ class _CodeDialogState extends State<_CodeDialog> {
       actions: [
         horizontDialogAction(
           context,
-          label: tr('ABBRECHEN', 'CANCEL'),
+          label: tr('Abbrechen', 'Cancel'),
           onPressed: () => Navigator.of(context).pop(),
         ),
         horizontDialogAction(
           context,
-          label: tr('VERBINDEN', 'CONNECT'),
+          label: tr('Verbinden', 'Connect'),
           primary: true,
           onPressed: _submit,
         ),
@@ -338,7 +339,7 @@ class _PadPairingDialogState extends State<PadPairingDialog> {
               children: [
                 Expanded(
                   child: Text(
-                    tr('HANDY KOPPELN', 'PAIR PHONE'),
+                    tr('Handy koppeln', 'Pair phone'),
                     style: GameType.title,
                   ),
                 ),
@@ -370,37 +371,38 @@ class _PadPairingDialogState extends State<PadPairingDialog> {
               Center(
                 child: Column(
                   children: [
-                    // A camera needs dark modules on a light ground with a
+                    // The code card every game on Spielwerk shows to pair:
+                    // the picture to scan, the code in the data voice. A
+                    // camera needs dark modules on a light ground with a
                     // quiet zone: ink as the ground, the sunken surface as
                     // the modules.
-                    DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: GameColors.text,
-                        borderRadius: BorderRadius.circular(HzSoft.control),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(HzSpace.s12),
-                        child: QrImageView(
-                          data: padLink(code),
-                          size: 200,
-                          padding: EdgeInsets.zero,
-                          backgroundColor: GameColors.text,
-                          errorCorrectionLevel: QrErrorCorrectLevel.M,
-                          eyeStyle: QrEyeStyle(
-                            eyeShape: QrEyeShape.square,
-                            color: GameColors.sunken,
-                          ),
-                          dataModuleStyle: QrDataModuleStyle(
-                            dataModuleShape: QrDataModuleShape.square,
-                            color: GameColors.sunken,
+                    SwCodeCard(
+                      code: spacedPadCode(code),
+                      strings: swStrings,
+                      qr: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: GameColors.text,
+                          borderRadius: BorderRadius.circular(HzSoft.control),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(HzSpace.s12),
+                          child: QrImageView(
+                            data: padLink(code),
+                            size: 200,
+                            padding: EdgeInsets.zero,
+                            backgroundColor: GameColors.text,
+                            errorCorrectionLevel: QrErrorCorrectLevel.M,
+                            eyeStyle: QrEyeStyle(
+                              eyeShape: QrEyeShape.square,
+                              color: GameColors.sunken,
+                            ),
+                            dataModuleStyle: QrDataModuleStyle(
+                              dataModuleShape: QrDataModuleShape.square,
+                              color: GameColors.sunken,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: HzSpace.s12),
-                    SelectableText(
-                      spacedPadCode(code),
-                      style: GameType.dataLarge.copyWith(letterSpacing: 4),
                     ),
                     const SizedBox(height: HzSpace.s8),
                     ValueListenableBuilder<String?>(
@@ -446,7 +448,7 @@ class _PadPairingDialogState extends State<PadPairingDialog> {
                   unawaited(_pad.close());
                   Navigator.of(context).pop();
                 },
-                child: Text(tr('KOPPLUNG BEENDEN', 'END PAIRING')),
+                child: Text(tr('Kopplung beenden', 'End pairing')),
               ),
             ),
           ],

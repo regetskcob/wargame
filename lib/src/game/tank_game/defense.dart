@@ -271,7 +271,7 @@ extension TankGameDefense on TankGame {
       );
     }
     if (lane == myLane) {
-      showNotice(tr('EIGENE INFANTERIE RÜCKT AUS', 'OWN INFANTRY MOVING OUT'));
+      showNotice(tr('Eigene Infanterie rückt aus', 'Own infantry moving out'));
     }
   }
 
@@ -457,14 +457,14 @@ extension TankGameDefense on TankGame {
       return;
     }
     if (next != myId) {
-      final name = _nameOf(next).toUpperCase();
+      final name = _nameOf(next);
       showNotice(
-        tr('$name FÜHRT JETZT DIE WELLEN', '$name NOW RUNS THE WAVES'),
+        tr('$name führt jetzt die Wellen', '$name now runs the waves'),
       );
       return;
     }
     _takeOverDefense(activeRound);
-    showNotice(tr('DU FÜHRST JETZT DIE WELLEN', 'YOU NOW RUN THE WAVES'));
+    showNotice(tr('Du führst jetzt die Wellen', 'You now run the waves'));
   }
 
   /// This client is the new host: the enemies and comrades the old host
@@ -615,8 +615,8 @@ extension TankGameDefense on TankGame {
       }
     }
     aliveCount.value = activeRound.alive.length;
-    final name = to == myId ? tr('DU', 'YOU') : _nameOf(to).toUpperCase();
-    showNotice(tr('$name FÜHRT JETZT DIE WELLEN', '$name NOW RUNS THE WAVES'));
+    final name = to == myId ? tr('Du', 'You') : _nameOf(to);
+    showNotice(tr('$name führt jetzt die Wellen', '$name now runs the waves'));
   }
 
   void _applyDefense(DefensePayload state) {
@@ -643,10 +643,10 @@ extension TankGameDefense on TankGame {
       final hq = state.hqOf(lane);
       showNotice(
         tr(
-          'STÜTZPUNKT AUSGEBAUT: ${GameConfig.hqName(hq)}  '
-              '+${GameConfig.hqTowerStep} GESCHÜTZE',
-          'BASE UPGRADED: ${GameConfig.hqName(hq)}  '
-              '+${GameConfig.hqTowerStep} TURRETS',
+          'Stützpunkt ausgebaut: ${GameConfig.hqName(hq)}  '
+              '+${GameConfig.hqTowerStep} Geschütze',
+          'Base upgraded: ${GameConfig.hqName(hq)}  '
+              '+${GameConfig.hqTowerStep} guns',
         ),
       );
       AudioService.play('win', volume: 0.5);
@@ -655,10 +655,10 @@ extension TankGameDefense on TankGame {
     if (before != null && until != null && until != before.until) {
       showNotice(
         before.extended
-            ? tr('VERLÄNGERT BIS WELLE $until', 'EXTENDED TO WAVE $until')
+            ? tr('Verlängert bis Welle $until', 'Extended to wave $until')
             : tr(
-                'VERLÄNGERT BIS WELLE $until: STUFE 4 UND 5, RAKETENWERFER',
-                'EXTENDED TO WAVE $until: LEVELS 4 AND 5, ROCKET LAUNCHERS',
+                'Verlängert bis Welle $until: Stufe 4 und 5, Raketenwerfer',
+                'Extended to wave $until: levels 4 and 5, rocket launchers',
               ),
       );
       AudioService.play('go', volume: 0.6);
@@ -666,8 +666,8 @@ extension TankGameDefense on TankGame {
       // An older host extends without an end.
       showNotice(
         tr(
-          'VERLÄNGERUNG: STUFE 4 UND 5, RAKETENWERFER',
-          'EXTENSION: LEVELS 4 AND 5, ROCKET LAUNCHERS',
+          'Verlängerung: Stufe 4 und 5, Raketenwerfer',
+          'Extension: levels 4 and 5, rocket launchers',
         ),
       );
       AudioService.play('go', volume: 0.6);
@@ -681,17 +681,17 @@ extension TankGameDefense on TankGame {
       showNotice(
         state.deciding || state.result == DefenseResult.won
             ? tr(
-                'ALLE ${state.wave} WELLEN ABGEWEHRT  +${GameConfig.waveBonus}',
-                'ALL ${state.wave} WAVES REPELLED  +${GameConfig.waveBonus}',
+                'Alle ${state.wave} Wellen abgewehrt  +${GameConfig.waveBonus}',
+                'All ${state.wave} waves repelled  +${GameConfig.waveBonus}',
               )
             : tr(
-                'WELLE ${state.wave} ABGEWEHRT  +${GameConfig.waveBonus}',
-                'WAVE ${state.wave} REPELLED  +${GameConfig.waveBonus}',
+                'Welle ${state.wave} abgewehrt  +${GameConfig.waveBonus}',
+                'Wave ${state.wave} repelled  +${GameConfig.waveBonus}',
               ),
       );
     } else if (before != null && state.wave > before.wave) {
       showNotice(
-        tr('WELLE ${state.wave} ROLLT AN', 'WAVE ${state.wave} INCOMING'),
+        tr('Welle ${state.wave} rollt an', 'Wave ${state.wave} incoming'),
       );
       AudioService.play('go', volume: 0.6);
     }
@@ -743,7 +743,7 @@ extension TankGameDefense on TankGame {
             onRoad: !build.isGun,
           );
     if (reason != null) {
-      showNotice(reason.toUpperCase());
+      showNotice(reason);
       return;
     }
     credits.value -= cost;
@@ -765,7 +765,7 @@ extension TankGameDefense on TankGame {
     AudioService.play('go', volume: 0.5);
     // On a phone the hint lives in a tooltip nobody opens; testers took the
     // trench for something that does nothing.
-    showNotice('${build.label}: ${build.hint}'.toUpperCase());
+    showNotice('${build.label}: ${build.hint}');
   }
 
   /// Says so once when the funds start to reach for a gun or an upgrade:
@@ -778,8 +778,8 @@ extension TankGameDefense on TankGame {
     if (reach && !_fundsReached) {
       showNotice(
         tr(
-          'MÜNZEN REICHEN: BAUEN ODER AUFRÜSTEN',
-          'ENOUGH COINS: BUILD OR UPGRADE',
+          'Münzen reichen: bauen oder aufrüsten',
+          'Enough coins: build or upgrade',
         ),
       );
     }
@@ -796,7 +796,7 @@ extension TankGameDefense on TankGame {
       return;
     }
     if (credits.value < GameConfig.troopCost) {
-      showNotice(tr('ZU WENIG MÜNZEN', 'NOT ENOUGH COINS'));
+      showNotice(tr('Zu wenig Münzen', 'Not enough coins'));
       return;
     }
     // The host lets one order a sender through per gap; a tap faster than
@@ -814,7 +814,7 @@ extension TankGameDefense on TankGame {
     } else {
       net.send(NetEvent.troops, payload.toJson());
     }
-    showNotice(tr('PANZER IN MARSCH', 'TANK ON ITS WAY'));
+    showNotice(tr('Panzer in Marsch', 'Tank on its way'));
     AudioService.play('go', volume: 0.5);
   }
 
@@ -1003,7 +1003,7 @@ extension TankGameDefense on TankGame {
     AudioService.play('explosion', distance: _distanceToView(tower.position));
     if (tower.ownerId == myId) {
       showNotice(
-        tr('${tower.kind.label} ZERSTÖRT', '${tower.kind.label} DESTROYED'),
+        tr('${tower.kind.label} zerstört', '${tower.kind.label} destroyed'),
       );
     } else if ((round?.isEnemy(tower.ownerId) ?? false) &&
         tower.lastHitBy == myId) {
@@ -1019,8 +1019,8 @@ extension TankGameDefense on TankGame {
       _showGain(tower.position, bounty);
       showNotice(
         tr(
-          'FEINDLICHE ${tower.kind.label} ZERSTÖRT  +$bounty',
-          'ENEMY ${tower.kind.label} DESTROYED  +$bounty',
+          'Feindliche ${tower.kind.label} zerstört  +$bounty',
+          'Enemy ${tower.kind.label} destroyed  +$bounty',
         ),
       );
     }
@@ -1111,8 +1111,8 @@ extension TankGameDefense on TankGame {
     if (!tower.kind.upgradable) {
       showNotice(
         tr(
-          '${tower.kind.label}: NICHTS AUSZUBAUEN',
-          '${tower.kind.label}: NOTHING TO UPGRADE',
+          '${tower.kind.label}: nichts auszubauen',
+          '${tower.kind.label}: nothing to upgrade',
         ),
       );
       return;
@@ -1120,17 +1120,17 @@ extension TankGameDefense on TankGame {
     if (tower.level >= TowerKind.levelLimit(extended: extended)) {
       showNotice(
         tower.level >= TowerKind.maxLevel
-            ? tr('HÖCHSTE STUFE', 'MAXIMUM LEVEL')
+            ? tr('Höchste Stufe', 'Maximum level')
             : tr(
-                'STUFE ${tower.level + 1} IN DER VERLÄNGERUNG',
-                'LEVEL ${tower.level + 1} IN THE EXTENSION',
+                'Stufe ${tower.level + 1} in der Verlängerung',
+                'Level ${tower.level + 1} in the extension',
               ),
       );
       return;
     }
     final cost = tower.kind.upgradeCost(tower.level);
     if (credits.value < cost) {
-      showNotice(tr('ZU WENIG MÜNZEN', 'NOT ENOUGH COINS'));
+      showNotice(tr('Zu wenig Münzen', 'Not enough coins'));
       return;
     }
     credits.value -= cost;
@@ -1151,8 +1151,8 @@ extension TankGameDefense on TankGame {
     AudioService.play('go', volume: 0.5);
     showNotice(
       tr(
-        '${tower.kind.label} STUFE ${tower.level}',
-        '${tower.kind.label} LEVEL ${tower.level}',
+        '${tower.kind.label} Stufe ${tower.level}',
+        '${tower.kind.label} level ${tower.level}',
       ),
     );
   }
@@ -1218,8 +1218,8 @@ extension TankGameDefense on TankGame {
     if (enemy) {
       showNotice(
         tr(
-          'FEIND GRÄBT ${tower.kind.label} EIN',
-          'ENEMY DIGS IN ${tower.kind.label}',
+          'Feind gräbt ${tower.kind.label} ein',
+          'Enemy digs in ${tower.kind.label}',
         ),
       );
     }

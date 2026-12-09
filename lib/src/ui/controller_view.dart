@@ -196,8 +196,8 @@ class _ControllerViewState extends State<ControllerView> {
                 children: [
                   Text(
                     kIsWeb
-                        ? tr('NUR IN DER APP', 'IN THE APP ONLY')
-                        : tr('NUR AUF DEM HANDY', 'ON PHONES ONLY'),
+                        ? tr('Nur in der App', 'In the app only')
+                        : tr('Nur auf dem Handy', 'On phones only'),
                     style: GameType.title,
                   ),
                   const SizedBox(height: HzSpace.s12),
@@ -225,7 +225,7 @@ class _ControllerViewState extends State<ControllerView> {
                   const SizedBox(height: HzSpace.s16),
                   FilledButton(
                     onPressed: _close,
-                    child: Text(tr('ZUM SPIEL', 'TO THE GAME')),
+                    child: Text(tr('Zum Spiel', 'To the game')),
                   ),
                 ],
               ),
@@ -326,7 +326,7 @@ class _ControllerViewState extends State<ControllerView> {
                           child: Text(
                             online && status != null && status.name.isNotEmpty
                                 ? status.name
-                                : tr('CONTROLLER', 'CONTROLLER'),
+                                : tr('Controller', 'Controller'),
                             maxLines: 1,
                             overflow: TextOverflow.fade,
                             softWrap: false,
@@ -361,7 +361,7 @@ class _ControllerViewState extends State<ControllerView> {
                     HorizontSymbols.linkOff,
                     size: HzIconSize.row,
                   ),
-                  label: Text(tr('TRENNEN', 'UNPAIR')),
+                  label: Text(tr('Trennen', 'Unpair')),
                 )
               else
                 IconButton(
@@ -517,7 +517,7 @@ class _ControllerViewState extends State<ControllerView> {
             children: [
               Icon(icon, size: HzIconSize.badge, color: GameColors.textMuted),
               const SizedBox(width: HzSpace.s4),
-              Kennung(title),
+              SectionMark(title),
             ],
           ),
           const SizedBox(height: HzSpace.s8),
@@ -532,7 +532,7 @@ class _ControllerViewState extends State<ControllerView> {
   Widget _buildGroup(PadStatus status) {
     final near = status.near;
     final open = _shop;
-    return _group(HorizontSymbols.construction, tr('AUSBAU', 'BUILD'), [
+    return _group(HorizontSymbols.construction, tr('Ausbau', 'Build'), [
       Wrap(
         spacing: HzSpace.s8,
         runSpacing: HzSpace.s8,
@@ -540,7 +540,7 @@ class _ControllerViewState extends State<ControllerView> {
           _Chip(
             icon: HorizontSymbols.fort,
             color: GameColors.textMuted,
-            label: tr('GESCHÜTZE', 'GUNS'),
+            label: tr('Geschütze', 'Guns'),
             selected: open == _Shop.towers,
             dot: status.towerReady,
             onTap: () => _toggle(_Shop.towers),
@@ -548,7 +548,7 @@ class _ControllerViewState extends State<ControllerView> {
           _Chip(
             icon: HorizontSymbols.upgrade,
             color: GameColors.textMuted,
-            label: tr('AUFRÜSTUNG', 'UPGRADES'),
+            label: tr('Aufrüstung', 'Upgrades'),
             selected: open == _Shop.upgrades,
             dot: status.upgradeReady,
             onTap: () => _toggle(_Shop.upgrades),
@@ -605,13 +605,13 @@ class _ControllerViewState extends State<ControllerView> {
   /// ends a secured round; everybody else learns what is at stake.
   Widget _roundGroup(PadStatus status) {
     final host = status.canExtend || status.canEnd || status.callWave;
-    return _group(HorizontSymbols.flag, tr('RUNDE', 'ROUND'), [
+    return _group(HorizontSymbols.flag, tr('Runde', 'Round'), [
       if (status.deciding)
         Padding(
           padding: const EdgeInsets.only(bottom: HzSpace.s8),
           child: HorizontBadge(
             HorizontStatus.positive,
-            label: tr('RUNDE GEWONNEN', 'VICTORY SECURED'),
+            label: tr('Runde gewonnen', 'Victory secured'),
           ),
         ),
       if (host)
@@ -622,7 +622,7 @@ class _ControllerViewState extends State<ControllerView> {
               _Chip(
                 icon: HorizontSymbols.fastForward,
                 color: GameColors.text,
-                label: tr('WELLE JETZT', 'WAVE NOW'),
+                label: tr('Welle jetzt', 'Wave now'),
                 onTap: () => _remote.act(PadActionKind.wave),
               ),
             if (status.canExtend) ...[
@@ -631,8 +631,8 @@ class _ControllerViewState extends State<ControllerView> {
                 icon: HorizontSymbols.add,
                 color: GameColors.text,
                 label: tr(
-                  '${GameConfig.defenseExtension} WELLEN',
-                  '${GameConfig.defenseExtension} WAVES',
+                  '${GameConfig.defenseExtension} Wellen',
+                  '${GameConfig.defenseExtension} waves',
                 ),
                 onTap: () => _remote.act(PadActionKind.extend),
               ),
@@ -643,7 +643,7 @@ class _ControllerViewState extends State<ControllerView> {
               _Chip(
                 icon: HorizontSymbols.flag,
                 color: GameColors.text,
-                label: tr('BEENDEN', 'END'),
+                label: tr('Beenden', 'End'),
                 onTap: () => _remote.act(PadActionKind.end),
               ),
             ],

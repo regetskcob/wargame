@@ -16,12 +16,12 @@ void showReplayArchive(BuildContext context, TankGame game) {
     showGameDialog<void>(
       context: context,
       builder: (context) => AlertDialog.adaptive(
-        title: Text(tr('EINSATZARCHIV', 'BATTLE ARCHIVE')),
+        title: Text(tr('Einsatzarchiv', 'Battle archive')),
         content: _ArchiveList(game: game),
         actions: [
           horizontDialogAction(
             context,
-            label: tr('SCHLIESSEN', 'CLOSE'),
+            label: tr('Schließen', 'Close'),
             onPressed: () => Navigator.of(context).pop(),
           ),
         ],

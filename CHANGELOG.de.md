@@ -8,6 +8,20 @@ von `main`. Die Store-Texte eines Release liegen in
 Fassung von [`CHANGELOG.md`](CHANGELOG.md) und wird mit ihr zusammen
 gepflegt.
 
+## Nächste Version
+
+- Menüs und HUD folgen Spielwerk, dem gemeinsamen Aussehen der Spiele von
+  Kalkar IT: rundere, schwebende Platten, dazu
+  dieselben Einstellungen (Ton, Sprache, Einführung) und dieselbe
+  Kopplungskarte wie in Bahnbaron
+- Texte stehen in normaler Schreibweise statt in Großbuchstaben, in Menüs,
+  HUD und Hinweisen
+- Die Fahrzeuge stehen in einem Raster nach ihrer Anzahl: zwei mal zwei,
+  drei über zwei oder drei mal drei, nie drei und ein einzelnes darunter
+- Mit Sticks auf dem Bildschirm liegt das Inventar auf quer gehaltenen
+  Handys und Tablets als Reihe unter den Anzeigen, statt in den Fahr-Stick
+  zu laufen
+
 ## 1.9.0 (24) – 2026-11-22
 
 - Feindliche Jets halten mehr aus (150 statt 80 Panzerung), werfen vier

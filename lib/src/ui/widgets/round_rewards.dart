@@ -99,7 +99,7 @@ class RoundRewards extends StatelessWidget {
         if (change != 0)
           Text.rich(
             TextSpan(
-              text: '${tr('WERTUNG', 'RATING')} ${record.rating} ',
+              text: '${tr('Wertung', 'Rating')} ${record.rating} ',
               children: [
                 TextSpan(
                   text: '(${change >= 0 ? '+' : ''}$change)',
@@ -121,10 +121,7 @@ class RoundRewards extends StatelessWidget {
         const SizedBox(width: HzSpace.s8),
         Flexible(
           child: Text(
-            tr(
-              'BEFÖRDERT ZUM ${rank.title.toUpperCase()}',
-              'PROMOTED TO ${rank.title.toUpperCase()}',
-            ),
+            tr('Befördert zum ${rank.title}', 'Promoted to ${rank.title}'),
             style: GameType.title,
           ),
         ),

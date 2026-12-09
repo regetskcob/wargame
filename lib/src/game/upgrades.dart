@@ -9,16 +9,16 @@ import '../l10n/l10n.dart';
 /// when the round ends.
 enum UpgradeKind {
   /// Thicker armour: every hit does less damage.
-  armor('PANZERUNG', 'ARMOUR', Color(0xFF90A4AE)),
+  armor('Panzerung', 'Armour', Color(0xFF90A4AE)),
 
   /// A better gun: every shell does more damage.
-  gun('KANONE', 'CANNON', Color(0xFFEF5350)),
+  gun('Kanone', 'Cannon', Color(0xFFEF5350)),
 
   /// A stronger engine: a higher top speed.
-  engine('MOTOR', 'ENGINE', Color(0xFF66BB6A)),
+  engine('Motor', 'Engine', Color(0xFF66BB6A)),
 
   /// More rounds in the magazine.
-  magazine('MAGAZIN', 'MAGAZINE', Color(0xFF4FC3F7));
+  magazine('Magazin', 'Magazine', Color(0xFF4FC3F7));
 
   const UpgradeKind(this._labelDe, this._labelEn, this.color);
 

@@ -2,6 +2,7 @@ import 'dart:ui' show PlatformDispatcher, Locale;
 
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:spielwerk/spielwerk.dart' show SwStrings;
 
 /// The languages the game speaks.
 enum AppLang {
@@ -53,3 +54,7 @@ class L10n {
 
 /// The text in the current language: [de] in German, [en] otherwise.
 String tr(String de, String en) => L10n.current == AppLang.de ? de : en;
+
+/// The words of the building blocks shared through Spielwerk (settings,
+/// pairing, start page), in the language of the game.
+SwStrings get swStrings => SwStrings.of(L10n.current.name);

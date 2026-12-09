@@ -169,7 +169,7 @@ class PlayerTag extends StatelessWidget {
               const SizedBox(width: HzSpace.s8),
             ],
             Text(
-              '${tr('SPIELER', 'PLAYER')} ${player + 1} · $steer',
+              '${tr('Spieler', 'Player')} ${player + 1} · $steer',
               style: GameType.label.copyWith(
                 fontWeight: FontWeight.w600,
                 color: _color,

@@ -6,8 +6,8 @@ import '../l10n/l10n.dart';
 /// How well the CPU tanks fight.
 enum BotLevel {
   easy(
-    'LEICHT',
-    'EASY',
+    'Leicht',
+    'Easy',
     aimError: 0.24,
     reaction: 0.8,
     think: 0.28,
@@ -15,8 +15,8 @@ enum BotLevel {
     holdFire: 10,
   ),
   normal(
-    'MITTEL',
-    'NORMAL',
+    'Mittel',
+    'Normal',
     aimError: 0.16,
     reaction: 0.5,
     think: 0.15,
@@ -24,8 +24,8 @@ enum BotLevel {
     holdFire: 8,
   ),
   hard(
-    'SCHWER',
-    'HARD',
+    'Schwer',
+    'Hard',
     aimError: 0.075,
     reaction: 0.3,
     think: 0.1,

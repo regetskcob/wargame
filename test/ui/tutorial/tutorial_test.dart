@@ -46,7 +46,7 @@ void main() {
       .single;
 
   Future<void> next(WidgetTester tester) async {
-    await tester.tap(find.text('WEITER'));
+    await tester.tap(find.text('Weiter'));
     await tester.pump(const Duration(milliseconds: 300));
   }
 
@@ -94,19 +94,19 @@ void main() {
     }
     expect(onCard(steps.last.title), findsOneWidget);
     expect(closed, isEmpty);
-    await tester.tap(find.text("LOS GEHT'S"));
+    await tester.tap(find.text("Los geht's"));
     await tester.pump();
     expect(closed, hasLength(1));
   });
 
   testWidgets('each device gets its own controls', (tester) async {
     await pump(tester, touch: true);
-    expect(find.textContaining('STEUERUNG TOUCH'), findsOneWidget);
-    expect(onCard('ZIELHILFE'), findsNothing);
-    expect(onCard('FAHREN'), findsOneWidget);
+    expect(find.textContaining('Steuerung Touch'), findsOneWidget);
+    expect(onCard('Zielhilfe'), findsNothing);
+    expect(onCard('Fahren'), findsOneWidget);
     await pump(tester, touch: false);
-    expect(find.textContaining('STEUERUNG TASTATUR & MAUS'), findsOneWidget);
-    expect(onCard('FAHREN'), findsOneWidget);
+    expect(find.textContaining('Steuerung Tastatur & Maus'), findsOneWidget);
+    expect(onCard('Fahren'), findsOneWidget);
   });
 
   testWidgets('the quick tour plays on by itself', (tester) async {
@@ -131,10 +131,10 @@ void main() {
     final closed = await pump(tester, touch: false);
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
     await tester.pump();
-    expect(onCard('ZIELEN'), findsOneWidget);
+    expect(onCard('Zielen'), findsOneWidget);
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
     await tester.pump();
-    expect(onCard('FAHREN'), findsOneWidget);
+    expect(onCard('Fahren'), findsOneWidget);
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
     await tester.pump();
     expect(closed, hasLength(1));
@@ -151,7 +151,7 @@ void main() {
           await tester.pump(const Duration(milliseconds: 600));
         }
         expect(tester.takeException(), isNull);
-        if (find.text('WEITER').evaluate().isEmpty) {
+        if (find.text('Weiter').evaluate().isEmpty) {
           break;
         }
         await next(tester);
@@ -162,13 +162,13 @@ void main() {
   testWidgets('the card keeps its height and WEITER its place', (tester) async {
     for (final size in const [Size(1280, 720), Size(740, 360)]) {
       await pump(tester, touch: true, size: size);
-      final weiter = tester.getCenter(find.text('WEITER'));
+      final weiter = tester.getCenter(find.text('Weiter'));
       final card = tester.getSize(find.byKey(TutorialOverlay.cardKey));
       final steps = tutorialSteps(touch: true);
       for (var i = 1; i < steps.length; i++) {
-        await tester.tap(find.text('WEITER'));
+        await tester.tap(find.text('Weiter'));
         await tester.pump(const Duration(milliseconds: 300));
-        final button = i == steps.length - 1 ? "LOS GEHT'S" : 'WEITER';
+        final button = i == steps.length - 1 ? "Los geht's" : 'Weiter';
         expect(tester.getCenter(find.text(button)), weiter, reason: '$i');
         expect(tester.getSize(find.byKey(TutorialOverlay.cardKey)), card);
       }
@@ -179,7 +179,7 @@ void main() {
     tester,
   ) async {
     final closed = await pump(tester, touch: false);
-    await tester.tap(find.text('ÜBERSPRINGEN'));
+    await tester.tap(find.text('Überspringen'));
     await tester.pump();
     expect(closed, hasLength(1));
   });
@@ -194,11 +194,11 @@ void main() {
     tester,
   ) async {
     await pump(tester, touch: true);
-    expect(onCard('FAHREN'), findsOneWidget);
+    expect(onCard('Fahren'), findsOneWidget);
     final drive = tutorialSteps(touch: true).first;
     await tester.pump(TutorialOverlay.cardTime(drive));
     await tester.pump(const Duration(milliseconds: 300));
-    expect(onCard('ZIELEN'), findsOneWidget);
+    expect(onCard('Zielen'), findsOneWidget);
   });
 
   testWidgets('a thumb on the stick takes over and the card waits', (
@@ -211,7 +211,7 @@ void main() {
     await tester.pump();
     final practice = painter(tester).practice!;
     final start = practice.pos;
-    expect(find.textContaining('DU STEUERST'), findsOneWidget);
+    expect(find.textContaining('Du steuerst'), findsOneWidget);
     // Push the stick to the right and hold it there.
     await gesture.moveBy(const Offset(60, 0));
     for (var i = 0; i < 30; i++) {
@@ -222,10 +222,10 @@ void main() {
     await tester.pump(
       TutorialOverlay.cardTime(tutorialSteps(touch: true).first) * 2,
     );
-    expect(onCard('FAHREN'), findsOneWidget);
+    expect(onCard('Fahren'), findsOneWidget);
     await gesture.up();
     await next(tester);
-    expect(onCard('ZIELEN'), findsOneWidget);
+    expect(onCard('Zielen'), findsOneWidget);
     expect(painter(tester).practice, isNull);
   });
 
@@ -244,10 +244,10 @@ void main() {
     expect(practice.pos.dy, lessThan(start.dy));
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
     await tester.pump();
-    expect(onCard('FAHREN'), findsOneWidget);
+    expect(onCard('Fahren'), findsOneWidget);
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pump();
-    expect(onCard('ZIELEN'), findsOneWidget);
+    expect(onCard('Zielen'), findsOneWidget);
     expect(painter(tester).practice, isNull);
   });
 
@@ -275,17 +275,17 @@ void main() {
     ) async {
       await pump(tester, touch: false);
       await next(tester);
-      expect(onCard('ZIELEN'), findsOneWidget);
+      expect(onCard('Zielen'), findsOneWidget);
       // The remote's touch surface sends arrows: they steer, not page.
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
       await tester.pump();
-      expect(onCard('ZIELEN'), findsOneWidget);
+      expect(onCard('Zielen'), findsOneWidget);
       // The click arrives as enter and belongs to the button in focus.
-      Focus.of(tester.element(find.text('ZURÜCK'))).requestFocus();
+      Focus.of(tester.element(find.text('Zurück'))).requestFocus();
       await tester.pump();
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await tester.pump(const Duration(milliseconds: 300));
-      expect(onCard('FAHREN'), findsOneWidget);
+      expect(onCard('Fahren'), findsOneWidget);
     });
 
     testWidgets('a thumb on the remote takes over the practice tank', (
@@ -306,11 +306,11 @@ void main() {
         await tester.pump(const Duration(milliseconds: 50));
       }
       expect(practice.pos.dx, greaterThan(start.dx));
-      expect(find.textContaining('DU STEUERST'), findsOneWidget);
+      expect(find.textContaining('Du steuerst'), findsOneWidget);
       // The click fires while practising, it does not move on.
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await tester.pump();
-      expect(onCard('FAHREN'), findsOneWidget);
+      expect(onCard('Fahren'), findsOneWidget);
     });
   });
 }

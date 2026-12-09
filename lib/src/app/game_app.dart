@@ -5,6 +5,7 @@ import 'package:flame/game.dart';
 import 'package:flutter/gestures.dart'
     show PointerDeviceKind, kPrimaryMouseButton;
 import 'package:flutter/material.dart';
+import 'package:spielwerk/spielwerk.dart';
 import 'package:flutter_watchos/flutter_watchos.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -255,36 +256,39 @@ class _GameAppState extends State<GameApp> {
       theme: buildGameTheme(),
       // Picking another language redraws every page and overlay in it.
       // Seen from the sofa: everything a good deal larger.
-      builder: (context, child) => LanguageRebuild(
-        child: onTv
-            ? TvFocusFrame(
-                // Not while the round menu or the question to leave are
-                // open: then the remote walks their buttons.
-                holdFocus: () =>
-                    (game.phase.value == GamePhase.countdown ||
-                        game.phase.value == GamePhase.playing) &&
-                    !game.tvMenu.value &&
-                    !game.leaveAsked.value,
-                // Up and down walk the menus in reading order, so a swipe
-                // never skips a button that is not straight below. Set in
-                // here, below the text editing keys, so a text field lets go
-                // of them too.
-                child: Shortcuts(
-                  shortcuts: const {
-                    SingleActivator(LogicalKeyboardKey.arrowDown):
-                        NextFocusIntent(),
-                    SingleActivator(LogicalKeyboardKey.arrowUp):
-                        PreviousFocusIntent(),
-                  },
-                  child: TvSafeArea(
-                    child: FixedScale(
-                      scale: tvScaleFor(MediaQuery.sizeOf(context)),
-                      child: child!,
+      builder: (context, child) => SwScope(
+        tv: onTv,
+        child: LanguageRebuild(
+          child: onTv
+              ? TvFocusFrame(
+                  // Not while the round menu or the question to leave are
+                  // open: then the remote walks their buttons.
+                  holdFocus: () =>
+                      (game.phase.value == GamePhase.countdown ||
+                          game.phase.value == GamePhase.playing) &&
+                      !game.tvMenu.value &&
+                      !game.leaveAsked.value,
+                  // Up and down walk the menus in reading order, so a swipe
+                  // never skips a button that is not straight below. Set in
+                  // here, below the text editing keys, so a text field lets go
+                  // of them too.
+                  child: Shortcuts(
+                    shortcuts: const {
+                      SingleActivator(LogicalKeyboardKey.arrowDown):
+                          NextFocusIntent(),
+                      SingleActivator(LogicalKeyboardKey.arrowUp):
+                          PreviousFocusIntent(),
+                    },
+                    child: TvSafeArea(
+                      child: FixedScale(
+                        scale: tvScaleFor(MediaQuery.sizeOf(context)),
+                        child: child!,
+                      ),
                     ),
                   ),
-                ),
-              )
-            : child!,
+                )
+              : child!,
+        ),
       ),
     );
   }
@@ -451,7 +455,10 @@ class ControllerApp extends StatelessWidget {
         supportedLocales: [for (final l in AppLang.values) l.locale],
         debugShowCheckedModeBanner: false,
         theme: buildGameTheme(),
-        builder: (context, child) => LanguageRebuild(child: child!),
+        builder: (context, child) => SwScope(
+          tv: onTv,
+          child: LanguageRebuild(child: child!),
+        ),
         home: ControllerView(
           code: code,
           name: tr('Handy', 'Phone'),

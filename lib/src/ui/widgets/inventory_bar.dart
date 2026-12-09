@@ -14,6 +14,7 @@ class InventoryBar extends StatelessWidget {
     required this.onUse,
     this.compact = false,
     this.labels,
+    this.axis = Axis.vertical,
     super.key,
   });
 
@@ -25,6 +26,9 @@ class InventoryBar extends StatelessWidget {
   /// controller on the Apple TV. An empty label shows nothing.
   final List<String>? labels;
 
+  /// Down the edge, or in a row where the edge belongs to a thumb.
+  final Axis axis;
+
   @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder<List<InventorySlot>>(
@@ -34,6 +38,7 @@ class InventoryBar extends StatelessWidget {
         onUse: onUse,
         compact: compact,
         labels: labels,
+        axis: axis,
       ),
     );
   }

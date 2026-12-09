@@ -188,11 +188,11 @@ void main() {
       botHost: 'a',
       defense: true,
     );
-    expect(defense.botName('td-h-2-1'), 'HUBSCHRAUBER');
-    expect(defense.botName('td-j-3-4'), 'KAMPFJET');
-    expect(defense.botName('td-i-1-0'), 'INFANTERIE');
-    expect(defense.botName('td-d-4-9'), 'FEINDDROHNE');
-    expect(defense.botName('td-2-1'), 'FEIND');
+    expect(defense.botName('td-h-2-1'), 'Hubschrauber');
+    expect(defense.botName('td-j-3-4'), 'Kampfjet');
+    expect(defense.botName('td-i-1-0'), 'Infanterie');
+    expect(defense.botName('td-d-4-9'), 'Feinddrohne');
+    expect(defense.botName('td-2-1'), 'Feind');
     expect(defense.teamOf('td-h-2-1'), 2);
   });
 

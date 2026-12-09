@@ -93,8 +93,8 @@ void main() {
       tester,
       const WatchPage(
         children: [
-          Text('PANZERGEFECHT', key: ValueKey('title')),
-          WatchButton(label: 'SINGLE PLAYER', onPressed: null),
+          Text('Panzergefecht', key: ValueKey('title')),
+          WatchButton(label: 'Single player', onPressed: null),
         ],
       ),
     );

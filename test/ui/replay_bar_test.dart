@@ -68,11 +68,11 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
 
       final end = find.ancestor(
-        of: find.textContaining('BEENDEN'),
+        of: find.textContaining('Beenden'),
         matching: find.byWidgetPredicate((w) => w is ButtonStyleButton),
       );
       final next = find.ancestor(
-        of: find.textContaining('NÄCHSTER PANZER'),
+        of: find.textContaining('Nächster Panzer'),
         matching: find.byWidgetPredicate((w) => w is ButtonStyleButton),
       );
       expect(end, findsOneWidget);

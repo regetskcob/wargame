@@ -38,10 +38,10 @@ class AmmoGauge extends StatelessWidget {
     return _StockGauge(
       icon: HorizontSymbols.inventory2,
       label: endless
-          ? tr('MUNITION ∞', 'AMMO ∞')
+          ? tr('Munition ∞', 'Ammo ∞')
           : ammo == 0
-          ? tr('MUNITION LEER', 'AMMO EMPTY')
-          : tr('MUNITION $ammo/$maxAmmo', 'AMMO $ammo/$maxAmmo'),
+          ? tr('Munition leer', 'Ammo empty')
+          : tr('Munition $ammo/$maxAmmo', 'Ammo $ammo/$maxAmmo'),
       value: ratio,
       status: status,
     );
@@ -60,10 +60,10 @@ class FuelGauge extends StatelessWidget {
     return _StockGauge(
       icon: HorizontSymbols.localGasStation,
       label: fuel <= 0
-          ? tr('TANK LEER', 'TANK EMPTY')
+          ? tr('Tank leer', 'Tank empty')
           : tr(
-              'TREIBSTOFF ${(fuel * 100).ceil()} %',
-              'FUEL ${(fuel * 100).ceil()} %',
+              'Treibstoff ${(fuel * 100).ceil()} %',
+              'Fuel ${(fuel * 100).ceil()} %',
             ),
       value: fuel.clamp(0.0, 1.0),
       status: stockStatus(fuel, low: GameConfig.fuelLowShare),

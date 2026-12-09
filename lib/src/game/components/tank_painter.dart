@@ -6,25 +6,25 @@ import '../../l10n/l10n.dart';
 /// The vehicles a player can pick, all drawn in code from above.
 enum TankType {
   // Animal names instead of real model or maker names.
-  keiler('KEILER', 'Kampfpanzer', 'Main battle tank', level: 3),
-  hermelin('HERMELIN', 'Schützenpanzer', 'Infantry fighting vehicle'),
-  habicht('HABICHT', 'Flugabwehr', 'Anti-aircraft', level: 2),
-  fuchs('FUCHS', 'Radpanzer', 'Wheeled armoured vehicle'),
-  spitzmaus('SPITZMAUS', 'Waffenträger', 'Weapon carrier'),
+  keiler('Keiler', 'Kampfpanzer', 'Main battle tank', level: 3),
+  hermelin('Hermelin', 'Schützenpanzer', 'Infantry fighting vehicle'),
+  habicht('Habicht', 'Flugabwehr', 'Anti-aircraft', level: 2),
+  fuchs('Fuchs', 'Radpanzer', 'Wheeled armoured vehicle'),
+  spitzmaus('Spitzmaus', 'Waffenträger', 'Weapon carrier'),
 
   /// Tracked infantry fighting vehicle with the 35 mm gun.
-  dachs('DACHS', 'Schützenpanzer', 'Infantry fighting vehicle', level: 5),
+  dachs('Dachs', 'Schützenpanzer', 'Infantry fighting vehicle', level: 5),
 
   /// The heaviest main battle tank, with the 130 mm gun.
-  wolf('WOLF', 'Kampfpanzer', 'Main battle tank', level: 8),
+  wolf('Wolf', 'Kampfpanzer', 'Main battle tank', level: 8),
 
   /// The self-propelled howitzer with the 155 mm gun and its big turret at
   /// the back. New vehicles always go at the end: the index travels over
   /// the wire and is kept in the players' looks.
-  hirsch('HIRSCH', 'Panzerhaubitze', 'Self-propelled howitzer', level: 4),
+  hirsch('Hirsch', 'Panzerhaubitze', 'Self-propelled howitzer', level: 4),
 
   /// A rocket launcher on tracks: four tubes fire a salvo side by side.
-  igel('IGEL', 'Raketenwerfer', 'Rocket launcher', level: 6);
+  igel('Igel', 'Raketenwerfer', 'Rocket launcher', level: 6);
 
   const TankType(this.label, this._roleDe, this._roleEn, {this.level = 1});
 

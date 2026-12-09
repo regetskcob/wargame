@@ -62,10 +62,10 @@ void main() {
 
     // A third finger on the special weapon, a fourth tapping the assist, a
     // fifth resting in the middle of the screen.
-    final weapon = await finger(tester, centreOf(tester, 'DROHNE'));
+    final weapon = await finger(tester, centreOf(tester, 'Drohne'));
     await tester.pump();
     expect(input.special, isTrue);
-    final tap = await finger(tester, centreOf(tester, 'ZIELHILFE AN'));
+    final tap = await finger(tester, centreOf(tester, 'Zielhilfe an'));
     await tap.up();
     await tester.pump();
     expect(input.assist, isFalse);
@@ -102,11 +102,11 @@ void main() {
     final aim = await finger(tester, aimAt);
     await tester.pump();
     // Up over the special weapon and the assist button.
-    await aim.moveTo(centreOf(tester, 'DROHNE'));
+    await aim.moveTo(centreOf(tester, 'Drohne'));
     await tester.pump();
     expect(input.aimHeld, isTrue);
     expect(input.special, isFalse);
-    await aim.moveTo(centreOf(tester, 'ZIELHILFE AN'));
+    await aim.moveTo(centreOf(tester, 'Zielhilfe an'));
     await aim.up();
     await tester.pump();
     // Lifting over the button is no tap on it.
@@ -146,7 +146,7 @@ void main() {
     tester,
   ) async {
     await pump(tester);
-    final at = centreOf(tester, 'DROHNE');
+    final at = centreOf(tester, 'Drohne');
     final a = await finger(tester, at);
     final b = await finger(tester, at + const Offset(8, 8));
     await tester.pump();
@@ -166,7 +166,7 @@ void main() {
     final fingers = [
       await finger(tester, driveAt),
       await finger(tester, aimAt),
-      await finger(tester, centreOf(tester, 'DROHNE')),
+      await finger(tester, centreOf(tester, 'Drohne')),
       await finger(tester, const Offset(600, 300)),
       await finger(tester, const Offset(300, 200)),
     ];

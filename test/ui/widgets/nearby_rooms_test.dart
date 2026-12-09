@@ -43,7 +43,7 @@ void main() {
     // Nothing looks into the local network before somebody asks for it.
     expect(link.scanning, isFalse);
 
-    await tester.tap(find.text('SUCHEN'));
+    await tester.tap(find.text('Suchen'));
     await tester.pump();
     expect(link.scanning, isTrue);
     expect(find.textContaining('Noch kein Raum'), findsOneWidget);
@@ -57,7 +57,7 @@ void main() {
     expect(find.text('ROOM1'), findsOneWidget);
     expect(find.text('ANNA · 2 Piloten'), findsOneWidget);
 
-    await tester.tap(find.text('BEITRETEN'));
+    await tester.tap(find.text('Beitreten'));
     expect(switches, [('ROOM1', false)]);
     expect(isNearbyRoom(), isTrue);
 
@@ -68,7 +68,7 @@ void main() {
 
   testWidgets('opening a room hosts a fresh one close by', (tester) async {
     await show(tester);
-    await tester.tap(find.text('RAUM ÖFFNEN'));
+    await tester.tap(find.text('Raum öffnen'));
     expect(switches.single.$2, isTrue);
     expect(isNearbyRoom(), isTrue);
 
@@ -82,8 +82,8 @@ void main() {
       tester,
       net: NetService(myId: 'me', room: 'ROOM1', nearby: link),
     );
-    expect(find.text('SUCHEN'), findsNothing);
-    await tester.tap(find.text('ZURÜCK INS NETZ'));
+    expect(find.text('Suchen'), findsNothing);
+    await tester.tap(find.text('Zurück ins Netz'));
     expect(switches.single.$2, isTrue);
     expect(isNearbyRoom(), isFalse);
   });

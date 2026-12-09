@@ -109,7 +109,7 @@ class SpectatorOverlay extends StatelessWidget {
           color: GameColors.textMuted,
         ),
         const SizedBox(width: HzSpace.s8),
-        Text(tr('WIEDERHOLUNG', 'REPLAY'), style: GameType.hudMark),
+        Text(tr('Wiederholung', 'Replay'), style: GameType.hudMark),
         const SizedBox(width: HzSpace.s12),
       ] else ...[
         Icon(
@@ -154,10 +154,10 @@ class SpectatorOverlay extends StatelessWidget {
             child: Text(
               count > 1
                   ? tr(
-                      'NÄCHSTER PANZER (${game.spectateNumber}/$count)',
-                      'NEXT TANK (${game.spectateNumber}/$count)',
+                      'Nächster Panzer (${game.spectateNumber}/$count)',
+                      'Next tank (${game.spectateNumber}/$count)',
                     )
-                  : tr('NÄCHSTER PANZER', 'NEXT TANK'),
+                  : tr('Nächster Panzer', 'Next tank'),
             ),
           ),
         );
@@ -169,8 +169,8 @@ class SpectatorOverlay extends StatelessWidget {
             valueListenable: game.replayMap,
             builder: (context, on, _) {
               final label = game.touchMode.value
-                  ? tr('GESAMTKARTE', 'WHOLE MAP')
-                  : tr('GESAMTKARTE (M)', 'WHOLE MAP (M)');
+                  ? tr('Gesamtkarte', 'Whole map')
+                  : tr('Gesamtkarte (M)', 'Whole map (M)');
               // On is the selection: the accent line on its tint.
               final style = TextButton.styleFrom(
                 backgroundColor: on ? GameColors.accentTint : null,
@@ -212,8 +212,8 @@ class SpectatorOverlay extends StatelessWidget {
             icon: const Icon(HorizontSymbols.stopCircle, size: HzIconSize.row),
             label: Text(
               game.touchMode.value
-                  ? tr('BEENDEN', 'END')
-                  : tr('BEENDEN (ESC)', 'END (ESC)'),
+                  ? tr('Beenden', 'End')
+                  : tr('Beenden (Esc)', 'End (Esc)'),
             ),
           )
         : null;
@@ -319,8 +319,8 @@ class _DestroyedBanner extends StatelessWidget {
                               ),
                               const SizedBox(width: HzSpace.s16),
                               Text(
-                                tr('ZERSTÖRT', 'DESTROYED'),
-                                style: GameType.display.copyWith(
+                                tr('Zerstört', 'Destroyed'),
+                                style: GameType.banner.copyWith(
                                   fontSize: 56,
                                   height: 64 / 56,
                                   color: GameColors.critical,

@@ -11,17 +11,17 @@ extension TankGameItems on TankGame {
     if (level >= GameConfig.upgradeLimit(extended: extended)) {
       showNotice(
         level >= GameConfig.upgradeMaxLevel
-            ? tr('HÖCHSTE STUFE', 'MAXIMUM LEVEL')
+            ? tr('Höchste Stufe', 'Maximum level')
             : tr(
-                'STUFE ${level + 1} IN DER VERLÄNGERUNG',
-                'LEVEL ${level + 1} IN THE EXTENSION',
+                'Stufe ${level + 1} in der Verlängerung',
+                'Level ${level + 1} in the extension',
               ),
       );
       return;
     }
     final cost = kind.costFrom(level);
     if (credits.value < cost) {
-      showNotice(tr('ZU WENIG MÜNZEN', 'NOT ENOUGH COINS'));
+      showNotice(tr('Zu wenig Münzen', 'Not enough coins'));
       return;
     }
     credits.value -= cost;
@@ -36,8 +36,8 @@ extension TankGameItems on TankGame {
     AudioService.play('go', volume: 0.5);
     showNotice(
       tr(
-        '${kind.label} STUFE ${level + 1}',
-        '${kind.label} LEVEL ${level + 1}',
+        '${kind.label} Stufe ${level + 1}',
+        '${kind.label} level ${level + 1}',
       ),
     );
   }
@@ -103,7 +103,7 @@ extension TankGameItems on TankGame {
     }
     if (mine && !inventory.canTake(slot.type)) {
       if (notice.value == null) {
-        showNotice(tr('INVENTAR VOLL', 'INVENTORY FULL'));
+        showNotice(tr('Inventar voll', 'Inventory full'));
       }
       return;
     }
@@ -247,8 +247,8 @@ extension TankGameItems on TankGame {
     if (tank == myTank && prey != null) {
       showNotice(
         tr(
-          'JAGDDROHNE AUF ${_nameOf(prey).toUpperCase()}',
-          'HUNTER DRONE ON ${_nameOf(prey).toUpperCase()}',
+          'Jagddrohne auf ${_nameOf(prey)}',
+          'Hunter drone on ${_nameOf(prey)}',
         ),
       );
     }
@@ -292,10 +292,10 @@ extension TankGameItems on TankGame {
     if (tank == myTank) {
       showNotice(
         prey == null
-            ? tr('LUFTSCHLAG', 'AIR STRIKE')
+            ? tr('Luftschlag', 'Air strike')
             : tr(
-                'LUFTSCHLAG AUF ${_nameOf(prey.playerId).toUpperCase()}',
-                'AIR STRIKE ON ${_nameOf(prey.playerId).toUpperCase()}',
+                'Luftschlag auf ${_nameOf(prey.playerId)}',
+                'Air strike on ${_nameOf(prey.playerId)}',
               ),
       );
     }

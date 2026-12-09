@@ -291,7 +291,7 @@ class KillMarker extends PositionComponent {
     );
     _label.render(
       canvas,
-      tr('ABSCHUSS', 'KILL'),
+      tr('Abschuss', 'Kill'),
       Vector2(0, -arm - 12),
       anchor: Anchor.bottomCenter,
     );

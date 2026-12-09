@@ -14,21 +14,21 @@ typedef Text = ({String text, String where});
 
 /// Words that must not come back, with the word to use instead.
 const _german = <String, String>{
-  r'\b(Türme|TÜRME|Turme)\b': 'GESCHÜTZE',
+  r'\b(Türme|TÜRME|Turme)\b': 'Geschütze',
   r'\bBasis\b': 'Stützpunkt',
   r'\bLager\b|\bLAGER\b': 'Stützpunkt or Warteraum',
-  r'\b(Revanche|REVANCHE|Nochmal|NOCHMAL)\b': 'NEUES SPIEL',
+  r'\b(Revanche|REVANCHE|Nochmal|NOCHMAL)\b': 'Neues Spiel',
   // The currency of a defense round is Münzen. Mittel stays the medium
   // difficulty; as money it was "MITTEL 150", later "GELD".
   r'Zu wenig (Mittel|Geld)|ZU WENIG (MITTEL|GELD)|\b(MITTEL|GELD) \d|\bGeld\b|\bGELD\b':
       'Münzen',
-  r'\b(Normal|NORMAL)\b': 'MITTEL',
+  r'\b(Normal|NORMAL)\b': 'Mittel',
   r'\bHost\b': 'Gastgeber',
   r'Wieder einsatzbereit|Neuer Panzer in': 'Einsatzbereit in',
   r'Raum-Code': 'Raumcode',
   r'Übungsplatz': 'Gefechtsplatz',
   r'Luftangriff': 'Luftschlag',
-  r'DREI WEGE': 'VIER WEGE',
+  r'DREI WEGE|Drei Wege': 'Vier Wege',
   r'\bHolt eure\b': 'Hol eure',
   // The word carries too much history in German (c99d069).
   r'\b(Sieg|SIEG|Siege|SIEGE)\b': 'Gewonnen',
@@ -38,9 +38,9 @@ const _english = <String, String>{
   r'\b(Towers?|TOWERS?)\b': 'guns',
   r'\b(next|nearest) turret\b|\bturrets\b': 'gun (turret is the tank\'s)',
   r'\b(money|Money|MONEY|funds|Funds|FUNDS)\b': 'coins',
-  r'\b(rematch|Rematch|REMATCH)\b': 'NEW GAME',
+  r'\b(rematch|Rematch|REMATCH)\b': 'New game',
   r'Training ground': 'Battlefield',
-  r'\bRED VS BLUE\b': 'RED AGAINST BLUE',
+  r'\bRED VS BLUE\b': 'Red against Blue',
   r'carry on on': 'keep playing on',
   // E-mail at the start of a sentence is the same word.
   r'\b(email|Email|EMAIL)\b': 'e-mail',
@@ -54,7 +54,7 @@ void main() {
     // rule.
     expect(texts.de.length, greaterThan(500));
     expect(texts.en.length, greaterThan(500));
-    expect(texts.de.map((t) => t.text), contains(contains('GESCHÜTZE')));
+    expect(texts.de.map((t) => t.text), contains(contains('Geschütze')));
   });
 
   for (final (lang, rules, list) in [

@@ -165,22 +165,22 @@ class DemoPainter extends CustomPainter {
         Offset(_w / 2, _h - 22),
         pad == TvPadKind.remote
             ? tr(
-                'PROBIER ES SELBST: DAUMEN AUF DIE FERNBEDIENUNG',
-                'TRY IT YOURSELF: THUMB ON THE REMOTE',
+                'Probier es selbst: Daumen auf die Fernbedienung',
+                'Try it yourself: thumb on the remote',
               )
             : pad == TvPadKind.gamepad
             ? tr(
-                'PROBIER ES SELBST: STICKS DES CONTROLLERS',
-                'TRY IT YOURSELF: THE CONTROLLER STICKS',
+                'Probier es selbst: Sticks des Controllers',
+                'Try it yourself: the controller sticks',
               )
             : touch
             ? tr(
-                'PROBIER ES SELBST: DAUMEN AUF DIE STICKS',
-                'TRY IT YOURSELF: THUMBS ON THE STICKS',
+                'Probier es selbst: Daumen auf die Sticks',
+                'Try it yourself: thumbs on the sticks',
               )
             : tr(
-                'PROBIER ES SELBST: W A S D UND MAUS',
-                'TRY IT YOURSELF: W A S D AND MOUSE',
+                'Probier es selbst: W A S D und Maus',
+                'Try it yourself: W A S D and mouse',
               ),
         color: GameColors.accentText,
       );
@@ -281,18 +281,18 @@ class DemoPainter extends CustomPainter {
       Offset(_w / 2, top + 10),
       [
         if (p.done)
-          tr('GESCHAFFT ✓', 'DONE ✓')
+          tr('Geschafft ✓', 'Done ✓')
         else if (p.goal == PracticeGoal.reach)
-          tr('AUFGABE: IN DEN KREIS FAHREN', 'TASK: DRIVE INTO THE RING')
+          tr('Aufgabe: in den Kreis fahren', 'Task: drive into the ring')
         else
           tr(
-            'AUFGABE: ${TutorialPractice.hitsNeeded} TREFFER '
+            'Aufgabe: ${TutorialPractice.hitsNeeded} Treffer '
                 '(${p.hits}/${TutorialPractice.hitsNeeded})',
-            'TASK: ${TutorialPractice.hitsNeeded} HITS '
+            'Task: ${TutorialPractice.hitsNeeded} hits '
                 '(${p.hits}/${TutorialPractice.hitsNeeded})',
           ),
         if (p.grenades && !touch)
-          tr('GRANATEN ${p.charges} (F)', 'GRENADES ${p.charges} (F)'),
+          tr('Granaten ${p.charges} (F)', 'Grenades ${p.charges} (F)'),
       ].join('  ·  '),
       // Done is a status: word, tick and the positive colour.
       color: p.done ? GameColors.positive : GameColors.text,
@@ -328,8 +328,8 @@ class DemoPainter extends CustomPainter {
         canvas,
         _keys + const Offset(0, 84),
         tr(
-          'MAUS ZIELT · KLICK ODER LEERTASTE FEUERT',
-          'MOUSE AIMS · CLICK OR SPACE FIRES',
+          'Maus zielt · Klick oder Leertaste feuert',
+          'Mouse aims · Click or Space fires',
         ),
       );
     }
@@ -383,18 +383,18 @@ class DemoPainter extends CustomPainter {
         _leftStick,
         _leftStick + dir * _stickRadius * 0.75,
         _gamepad
-            ? tr('LINKER STICK · FAHREN', 'LEFT STICK · DRIVE')
-            : tr('TOUCHFLÄCHE · FAHREN', 'TOUCH SURFACE · DRIVE'),
+            ? tr('Linker Stick · Fahren', 'Left stick · Drive')
+            : tr('Touchfläche · Fahren', 'Touch surface · Drive'),
       );
     } else if (touch) {
       final dir = vel / vel.distance;
       final knob = _leftStick + dir * _stickRadius * 0.75;
-      _stick(canvas, _leftStick, knob, tr('FAHREN', 'DRIVE'));
+      _stick(canvas, _leftStick, knob, tr('Fahren', 'Drive'));
       _stick(
         canvas,
         _rightStick,
         null,
-        tr('ZIELEN · FEUER', 'AIM · FIRE'),
+        tr('Zielen · Feuer', 'Aim · Fire'),
         ring: true,
       );
       _finger(canvas, knob, fromLeft: true);
@@ -421,23 +421,23 @@ class DemoPainter extends CustomPainter {
         canvas,
         _rightStick,
         _rightStick + dir * _stickRadius * 0.45,
-        tr('RECHTER STICK · ZIELEN', 'RIGHT STICK · AIM'),
+        tr('Rechter Stick · Zielen', 'Right stick · Aim'),
       );
     } else if (pad != null) {
       _crosshair(canvas, pos + dir * reach);
       _caption(
         canvas,
         _keys + const Offset(0, 84),
-        tr('DIE ZIELHILFE ZIELT', 'THE AIM ASSIST AIMS'),
+        tr('Die Zielhilfe zielt', 'The aim assist aims'),
       );
     } else if (touch) {
       final knob = _rightStick + dir * _stickRadius * 0.45;
-      _stick(canvas, _leftStick, null, tr('FAHREN', 'DRIVE'));
+      _stick(canvas, _leftStick, null, tr('Fahren', 'Drive'));
       _stick(
         canvas,
         _rightStick,
         knob,
-        tr('ZIELEN · FEUER', 'AIM · FIRE'),
+        tr('Zielen · Feuer', 'Aim · Fire'),
         ring: true,
       );
       _finger(canvas, knob, fromLeft: false);
@@ -448,7 +448,7 @@ class DemoPainter extends CustomPainter {
       _caption(
         canvas,
         _keys + const Offset(0, 84),
-        tr('ODER TURM PER TASTE', 'OR TURRET BY KEY'),
+        tr('Oder Turm per Taste', 'Or turret by key'),
       );
     }
   }
@@ -466,7 +466,7 @@ class DemoPainter extends CustomPainter {
       _key(
         canvas,
         _keys + const Offset(0, 40),
-        _gamepad ? 'R2' : tr('KLICK', 'CLICK'),
+        _gamepad ? 'R2' : tr('Klick', 'Click'),
         width: _gamepad ? null : 76,
         lit: _pulse(shots),
       );
@@ -474,8 +474,8 @@ class DemoPainter extends CustomPainter {
         canvas,
         _keys + const Offset(0, 84),
         _gamepad
-            ? tr('ODER A', 'OR A')
-            : tr('AUF DIE TOUCHFLÄCHE', 'ON THE TOUCH SURFACE'),
+            ? tr('Oder A', 'OR A')
+            : tr('Auf die Touchfläche', 'On the touch surface'),
       );
     } else if (touch) {
       // Out to the ring to aim, past it to fire, back to rest.
@@ -487,12 +487,12 @@ class DemoPainter extends CustomPainter {
           ? 0.9
           : 0.9 * (1 - _ease(_seg(0.7, 0.8)));
       final knob = _rightStick + _dir(aim) * _stickRadius * reach;
-      _stick(canvas, _leftStick, null, tr('FAHREN', 'DRIVE'));
+      _stick(canvas, _leftStick, null, tr('Fahren', 'Drive'));
       _stick(
         canvas,
         _rightStick,
         knob,
-        tr('ZIELEN · FEUER', 'AIM · FIRE'),
+        tr('Zielen · Feuer', 'Aim · Fire'),
         ring: true,
         firing: reach > TouchControls.fireRing,
       );
@@ -510,7 +510,7 @@ class DemoPainter extends CustomPainter {
       _caption(
         canvas,
         _keys + const Offset(0, 84),
-        tr('ODER LINKSKLICK', 'OR LEFT CLICK'),
+        tr('Oder Linksklick', 'Or left click'),
       );
     }
   }
@@ -534,12 +534,12 @@ class DemoPainter extends CustomPainter {
     if (on) {
       _lock(canvas, enemy);
     }
-    _stick(canvas, _leftStick, null, tr('FAHREN', 'DRIVE'));
+    _stick(canvas, _leftStick, null, tr('Fahren', 'Drive'));
     _stick(
       canvas,
       _rightStick,
       null,
-      tr('ZIELEN · FEUER', 'AIM · FIRE'),
+      tr('Zielen · Feuer', 'Aim · Fire'),
       ring: true,
     );
     final toggle = _assistToggle(canvas, on: on);
@@ -587,7 +587,7 @@ class DemoPainter extends CustomPainter {
       _key(
         canvas,
         _keys + const Offset(0, 40),
-        _gamepad ? 'X' : 'PLAY/PAUSE',
+        _gamepad ? 'X' : 'Play/Pause',
         width: _gamepad ? null : 120,
         lit: _between(0.62, 0.7),
       );
@@ -595,8 +595,8 @@ class DemoPainter extends CustomPainter {
         canvas,
         _keys + const Offset(0, 84),
         _gamepad
-            ? tr('X, Y UND STEUERKREUZ', 'X, Y AND D-PAD')
-            : tr('OBERSTES FELD', 'TOP SLOT'),
+            ? tr('X, Y und Steuerkreuz', 'X, Y and D-pad')
+            : tr('Oberstes Feld', 'Top slot'),
       );
     } else if (touch) {
       if (_t > 0.5 && _t < 0.8) {
@@ -613,7 +613,7 @@ class DemoPainter extends CustomPainter {
       _caption(
         canvas,
         _keys + const Offset(0, 84),
-        tr('TASTEN 1 BIS 6', 'KEYS 1 TO 6'),
+        tr('Tasten 1 bis 6', 'Keys 1 to 6'),
       );
     }
   }
@@ -681,28 +681,28 @@ class DemoPainter extends CustomPainter {
       _key(
         canvas,
         _keys + const Offset(0, 40),
-        _gamepad ? 'L2' : 'PLAY/PAUSE',
+        _gamepad ? 'L2' : 'Play/Pause',
         width: _gamepad ? null : 120,
         lit: _pulse(shots),
       );
       _caption(
         canvas,
         _keys + const Offset(0, 84),
-        tr('GRANATWERFER  $left', 'GRENADE LAUNCHER  $left'),
+        tr('Granatwerfer  $left', 'Grenade launcher  $left'),
       );
     } else if (touch) {
-      _stick(canvas, _leftStick, null, tr('FAHREN', 'DRIVE'));
+      _stick(canvas, _leftStick, null, tr('Fahren', 'Drive'));
       _stick(
         canvas,
         _rightStick,
         null,
-        tr('ZIELEN · FEUER', 'AIM · FIRE'),
+        tr('Zielen · Feuer', 'Aim · Fire'),
         ring: true,
       );
       _specialButtonOf(
         canvas,
         weapon.color,
-        tr('GRANATE', 'GRENADE'),
+        tr('Granate', 'Grenade'),
         left,
         lit: _pulse(shots, width: 0.06),
       );
@@ -722,7 +722,7 @@ class DemoPainter extends CustomPainter {
       _caption(
         canvas,
         _keys + const Offset(0, 84),
-        tr('GRANATWERFER  $left', 'GRENADE LAUNCHER  $left'),
+        tr('Granatwerfer  $left', 'Grenade launcher  $left'),
       );
     }
   }
@@ -787,13 +787,13 @@ class DemoPainter extends CustomPainter {
     }
     final money = built ? 50 : 150;
     // The build bar: what can be built and what it costs.
-    final kinds = [(tr('KANONE', 'CANNON'), 100), ('FLAK', 120)];
+    final kinds = [(tr('Kanone', 'Cannon'), 100), ('Flak', 120)];
     final barLeft = touch ? _w / 2 - 110 : _keys.dx + (pad == null ? 140 : 160);
     final barTop = _h - 64.0;
     _caption(
       canvas,
       Offset(barLeft + kinds.length * 112 + 6, barTop + 11),
-      tr('MÜNZEN $money', 'COINS $money'),
+      tr('Münzen $money', 'Coins $money'),
     );
     for (final (i, (label, cost)) in kinds.indexed) {
       final chosen = flak ? i == 1 : i == 0;
@@ -816,17 +816,17 @@ class DemoPainter extends CustomPainter {
       _caption(
         canvas,
         _keys + const Offset(0, 84),
-        tr('BAUEN · TYP', 'BUILD · TYPE'),
+        tr('Bauen · Typ', 'Build · Type'),
       );
     } else if (pad != null) {
       _key(
         canvas,
         _keys + const Offset(0, 40),
-        'PLAY/PAUSE',
+        'Play/Pause',
         width: 120,
         lit: _between(0.16, 0.24),
       );
-      _caption(canvas, _keys + const Offset(0, 84), tr('BAUEN', 'BUILD'));
+      _caption(canvas, _keys + const Offset(0, 84), tr('Bauen', 'Build'));
     } else if (touch) {
       final button = Offset(barLeft + 52, barTop + 17);
       if (_t < 0.35) {
@@ -844,7 +844,7 @@ class DemoPainter extends CustomPainter {
       _caption(
         canvas,
         _keys + const Offset(0, 84),
-        tr('BAUEN · TYP', 'BUILD · TYPE'),
+        tr('Bauen · Typ', 'Build · Type'),
       );
     }
   }
@@ -887,8 +887,8 @@ class DemoPainter extends CustomPainter {
         canvas,
         at + Offset(0, size * 0.75 + 14),
         type.level == 1
-            ? tr('AB START', 'FROM START')
-            : tr('AB STUFE ${type.level}', 'FROM LEVEL ${type.level}'),
+            ? tr('Ab Start', 'From start')
+            : tr('Ab Stufe ${type.level}', 'From level ${type.level}'),
         size: 9,
         color: GameColors.textMuted,
         center: true,
@@ -1120,7 +1120,7 @@ class DemoPainter extends CustomPainter {
     _text(
       canvas,
       rect.bottomCenter + const Offset(0, 4),
-      tr('INVENTAR', 'INVENTORY'),
+      tr('Inventar', 'Inventory'),
       size: 9,
       color: GameColors.textMuted,
       center: true,
@@ -1282,8 +1282,8 @@ class DemoPainter extends CustomPainter {
         )..layout();
     final title = line(
       on
-          ? tr('ZIELHILFE AN', 'AIM ASSIST ON')
-          : tr('ZIELHILFE AUS', 'AIM ASSIST OFF'),
+          ? tr('Zielhilfe an', 'Aim assist on')
+          : tr('Zielhilfe aus', 'Aim assist off'),
       11,
       color,
       FontWeight.w600,
@@ -1386,7 +1386,7 @@ class DemoPainter extends CustomPainter {
     _caption(
       canvas,
       _keys + const Offset(0, 84),
-      tr('ODER PFEILTASTEN', 'OR ARROW KEYS'),
+      tr('Oder Pfeiltasten', 'Or arrow keys'),
     );
   }
 
@@ -1455,7 +1455,7 @@ class DemoPainter extends CustomPainter {
     _text(
       canvas,
       rect.center - const Offset(0, 7),
-      tr('LEERTASTE', 'SPACE'),
+      tr('Leertaste', 'Space'),
       size: 11,
       color: lit ? GameColors.onAccent : GameColors.text,
       center: true,

@@ -98,7 +98,7 @@ class _RoomInviteState extends State<RoomInvite> {
           ),
         ),
         const SizedBox(height: HzSpace.s4),
-        Text(tr('ZUM SCANNEN', 'TO SCAN'), style: GameType.kennung),
+        Text(tr('Zum Scannen', 'To scan'), style: GameType.kennung),
       ],
     );
   }
@@ -113,7 +113,7 @@ class _RoomInviteState extends State<RoomInvite> {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Kennung(tr('Einladen · Code', 'Invite · code')),
+        SectionMark(tr('Einladen · Code', 'Invite · code')),
         const SizedBox(height: HzSpace.s4),
         // The code big in mono: read aloud across a room or typed in.
         SelectableText(
@@ -145,7 +145,7 @@ class _RoomInviteState extends State<RoomInvite> {
                   _copied ? HorizontSymbols.check : HorizontSymbols.contentCopy,
                 ),
                 label: Text(
-                  _copied ? tr('KOPIERT', 'COPIED') : tr('KOPIEREN', 'COPY'),
+                  _copied ? tr('Kopiert', 'Copied') : tr('Kopieren', 'Copy'),
                   maxLines: 1,
                 ),
               ),
@@ -212,8 +212,8 @@ class _RoomInviteState extends State<RoomInvite> {
                 valueListenable: widget.game.publicRoom,
                 builder: (context, public, _) => ChoiceRow<bool>(
                   options: [
-                    (false, tr('PRIVAT', 'PRIVATE'), null),
-                    (true, tr('ÖFFENTLICH', 'PUBLIC'), null),
+                    (false, tr('Privat', 'Private'), null),
+                    (true, tr('Öffentlich', 'Public'), null),
                   ],
                   selected: public,
                   onSelected: (v) => widget.game.publicRoom.value = v ?? false,

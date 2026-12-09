@@ -30,7 +30,7 @@ void main() {
   ) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
     await show(tester, const Size(390, 844));
-    expect(find.text('ALS CONTROLLER NUTZEN'), findsOneWidget);
+    expect(find.text('Als Controller nutzen'), findsOneWidget);
     debugDefaultTargetPlatformOverride = null;
   });
 
@@ -38,8 +38,8 @@ void main() {
       'one', (tester) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
     await show(tester, const Size(1180, 820));
-    expect(find.text('ALS CONTROLLER NUTZEN'), findsNothing);
-    expect(find.text('HANDY KOPPELN'), findsOneWidget);
+    expect(find.text('Als Controller nutzen'), findsNothing);
+    expect(find.text('Handy koppeln'), findsOneWidget);
     debugDefaultTargetPlatformOverride = null;
   });
 

@@ -33,7 +33,7 @@ void main() {
     expect(router.state.uri.path, Routes.account);
     // The guest's securing is open from the start and has no close of its
     // own next to the page's.
-    expect(find.text('SCHLIESSEN'), findsNothing);
+    expect(find.text('Schließen'), findsNothing);
     expect(find.byTooltip('Schließen'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Schließen'));
@@ -60,8 +60,8 @@ void main() {
     await tester.tap(find.byType(AccountButton));
     await tester.pumpAndSettle();
 
-    expect(find.text('KONTO'), findsOneWidget);
-    await tester.tap(find.text('ENGLISH'));
+    expect(find.text('Konto'), findsOneWidget);
+    await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
 
     expect(L10n.current, AppLang.en);
@@ -76,9 +76,9 @@ void main() {
         )
         .selected;
 
-    expect(chosen('ENGLISH'), isTrue);
-    expect(chosen('DEUTSCH'), isFalse);
-    expect(find.text('ACCOUNT'), findsOneWidget);
+    expect(chosen('English'), isTrue);
+    expect(chosen('Deutsch'), isFalse);
+    expect(find.text('Account'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Close'));
     await tester.pumpAndSettle();
@@ -169,7 +169,7 @@ void main() {
       await tester.pumpAndSettle();
 
       final delete = tester.getRect(
-        find.widgetWithText(OutlinedButton, 'KONTO LÖSCHEN'),
+        find.widgetWithText(OutlinedButton, 'Konto löschen'),
       );
       final legal = tester.getRect(find.byType(LegalLinks));
       expect(legal.top, greaterThanOrEqualTo(delete.bottom));

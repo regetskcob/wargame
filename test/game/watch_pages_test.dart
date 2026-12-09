@@ -4,7 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:horizont/testing.dart';
+import 'package:spielwerk/testing.dart';
 import 'package:wargame/src/game/components/power_up.dart';
 import 'package:wargame/src/game/game_mode.dart';
 import 'package:wargame/src/game/tank_game.dart';
@@ -27,7 +27,7 @@ void main() {
   final shots = Platform.environment['WATCH_SHOTS'];
 
   setUpAll(() async {
-    await loadHorizontFonts();
+    await loadSpielwerkFonts();
   });
 
   Future<void> show(
@@ -97,7 +97,7 @@ void main() {
       game.aliveCount.value = 4;
       game.ammoNotifier.value = 23;
       game.hpNotifier.value = game.myMaxHp * 0.6;
-      game.notice.value = 'MUNITION LEER';
+      game.notice.value = 'Munition leer';
       game.inventory
         ..add(PowerUpType.values.first)
         ..add(PowerUpType.values.last);

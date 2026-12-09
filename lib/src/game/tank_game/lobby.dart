@@ -586,7 +586,7 @@ extension TankGameLobby on TankGame {
     }
     if (id.startsWith('inf-')) {
       final team = int.tryParse(id.substring(4)) ?? 0;
-      return '${tr('INFANTERIE', 'INFANTRY')} ${GameConfig.teamNames[team.clamp(0, 2)]}'
+      return '${tr('Infanterie', 'Infantry')} ${GameConfig.teamNames[team.clamp(0, 2)]}'
           .trim();
     }
     final activeRound = round;
