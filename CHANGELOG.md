@@ -7,7 +7,7 @@ store texts for a release live in `store/ios/metadata/*/release_notes.txt`.
 The German version is [`CHANGELOG.de.md`](CHANGELOG.de.md); keep both in
 step, point for point.
 
-## Next
+## 1.10.0 (25) – 2026-12-10
 
 - Menus and HUD follow Spielwerk, the look the games of Kalkar IT share:
   rounder floating plates, and the same settings

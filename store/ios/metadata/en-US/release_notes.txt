@@ -1,1 +1,1 @@
-Enemy jets are tougher and bomb where your guns stand thickest. CPU tanks on hard hit better. When the server is full, you wait in a queue and join the room by yourself. Sound runs through its own mixer, so late waves stay smooth.
+A new look: calmer, rounder menus and gauges, every text in normal case. The briefing now also explains the restricted zone, capture the flag and the ways to play together. Apple devices in the same room find each other directly, even without the internet. Vehicles stand in a grid, and the inventory lies beside the sticks instead of under them.

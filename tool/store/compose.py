@@ -46,36 +46,36 @@ IPHONE = (1320, 2868)
 IPAD = (2752, 2064)
 IOS_SHOTS = [
     ("iphone-01-gefecht", "i_battle", IPHONE, {
-        "de-DE": ("PANZERGEFECHT", "Links fahren, rechts zielen, der Letzte gewinnt"),
-        "en-US": ("TANK BATTLE", "Drive left, aim right, last tank wins"),
+        "de-DE": ("Panzergefecht", "Links fahren, rechts zielen, der Letzte gewinnt"),
+        "en-US": ("Tank battle", "Drive left, aim right, last tank wins"),
     }),
     ("iphone-02-verteidigung", "i_defense", IPHONE, {
-        "de-DE": ("VERTEIDIGUNG", "Geschütze bauen, 8 Wellen halten"),
-        "en-US": ("DEFENSE", "Build guns, hold off 8 waves"),
+        "de-DE": ("Verteidigung", "Geschütze bauen, 8 Wellen halten"),
+        "en-US": ("Defense", "Build guns, hold off 8 waves"),
     }),
     ("iphone-03-fahrzeuge", "i_lobby", IPHONE, {
-        "de-DE": ("9 FAHRZEUGE", "Mit jedem Rang ein neues freigespielt"),
-        "en-US": ("9 VEHICLES", "A new one with every rank"),
+        "de-DE": ("9 Fahrzeuge", "Mit jedem Rang ein neues freigespielt"),
+        "en-US": ("9 vehicles", "A new one with every rank"),
     }),
     ("iphone-04-modi", "i_menu", IPHONE, {
-        "de-DE": ("VIER SPIELARTEN", "Allein, gegeneinander, im Trupp, Fahnenraub"),
-        "en-US": ("4 WAYS TO PLAY", "Solo, versus, as a squad, capture the flag"),
+        "de-DE": ("Vier Spielarten", "Allein, gegeneinander, im Trupp, Fahnenraub"),
+        "en-US": ("4 ways to play", "Solo, versus, as a squad, capture the flag"),
     }),
     ("ipad-01-gefecht", "p_battle", IPAD, {
-        "de-DE": ("PANZERGEFECHT",
+        "de-DE": ("Panzergefecht",
                   "Gegen CPU-Panzer oder andere, in Stadt, Wüste und Winter"),
-        "en-US": ("TANK BATTLE",
+        "en-US": ("Tank battle",
                   "Against CPU tanks or others, in town, desert and snow"),
     }),
     ("ipad-02-verteidigung", "p_defense", IPAD, {
-        "de-DE": ("VERTEIDIGUNG",
+        "de-DE": ("Verteidigung",
                   "Kameraden, Geschütze und ein Stützpunkt, der wächst"),
-        "en-US": ("DEFENSE", "Comrades, guns and a base that grows"),
+        "en-US": ("Defense", "Comrades, guns and a base that grows"),
     }),
     ("ipad-03-warteraum", "p_room", IPAD, {
-        "de-DE": ("DEIN EINSATZ",
+        "de-DE": ("Dein Einsatz",
                   "Freunde per Code oder QR-Code einladen, Fahrzeug wählen"),
-        "en-US": ("YOUR MISSION",
+        "en-US": ("Your mission",
                   "Invite friends by code or QR code, pick your vehicle"),
     }),
 ]
@@ -87,29 +87,29 @@ MAC = (2880, 1800)
 TV = (3840, 2160)
 MAC_SHOTS = [
     ("mac-01-gefecht", "m_battle", MAC, {
-        "de-DE": ("PANZERGEFECHT",
+        "de-DE": ("Panzergefecht",
                   "Tastatur, Maus oder Controller, im Vollbild"),
-        "en-US": ("TANK BATTLE", "Keyboard, mouse or controller, full screen"),
+        "en-US": ("Tank battle", "Keyboard, mouse or controller, full screen"),
     }),
     ("mac-02-verteidigung", "m_defense", MAC, {
-        "de-DE": ("VERTEIDIGUNG", "Geschütze bauen, 8 Wellen halten"),
-        "en-US": ("DEFENSE", "Build guns, hold off 8 waves"),
+        "de-DE": ("Verteidigung", "Geschütze bauen, 8 Wellen halten"),
+        "en-US": ("Defense", "Build guns, hold off 8 waves"),
     }),
     ("mac-03-warteraum", "m_room", MAC, {
-        "de-DE": ("DEIN EINSATZ",
+        "de-DE": ("Dein Einsatz",
                   "Freunde per Code oder QR-Code einladen, Fahrzeug wählen"),
-        "en-US": ("YOUR MISSION",
+        "en-US": ("Your mission",
                   "Invite friends by code or QR code, pick your vehicle"),
     }),
 ]
 TV_SHOTS = [
     ("tv-01-gefecht", "tv_battle", TV, {
-        "de-DE": ("PANZERGEFECHT", "Auf dem großen Bildschirm, mit Controller"),
-        "en-US": ("TANK BATTLE", "On the big screen, with a controller"),
+        "de-DE": ("Panzergefecht", "Auf dem großen Bildschirm, mit Controller"),
+        "en-US": ("Tank battle", "On the big screen, with a controller"),
     }),
     ("tv-02-verteidigung", "tv_defense", TV, {
-        "de-DE": ("VERTEIDIGUNG", "Den Stützpunkt halten, mit Kameraden und Geschützen"),
-        "en-US": ("DEFENSE", "Hold the base with comrades and guns"),
+        "de-DE": ("Verteidigung", "Den Stützpunkt halten, mit Kameraden und Geschützen"),
+        "en-US": ("Defense", "Hold the base with comrades and guns"),
     }),
 ]
 
@@ -410,7 +410,7 @@ def feature_graphic(lang):
     head = font(horizont_fonts.HEADLINE, 60)
     sub = font(horizont_fonts.TEXT, 34)
     centre = 70 + tank.width + (w - 70 - tank.width) / 2
-    spaced(draw, (centre, 150), "PANZERGEFECHT", head, SAND, 5)
+    spaced(draw, (centre, 150), "Panzergefecht", head, SAND, 5)
     line1, line2 = FEATURE[lang]
     draw.text((centre, 270), line1, font=sub, fill=AMBER, anchor="ma")
     draw.text((centre, 320), line2, font=sub, fill=EDGE, anchor="ma")
@@ -429,7 +429,7 @@ def tv_banner(lang):
                        Image.LANCZOS)
     canvas.paste(tank, ((w - tank.width) // 2, 120), tank)
     draw = ImageDraw.Draw(canvas)
-    spaced(draw, (w / 2, 120 + tank.height + 50), "PANZERGEFECHT",
+    spaced(draw, (w / 2, 120 + tank.height + 50), "Panzergefecht",
            font(horizont_fonts.HEADLINE, 92), SAND, 7)
     save(canvas, play_dir(lang) / "tvBanner")
 

@@ -8,7 +8,7 @@ von `main`. Die Store-Texte eines Release liegen in
 Fassung von [`CHANGELOG.md`](CHANGELOG.md) und wird mit ihr zusammen
 gepflegt.
 
-## Nächste Version
+## 1.10.0 (25) – 2026-12-10
 
 - Menüs und HUD folgen Spielwerk, dem gemeinsamen Aussehen der Spiele von
   Kalkar IT: rundere, schwebende Platten, dazu

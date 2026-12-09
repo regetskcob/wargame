@@ -1,0 +1,6 @@
+<de-DE>
+Neues Aussehen: ruhigere, rundere Menüs und Anzeigen, alle Texte in normaler Schreibweise. Die Einweisung erklärt jetzt auch Sperrgebiet, Fahnenraub und die Wege, zusammen zu spielen. Apple-Geräte im selben Zimmer finden sich direkt, auch ohne Internet. Fahrzeuge stehen im Raster, das Inventar liegt neben den Steuerknüppeln statt darunter.
+</de-DE>
+<en-US>
+A new look: calmer, rounder menus and gauges, every text in normal case. The briefing now also explains the restricted zone, capture the flag and the ways to play together. Apple devices in the same room find each other directly, even without the internet. Vehicles stand in a grid, and the inventory lies beside the sticks instead of under them.
+</en-US>
