@@ -10,8 +10,9 @@ import '../../game/map_theme.dart';
 /// vehicles on patrol. Drawn with the game's own colours and tanks, without
 /// a round behind it, so it costs no second game and no message.
 ///
-/// The patrols keep to the band between the name and the plate, so nothing
-/// drives under the title. With reduced motion the scene stands still.
+/// The patrols keep to the ground the plate leaves open, so nothing drives
+/// under the title and little under the plate. With reduced motion the
+/// scene stands still.
 class StartBackdrop extends StatefulWidget {
   const StartBackdrop({super.key});
 
@@ -69,28 +70,60 @@ class _BackdropPainter extends CustomPainter {
 
   static const _theme = MapTheme.forest;
 
-  static const _patrols = <_Patrol>[
+  /// On a phone the plate takes nearly the whole width, so the only open
+  /// ground is the strip between the name and the plate and the one below
+  /// the plate: the rounds are flat and lie there, not under the plate.
+  static const _narrow = <_Patrol>[
     (
       type: TankType.dachs,
       color: 0,
-      center: Offset(0.5, 0.36),
-      reach: Size(0.36, 0.07),
+      center: Offset(0.5, 0.262),
+      reach: Size(0.4, 0.028),
+      laps: 2,
+      start: 0.1,
+    ),
+    (
+      type: TankType.fuchs,
+      color: 2,
+      center: Offset(0.42, 0.262),
+      reach: Size(0.2, 0.012),
+      laps: -3,
+      start: 0.8,
+    ),
+    (
+      type: TankType.keiler,
+      color: 1,
+      center: Offset(0.5, 0.93),
+      reach: Size(0.4, 0.025),
+      laps: -1,
+      start: 0.55,
+    ),
+  ];
+
+  /// Wide, the plate stands in the middle and leaves both sides open: one
+  /// round on each side, one across the strip under the name.
+  static const _wide = <_Patrol>[
+    (
+      type: TankType.dachs,
+      color: 0,
+      center: Offset(0.12, 0.58),
+      reach: Size(0.07, 0.3),
       laps: 2,
       start: 0.1,
     ),
     (
       type: TankType.keiler,
       color: 1,
-      center: Offset(0.62, 0.44),
-      reach: Size(0.5, 0.05),
+      center: Offset(0.88, 0.58),
+      reach: Size(0.07, 0.3),
       laps: -1,
       start: 0.55,
     ),
     (
       type: TankType.fuchs,
       color: 2,
-      center: Offset(0.3, 0.5),
-      reach: Size(0.22, 0.04),
+      center: Offset(0.5, 0.235),
+      reach: Size(0.42, 0.022),
       laps: 3,
       start: 0.8,
     ),
@@ -120,8 +153,9 @@ class _BackdropPainter extends CustomPainter {
       );
     }
     final tank = (size.shortestSide * 0.1).clamp(34.0, 58.0);
+    final patrols = size.width < 600 ? _narrow : _wide;
     // The worn track of each patrol, under the trees and the vehicles.
-    for (final patrol in _patrols) {
+    for (final patrol in patrols) {
       canvas.drawOval(
         Rect.fromCenter(
           center: Offset(
@@ -147,13 +181,20 @@ class _BackdropPainter extends CustomPainter {
       // and of the name in the middle of the top, so it stays readable.
       final part = at.dy / size.height;
       final across = at.dx / size.width;
-      if (part > 0.26 && part < 0.58) continue;
+      final margin = (tank * 0.5 + radius) / size.shortestSide;
+      if (patrols.any(
+        (p) =>
+            (across - p.center.dx).abs() < p.reach.width + margin &&
+            (part - p.center.dy).abs() < p.reach.height + margin,
+      )) {
+        continue;
+      }
       if (part < 0.26 && across > 0.12 && across < 0.88) continue;
       canvas
         ..drawCircle(at, radius, paint..color = _theme.treeOuter)
         ..drawCircle(at, radius * 0.6, paint..color = _theme.treeInner);
     }
-    for (final patrol in _patrols) {
+    for (final patrol in patrols) {
       final angle = (clock.value * patrol.laps + patrol.start) * 2 * pi;
       final rx = patrol.reach.width * size.width;
       final ry = patrol.reach.height * size.height;
