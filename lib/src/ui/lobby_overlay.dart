@@ -16,6 +16,7 @@ import '../net/payloads/lobby_presence.dart';
 import '../game/components/tank_painter.dart';
 import 'theme.dart';
 import 'launch_view.dart';
+import 'start_page.dart';
 import 'welcome_view.dart';
 import 'account_page.dart';
 import 'widgets/choice_row.dart';
@@ -1185,8 +1186,19 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
         widget.game.configuring,
         widget.game.welcomed,
       ]),
-      // Large tablets draw the menus larger, as the HUD.
-      builder: (context, _) => MenuScale(child: _page(context)),
+      builder: (context, _) {
+        final game = widget.game;
+        // The start page fills the screen by itself, world and all, and
+        // scales itself. The television keeps its page of rows and columns.
+        if (!onTv &&
+            game.welcomed.value &&
+            game.choosingMode.value &&
+            game.isHost.value) {
+          return StartPage(game: game);
+        }
+        // Large tablets draw the menus larger, as the HUD.
+        return MenuScale(child: _page(context));
+      },
     );
   }
 

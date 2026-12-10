@@ -14,6 +14,11 @@ gepflegt.
   Kalkar IT: rundere, schwebende Platten, dazu
   dieselben Einstellungen (Ton, Sprache, Einführung) und dieselbe
   Kopplungskarte wie in Bahnbaron
+- Eine neue Startseite: ein Gefechtsfeld mit Fahrzeugen auf Streife
+  hinter einer Platte, deren Hauptknopf sofort eine Runde allein startet
+  (wischen für Verteidigung und Fahnenraub). Sie fragt zuerst, ob du
+  allein oder mit anderen spielst, dann nach der Spielart; Bestenliste
+  und Abzeichen öffnen sich von dort
 - Texte stehen in normaler Schreibweise statt in Großbuchstaben, in Menüs,
   HUD und Hinweisen
 - Die Einweisung erklärt drei Dinge mehr: das Sperrgebiet, das jede Runde

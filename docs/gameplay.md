@@ -31,11 +31,19 @@ another file holds them, the section says so.
 
 ## Getting started
 
-- **Start page.** The game opens on a start page that picks single player,
-  multiplayer or defense, with the call sign at the top. The call sign is
-  changed on the account page and only taken with the tick or Enter.
-  LAST PLAYED (from tablet width, next to the briefing) starts a solo
-  round straight away with the vehicle and level used last.
+- **Start page.** The game opens on the start page every game on Spielwerk
+  shares: a battlefield with vehicles on patrol behind, the name on top and
+  one plate. Its main button starts a round alone at once, with the vehicle
+  and level used last; swiping it goes from single player to defense and
+  capture the flag. Below it stand the call sign (the way to the account
+  page, where it is changed) and the first question, with whom: alone or
+  with others. Either answer opens a page in the same look with the ways
+  to play (battle, defense, capture the flag, with others also the duel
+  on one screen), each of which opens its waiting room; with others a
+  line above the plate leads into the rooms somebody else opened, on the
+  server, close by or by code. A row of signs opens rank and
+  badges, the leaderboard, the briefing and the settings. The television
+  keeps its own page of rows and columns.
 - **Guests and accounts.** Everybody starts as a guest. A guest plays
   unranked: no experience, rating, badges or vehicles beyond the first
   three, and no place on the leaderboard. The account page signs in or

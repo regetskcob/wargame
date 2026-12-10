@@ -31,15 +31,17 @@ extension TankGameLobby on TankGame {
     }
   }
 
-  /// One tap from the start page into a solo round, with the tank and the
-  /// settings used last. The play test needed two taps and the countdown.
-  void quickStart() {
+  /// One tap from the start page into a round alone, with the tank and the
+  /// settings used last: against the CPU, or holding the base or the flag
+  /// with CPU tanks at one's side. The play test needed two taps and the
+  /// countdown.
+  void quickStart([GameMode mode = GameMode.solo]) {
     if (!canStart) {
       return;
     }
     // Saved like a start from the waiting room does.
     setPilot(name: myName, colorIndex: myColorIndex);
-    chooseMode(GameMode.solo);
+    chooseMode(mode);
     startRound();
   }
 

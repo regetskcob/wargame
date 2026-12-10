@@ -1,0 +1,187 @@
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+
+import '../../game/components/tank_painter.dart';
+import '../../game/game_config.dart';
+import '../../game/map_theme.dart';
+
+/// The world behind the start page: the battlefield from above, with a few
+/// vehicles on patrol. Drawn with the game's own colours and tanks, without
+/// a round behind it, so it costs no second game and no message.
+///
+/// The patrols keep to the band between the name and the plate, so nothing
+/// drives under the title. With reduced motion the scene stands still.
+class StartBackdrop extends StatefulWidget {
+  const StartBackdrop({super.key});
+
+  @override
+  State<StartBackdrop> createState() => _StartBackdropState();
+}
+
+class _StartBackdropState extends State<StartBackdrop>
+    with SingleTickerProviderStateMixin {
+  /// One round of the slowest patrol.
+  late final _clock = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 90),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _clock.stop();
+    } else if (!_clock.isAnimating) {
+      _clock.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _clock.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return RepaintBoundary(
+      child: CustomPaint(painter: _BackdropPainter(_clock)),
+    );
+  }
+}
+
+/// A vehicle on its round: an ellipse around [center] (in parts of the
+/// screen), [laps] times per pass of the clock, negative for the other way.
+typedef _Patrol = ({
+  TankType type,
+  int color,
+  Offset center,
+  Size reach,
+  int laps,
+  double start,
+});
+
+class _BackdropPainter extends CustomPainter {
+  _BackdropPainter(this.clock) : super(repaint: clock);
+
+  final Animation<double> clock;
+
+  static const _theme = MapTheme.forest;
+
+  static const _patrols = <_Patrol>[
+    (
+      type: TankType.dachs,
+      color: 0,
+      center: Offset(0.5, 0.36),
+      reach: Size(0.36, 0.07),
+      laps: 2,
+      start: 0.1,
+    ),
+    (
+      type: TankType.keiler,
+      color: 1,
+      center: Offset(0.62, 0.44),
+      reach: Size(0.5, 0.05),
+      laps: -1,
+      start: 0.55,
+    ),
+    (
+      type: TankType.fuchs,
+      color: 2,
+      center: Offset(0.3, 0.5),
+      reach: Size(0.22, 0.04),
+      laps: 3,
+      start: 0.8,
+    ),
+  ];
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()..color = _theme.ground;
+    canvas.drawRect(Offset.zero & size, paint);
+    // The same patches and trees on every start, laid out for this size.
+    final random = Random(1916);
+    for (var i = 0; i < 26; i++) {
+      final at = Offset(
+        random.nextDouble() * size.width,
+        random.nextDouble() * size.height,
+      );
+      paint.color = _theme.patches[i % _theme.patches.length].withValues(
+        alpha: 0.55,
+      );
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: at,
+          width: 80 + random.nextDouble() * 180,
+          height: 50 + random.nextDouble() * 110,
+        ),
+        paint,
+      );
+    }
+    final tank = (size.shortestSide * 0.1).clamp(34.0, 58.0);
+    // The worn track of each patrol, under the trees and the vehicles.
+    for (final patrol in _patrols) {
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset(
+            patrol.center.dx * size.width,
+            patrol.center.dy * size.height,
+          ),
+          width: patrol.reach.width * size.width * 2,
+          height: patrol.reach.height * size.height * 2,
+        ),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = tank * 0.62
+          ..color = _theme.ring,
+      );
+    }
+    for (var i = 0; i < 34; i++) {
+      final at = Offset(
+        random.nextDouble() * size.width,
+        random.nextDouble() * size.height,
+      );
+      final radius = 12 + random.nextDouble() * 16;
+      // Clear of the patrols' band, so no vehicle drives through a crown,
+      // and of the name in the middle of the top, so it stays readable.
+      final part = at.dy / size.height;
+      final across = at.dx / size.width;
+      if (part > 0.26 && part < 0.58) continue;
+      if (part < 0.26 && across > 0.12 && across < 0.88) continue;
+      canvas
+        ..drawCircle(at, radius, paint..color = _theme.treeOuter)
+        ..drawCircle(at, radius * 0.6, paint..color = _theme.treeInner);
+    }
+    for (final patrol in _patrols) {
+      final angle = (clock.value * patrol.laps + patrol.start) * 2 * pi;
+      final rx = patrol.reach.width * size.width;
+      final ry = patrol.reach.height * size.height;
+      final at = Offset(
+        patrol.center.dx * size.width + cos(angle) * rx,
+        patrol.center.dy * size.height + sin(angle) * ry,
+      );
+      // The way it drives: the tangent, turned around for the other way.
+      final way = patrol.laps.sign.toDouble();
+      final dx = -sin(angle) * rx * way;
+      final dy = cos(angle) * ry * way;
+      canvas
+        ..save()
+        ..translate(at.dx, at.dy)
+        // The game's angles: 0 points up, positive turns clockwise.
+        ..rotate(atan2(dx, -dy))
+        ..translate(-tank / 2, -tank / 2);
+      paintTank(
+        canvas,
+        tank,
+        patrol.type,
+        GameConfig.tankColors[patrol.color % GameConfig.tankColors.length],
+        turretAngle: sin(angle * 3 + patrol.start * 7) * 0.6,
+      );
+      canvas.restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(_BackdropPainter old) => false;
+}

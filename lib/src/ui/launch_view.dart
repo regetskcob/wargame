@@ -329,51 +329,53 @@ class LaunchView extends StatelessWidget {
   }
 }
 
-/// Opens the settings every game on Spielwerk shares: sound, language and
-/// the way back into the introduction, in the same order everywhere.
+/// Opens [showGameSettings].
 class _SettingsButton extends StatelessWidget {
   const _SettingsButton({required this.game});
 
   final TankGame game;
-
-  /// The phone, tablet, watch and television apps follow the silent switch
-  /// and the volume keys of the device; a browser tab and a Mac app have
-  /// neither.
-  static bool get _ownSound =>
-      kIsWeb || defaultTargetPlatform == TargetPlatform.macOS;
 
   @override
   Widget build(BuildContext context) {
     return IconButton(
       tooltip: swStrings.settings,
       icon: const Icon(HorizontSymbols.settings),
-      onPressed: () => unawaited(
-        showSwSettings(
-          context,
-          listenable: Listenable.merge([AudioService.muted, L10n.lang]),
-          strings: () => swStrings,
-          settings: () => SwSettings(
-            sound: !AudioService.muted.value,
-            onSound: _ownSound ? (on) => AudioService.muted.value = !on : null,
-            language: L10n.current.name,
-            languages: [for (final l in AppLang.values) l.name],
-            onLanguage: (code) =>
-                unawaited(L10n.set(AppLang.values.byName(code))),
-            after: [
-              ListTile(
-                leading: const Icon(HorizontSymbols.school),
-                title: Text(swStrings.intro),
-                onTap: () {
-                  Navigator.of(context).pop();
-                  game.showTutorial();
-                },
-              ),
-            ],
-          ),
-        ),
-      ),
+      onPressed: () => showGameSettings(context, game),
     );
   }
+}
+
+/// The settings every game on Spielwerk shares: sound, language and the way
+/// back into the introduction, in the same order everywhere.
+void showGameSettings(BuildContext context, TankGame game) {
+  // The phone, tablet, watch and television apps follow the silent switch
+  // and the volume keys of the device; a browser tab and a Mac app have
+  // neither.
+  final ownSound = kIsWeb || defaultTargetPlatform == TargetPlatform.macOS;
+  unawaited(
+    showSwSettings(
+      context,
+      listenable: Listenable.merge([AudioService.muted, L10n.lang]),
+      strings: () => swStrings,
+      settings: () => SwSettings(
+        sound: !AudioService.muted.value,
+        onSound: ownSound ? (on) => AudioService.muted.value = !on : null,
+        language: L10n.current.name,
+        languages: [for (final l in AppLang.values) l.name],
+        onLanguage: (code) => unawaited(L10n.set(AppLang.values.byName(code))),
+        after: [
+          ListTile(
+            leading: const Icon(HorizontSymbols.school),
+            title: Text(swStrings.intro),
+            onTap: () {
+              Navigator.of(context).pop();
+              game.showTutorial();
+            },
+          ),
+        ],
+      ),
+    ),
+  );
 }
 
 /// Straight into a solo round with the tank and difficulty used last.

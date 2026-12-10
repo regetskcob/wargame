@@ -12,6 +12,10 @@ step, point for point.
 - Menus and HUD follow Spielwerk, the look the games of Kalkar IT share:
   rounder floating plates, and the same settings
   sheet (sound, language, introduction) and pairing card as in Bahnbaron
+- A new start page: a battlefield with vehicles on patrol behind one
+  plate, whose main button starts a round alone at once (swipe for
+  defense and capture the flag). It asks first whether you play alone or
+  with others, then for the way to play; ranking and badges open from it
 - Texts are written in normal case instead of capitals throughout menus,
   HUD and notices
 - The briefing explains three more things: the restricted zone that ends

@@ -129,8 +129,8 @@ upload key. Never commit the file.
 - **Tablets are decided by size, not platform**: a shorter side of 600
   points or more (`tabletShortSide` in
   [`lib/src/ui/widgets/tablet_scale.dart`](../lib/src/ui/widgets/tablet_scale.dart)).
-  Tablets lay the start page and the waiting room out in columns from 1000
-  points of width, and large tablets draw menus and HUD larger
+  Tablets lay the waiting room out in columns from 1000 points of width
+  (the start page is one centred plate everywhere but the television), and large tablets draw menus and HUD larger
   (`MenuScale`, up to 1.25 on a 13" iPad via `menuScaleFor`). Phones, the
   11" iPad and a 1280 × 800 browser keep a scale of 1. The browser and the
   Mac keep a centred menu of at most 1040 points.
@@ -494,7 +494,8 @@ too small for two halves.
 
 ### Duel
 
-With two players on one screen the start page shows a fourth card, the duel:
+With two players on one screen the television shows a fourth card on its
+start page and the other devices one more row among the ways to play, the duel:
 a defense round with a base at either end of the road
 (`DefenseMap.duelForSeed`), red on the left, blue on the right. Each side's
 waves roll against the other's base, and every gun, tank and squad fights the
