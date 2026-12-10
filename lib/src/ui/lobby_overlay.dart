@@ -372,7 +372,21 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
             (tr('Deine Seite', 'Your side'), _teamPickRow()),
         ];
         if (groups.isEmpty) {
-          return const SizedBox.shrink();
+          // Defense has no sides to set: without a word the step would
+          // look as if the team settings were missing.
+          if (mode != GameMode.defense) return const SizedBox.shrink();
+          return Padding(
+            padding: const EdgeInsets.only(top: HzSpace.s12),
+            child: Text(
+              tr(
+                'In der Verteidigung kämpft ihr alle als ein Trupp gegen '
+                    'die Wellen. Teams gibt es hier nicht.',
+                'In defense you all fight as one squad against the waves. '
+                    'There are no teams here.',
+              ),
+              style: GameType.caption,
+            ),
+          );
         }
         final hints = [
           if (mode == GameMode.multi && game.roomHasPhone)
