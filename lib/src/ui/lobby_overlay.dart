@@ -507,11 +507,12 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
   }
 
   /// Vehicle and paint: what every player sets.
-  Widget _tankSection(BuildContext context) {
+  Widget _tankSection(BuildContext context, {bool titled = true}) {
     final game = widget.game;
     return _Section(
       icon: HorizontSymbols.shield,
-      title: tr('Dein Panzer', 'Your tank'),
+      // In the setup the bar of steps names it already.
+      title: titled ? tr('Dein Panzer', 'Your tank') : null,
       // Wide, the bars and the paint stand beside the vehicles instead of
       // stretching across the whole width below them.
       child: LayoutBuilder(
@@ -1201,7 +1202,7 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
                 [_fieldSection(context)],
                 narrow: narrow,
               ),
-              _SetupStep.tank => _tankSection(context),
+              _SetupStep.tank => _tankSection(context, titled: false),
               _SetupStep.room => _roomSection(narrow: narrow),
             },
             const SizedBox(height: HzSpace.s16),
@@ -1258,9 +1259,8 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
       game.duelNext.value = duel && mode == GameMode.defense;
     }
 
+    // No heading: the bar above names the step already.
     return _Section(
-      icon: HorizontSymbols.groups,
-      title: tr('Mit wem', 'With whom'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -1732,11 +1732,16 @@ class _StepBar extends StatelessWidget {
                         child: Text(
                           label,
                           maxLines: 1,
-                          style: GameType.caption.copyWith(
-                            color: i == at
-                                ? GameColors.accentText
-                                : GameColors.textMuted,
-                          ),
+                          // The step one stands on reads as the page's
+                          // heading: larger and heavier than the others.
+                          style: i == at
+                              ? GameType.label.copyWith(
+                                  color: GameColors.accentText,
+                                  fontWeight: FontWeight.w700,
+                                )
+                              : GameType.caption.copyWith(
+                                  color: GameColors.textMuted,
+                                ),
                         ),
                       ),
                     ],
