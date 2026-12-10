@@ -299,6 +299,152 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
     ];
   }
 
+  /// Who fights whom in the setup, in a frame of its own below the
+  /// answers: CPU tanks, free for all or teams, their size and the own
+  /// side. Wide, the groups stand in one row and wrap; on a phone they are
+  /// a list with a hairline between them.
+  Widget _partyCard() {
+    final game = widget.game;
+    return ListenableBuilder(
+      listenable: Listenable.merge([
+        game.mode,
+        game.teamMode,
+        game.fillWithBots,
+        game.roster,
+        game.padSteered,
+      ]),
+      builder: (context, _) {
+        final mode = game.mode.value;
+        final flag = mode == GameMode.flag;
+        final teams = flag || game.teamMode.value;
+        final groups = <(String, Widget)>[
+          if (mode == GameMode.multi)
+            (
+              tr('CPU-Panzer', 'CPU tanks'),
+              ChoiceRow<bool>(
+                options: [
+                  (false, tr('Nur Menschen', 'Humans only'), null),
+                  (true, tr('Mit CPU auffüllen', 'Fill with CPU'), null),
+                ],
+                selected: game.fillWithBots.value,
+                onSelected: (v) => game.fillWithBots.value = v ?? false,
+              ),
+            ),
+          if (flag && game.partner != null)
+            (
+              tr('Zu zweit', 'Two players'),
+              ValueListenableBuilder<bool>(
+                valueListenable: game.duoTogether,
+                builder: (context, together, _) => ChoiceRow<bool>(
+                  options: [
+                    (true, tr('Zusammen', 'Together'), null),
+                    (false, tr('Gegeneinander', 'Against each other'), null),
+                  ],
+                  selected: together,
+                  onSelected: (v) => game.duoTogether.value = v ?? together,
+                ),
+              ),
+            ),
+          if (!flag && mode != GameMode.defense)
+            (
+              tr('Aufstellung', 'Sides'),
+              ChoiceRow<bool>(
+                options: [
+                  (false, tr('Alle gegen alle', 'Free for all'), null),
+                  (true, 'Teams', null),
+                ],
+                selected: game.teamMode.value,
+                onSelected: (v) => game.teamMode.value = v ?? false,
+              ),
+            ),
+          // The size is what CPU tanks fill the sides up to: among people
+          // only, the room decides it.
+          if (teams &&
+              mode != GameMode.defense &&
+              !(mode == GameMode.multi && !game.fillWithBots.value))
+            (
+              tr('Teamgröße', 'Team size'),
+              _teamSizeRow(
+                (flag ? GameConfig.flagFillTo : GameConfig.fillTo) ~/ 2,
+              ),
+            ),
+          if (teams && mode != GameMode.defense)
+            (tr('Deine Seite', 'Your side'), _teamPickRow()),
+        ];
+        if (groups.isEmpty) {
+          return const SizedBox.shrink();
+        }
+        final hints = [
+          if (mode == GameMode.multi && game.roomHasPhone)
+            tr(
+              'Mit Handy-Controller im Raum ohne CPU-Panzer, damit der '
+                  'Server beides trägt.',
+              'With a phone controller in the room there are no CPU '
+                  'tanks, so the server carries both.',
+            ),
+          if (flag)
+            tr(
+              'CPU-Panzer füllen beide Seiten auf die Teamgröße auf. '
+                  'Zerstörte Panzer kehren nach '
+                  '${GameConfig.respawnSeconds.round()} s am Stützpunkt '
+                  'zurück.',
+              'CPU tanks fill both sides up to the team size. Destroyed '
+                  'tanks return to their base after '
+                  '${GameConfig.respawnSeconds.round()} s.',
+            )
+          else if (teams)
+            tr(
+              'Auto teilt nach Fahrzeug: Neulinge spielen mit Erfahrenen.',
+              'Auto splits by vehicle: new players team up with veterans.',
+            ),
+        ];
+        Widget group((String, Widget) g) => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [_label(context, g.$1), g.$2],
+        );
+        return Padding(
+          padding: const EdgeInsets.only(top: HzSpace.s16),
+          child: Material(
+            color: GameColors.sunken,
+            shape: GameShapes.card(),
+            child: Padding(
+              padding: const EdgeInsets.all(HzSpace.s16),
+              child: LayoutBuilder(
+                builder: (context, box) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (box.maxWidth < _tilesBeside)
+                      for (final (i, g) in groups.indexed) ...[
+                        if (i > 0)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                              vertical: HzSpace.s12,
+                            ),
+                            child: Divider(height: 1, color: GameColors.line),
+                          ),
+                        group(g),
+                      ]
+                    else
+                      Wrap(
+                        spacing: HzSpace.s32,
+                        runSpacing: HzSpace.s16,
+                        children: [for (final g in groups) group(g)],
+                      ),
+                    for (final hint in hints) ...[
+                      const SizedBox(height: HzSpace.s12),
+                      Text(hint, style: GameType.caption),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   /// Free for all or red against blue, and the side the host takes.
   Widget _teamChoice() {
     final game = widget.game;
@@ -1342,10 +1488,7 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
           ),
           // Who fights whom belongs to the same question: teams, their
           // size and the own side, and CPU tanks to fill a room up.
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: _partyChoices(context, mode),
-          ),
+          _partyCard(),
         ],
       ),
     );
