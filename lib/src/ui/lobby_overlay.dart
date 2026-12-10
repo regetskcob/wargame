@@ -1297,6 +1297,53 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
     );
   }
 
+  /// Back and on (or the start) of the setup, as a bar that holds still at
+  /// the lower edge: below the steps the buttons jumped with every answer
+  /// that changed a step's height.
+  Widget _setupBar(BuildContext context) {
+    final game = widget.game;
+    return ListenableBuilder(
+      listenable: Listenable.merge([
+        game.mode,
+        game.playAlone,
+        game.setupStep,
+        game.roster,
+      ]),
+      builder: (context, _) {
+        final social =
+            game.mode.value.withOthers &&
+            (!game.playAlone.value || game.roster.value.length > 1);
+        final last = social ? 3 : 2;
+        final at = game.setupStep.value.clamp(0, last);
+        void go(int step) => game.setupStep.value = step;
+        if (at == last) {
+          // With others the left button closes the room, as ever; the
+          // bar of steps leads back to the steps before.
+          return _actions(back: social ? null : () => go(at - 1));
+        }
+        return Row(
+          children: [
+            Expanded(
+              child: OutlinedButton.icon(
+                onPressed: at == 0 ? game.changeMode : () => go(at - 1),
+                icon: const Icon(HorizontSymbols.arrowBack),
+                label: _oneLine(swStrings.back),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: FilledButton.icon(
+                onPressed: () => go(at + 1),
+                icon: const Icon(Icons.arrow_forward_rounded),
+                label: _oneLine(tr('Weiter', 'Next')),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   Widget _setupPage(
     BuildContext context,
     List<_SetupStep> steps,
@@ -1306,7 +1353,6 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
   }) {
     final game = widget.game;
     final mode = game.mode.value;
-    final social = steps.contains(_SetupStep.room);
     return Builder(
       builder: (context) {
         return Column(
@@ -1351,31 +1397,6 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
               _SetupStep.tank => _tankSection(context, titled: false),
               _SetupStep.room => _roomSection(narrow: narrow),
             },
-            const SizedBox(height: HzSpace.s16),
-            if (at == steps.length - 1)
-              // With others the left button closes the room, as ever; the
-              // bar leads back to the steps before.
-              _actions(back: social ? null : () => go(at - 1))
-            else
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: at == 0 ? game.changeMode : () => go(at - 1),
-                      icon: const Icon(HorizontSymbols.arrowBack),
-                      label: _oneLine(swStrings.back),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: FilledButton.icon(
-                      onPressed: () => go(at + 1),
-                      icon: const Icon(Icons.arrow_forward_rounded),
-                      label: _oneLine(tr('Weiter', 'Next')),
-                    ),
-                  ),
-                ],
-              ),
           ],
         );
       },
@@ -1688,7 +1709,13 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
               // screen held in the hand, where a tall tablet left a band
               // above the title. The browser and the television show every
               // page in the middle.
-              return Align(
+              final setup = page == 3 && host && !onTv;
+              final width = onTv
+                  ? 1320.0
+                  : phone
+                  ? 1400.0
+                  : 1040.0;
+              final body = Align(
                 alignment: phone ? Alignment.topCenter : Alignment.center,
                 child: FitOrScroll(
                   // A fresh scroll position per page, so the waiting room
@@ -1699,7 +1726,11 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
                           8,
                           8,
                           8,
-                          8 + MediaQuery.paddingOf(context).bottom,
+                          // The setup's bar below takes the home indicator.
+                          8 +
+                              (setup
+                                  ? 0
+                                  : MediaQuery.paddingOf(context).bottom),
                         )
                       : EdgeInsets.all(narrow ? 8 : 16),
                   child: ConstrainedBox(
@@ -1707,13 +1738,7 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
                     // stacks, so the pages need no scrolling there. Tablets
                     // use their whole width, the browser keeps the menu
                     // together in the middle of a wide window.
-                    constraints: BoxConstraints(
-                      maxWidth: onTv
-                          ? 1320
-                          : phone
-                          ? 1400
-                          : 1040,
-                    ),
+                    constraints: BoxConstraints(maxWidth: width),
                     child: _frame(
                       // Phones show the menu without the outer plate: the
                       // screen edge already frames it.
@@ -1731,6 +1756,36 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
                     ),
                   ),
                 ),
+              );
+              if (!setup) {
+                return body;
+              }
+              return Column(
+                children: [
+                  Expanded(child: body),
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: GameColors.panel,
+                      border: Border(top: BorderSide(color: GameColors.line)),
+                    ),
+                    child: Padding(
+                      padding: EdgeInsets.fromLTRB(
+                        16,
+                        HzSpace.s12,
+                        16,
+                        HzSpace.s12 +
+                            (phone ? MediaQuery.paddingOf(context).bottom : 0),
+                      ),
+                      child: Center(
+                        heightFactor: 1,
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(maxWidth: width),
+                          child: _setupBar(context),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               );
             },
           ),
