@@ -18,66 +18,14 @@ img { max-width: 100%; }
 .pz-skip:focus { transform: none; }
 
 /* Links in running text and facts: the accent's text colour. */
-.hz-feld-section p a, .hz-facts dd a, .pz-note a {
+.hz-feld-section p a, .hz-facts dd a, .pz-note a, .pz-dialog p a {
   color: var(--accent-text);
   text-underline-offset: 0.2em;
 }
 
-/* The ways to play have long names: a wider term column. */
-#modes .hz-facts { --facts-term: 8rem; }
-
-/* Screenshots under their section, from the start of its middle column (the
-   Kennung column is 180px in components.css). */
-/* 100vw counts a classic scroll bar too: the header would push the page
+/* 100vw counts a classic scroll bar too: wide pictures would push the page
    sideways by its width. */
 body.hz { overflow-x: clip; }
-
-/* Every device in one picture under the hero, across the window up to
-   1600 px. Its table stands on the horizon line, which the picture draws
-   under itself instead of the hero's own. Soft edges all round, so the
-   artwork has no frame on the page. */
-.hz-feld-horizon:has(+ .pz-header) { display: none; }
-.pz-header {
-  display: block;
-  margin-inline: calc(50% - 50vw);
-  padding-top: var(--s-24);
-  border-bottom: var(--line-selection) solid var(--accent);
-}
-.pz-header img {
-  display: block;
-  width: min(1600px, 100%);
-  height: auto;
-  margin: 0 auto;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent),
-    linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent),
-    linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent);
-  mask-composite: intersect;
-}
-.hz-feld-section:has(+ .pz-extend) { border-bottom: 0; padding-bottom: var(--s-24); }
-.pz-extend {
-  padding: 0 var(--s-32) var(--s-48) calc(var(--s-32) + 180px + var(--s-32));
-  /* The same inset for scroll snapping, or the first phone snaps flush to
-     the edge and loses its side buttons. */
-  scroll-padding-inline: calc(var(--s-32) + 180px + var(--s-32)) var(--s-32);
-  border-bottom: var(--line-hairline) solid var(--line);
-}
-/* Frames line up at the top: at the bottom, a one-line caption under one
-   phone would push its frame below the others. */
-.pz-shots {
-  display: flex; gap: var(--s-24); align-items: flex-start;
-  overflow-x: auto; scroll-snap-type: x proximity;
-  padding-top: var(--s-4);
-}
-.pz-shots--devices { flex-wrap: wrap; overflow: visible; }
-/* The phones scroll sideways; the other devices wrap and shrink to fit. */
-.pz-shots--devices .pz-shot { flex: 0 1 auto; min-width: 0; grid-template-columns: minmax(0, 1fr); }
-.pz-shot { flex: none; margin: 0; display: grid; gap: var(--s-12); justify-items: start; scroll-snap-align: start; }
-/* The frame opens the screen in the lightbox: a plain block, no underline. */
-.pz-shot-open { display: block; color: inherit; text-decoration: none; cursor: zoom-in; }
-/* The caption no wider than its device. */
-.pz-shot figcaption { color: var(--text-muted); width: 0; min-width: 100%; }
 
 /* Support: the form in the middle column, the other ways on the right,
    in the grid of a Feldseite section. */
@@ -99,9 +47,6 @@ body.hz { overflow-x: clip; }
 
 /* Phones. */
 @container (max-width: 720px) {
-  .pz-extend { padding-inline: var(--s-16); padding-bottom: var(--s-32); scroll-padding-inline: var(--s-16); }
-  /* Room on the right for the MacBook's base, which juts out of its frame. */
-  .pz-shots--devices { padding-right: var(--s-24); }
   .pz-page { grid-template-columns: 1fr; gap: var(--s-12); padding: var(--s-32) var(--s-16); }
   .pz-note { padding: 0 var(--s-16) var(--s-32); }
 }
@@ -124,3 +69,167 @@ body.hz { overflow-x: clip; }
 /* Changelog: the date on the left, the version and its points across the rest. */
 .pz-changes > div { grid-column: span 2; max-width: var(--size-reading, 42rem); }
 .pz-changes ul { margin: 0; padding-left: 1.25em; display: grid; gap: var(--s-8); }
+
+/* The landing page on one screen (home.html), built like the start page of
+   the app and like Bahnbaron's page: the battlefield fixed behind
+   everything, the name, one plate, the devices on their table and a hint
+   line, in one column that fits the window. No horizon line, no foot and
+   no scroll bar: a window too low for it all still scrolls, without one. */
+.pz-home { height: 100dvh; overflow: hidden; }
+.pz-home .hz-feld { max-width: none; height: 100%; container-type: normal; }
+.pz-home main { height: 100%; }
+.pz-field { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; background: var(--bg); }
+/* The world is dimmed at the edges and falls into the page's ground at the
+   foot, where the table stands. */
+.pz-stage::after {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 42%, transparent 40%, color-mix(in srgb, var(--bg) 45%, transparent) 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg) 45%, transparent), transparent 28%, transparent 66%, var(--bg) 100%);
+}
+.pz-stage {
+  position: relative;
+  height: 100%; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center;
+  gap: clamp(8px, 2vh, 24px);
+  padding: max(16px, env(safe-area-inset-top)) 16px env(safe-area-inset-bottom);
+  overflow-y: auto; scrollbar-width: none;
+}
+.pz-stage::-webkit-scrollbar { display: none; }
+.pz-brand, .pz-plate, .pz-devices, .pz-hint { position: relative; z-index: 1; flex: none; }
+
+/* Name, plate and hint share the room above the devices and sit in its
+   middle; the devices stand on the bottom edge. */
+.pz-brand { text-align: center; margin-top: auto; }
+.pz-name { margin: 0; line-height: 0; }
+.pz-name img { width: auto; height: clamp(52px, 9vh, 110px); max-width: calc(100vw - 32px); object-fit: contain; }
+.pz-subtitle {
+  margin: 0; font: 600 clamp(1.05rem, 2.4vh, 1.4rem)/1.3 var(--font-sans);
+  color: var(--text);
+  text-shadow: 0 1px 2px var(--bg), 0 2px 10px color-mix(in srgb, var(--bg) 85%, transparent);
+}
+
+/* The plate of the start page: the play button in the accent, the apps
+   beside it in the plate's dark, the ways to play, the pledge and the
+   row of symbols. */
+.pz-plate {
+  width: min(100%, 580px); box-sizing: border-box;
+  padding: clamp(14px, 2vh, 20px);
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  border: var(--line-hairline) solid var(--line);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.45);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.pz-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pz-button {
+  display: flex; align-items: center; gap: 14px;
+  width: 100%; box-sizing: border-box;
+  padding: clamp(10px, 1.6vh, 16px) 20px;
+  border: var(--line-hairline) solid var(--line-strong); border-radius: 22px;
+  background: var(--sunken); color: var(--text);
+  font: inherit; text-align: left; text-decoration: none; cursor: pointer;
+  transition: background var(--motion-fast) var(--ease-standard);
+}
+.pz-button .hz-symbol { font-size: 26px; color: var(--accent-text); flex: none; }
+.pz-button strong { display: block; font: 600 1.125rem/1.25 var(--font-sans); }
+.pz-button small { display: block; font-size: 0.875rem; line-height: 1.35; color: var(--text-muted); }
+.pz-button:hover { background: var(--accent-tint); }
+.pz-button:focus-visible { outline: var(--line-selection) solid var(--accent); outline-offset: 2px; }
+.pz-button--play { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.pz-button--play .hz-symbol, .pz-button--play small { color: inherit; }
+.pz-button--play small { opacity: 0.8; }
+.pz-button--play:hover { background: color-mix(in srgb, var(--accent) 88%, var(--text)); }
+.pz-button--play:focus-visible { outline-color: var(--text); }
+
+.pz-modes { list-style: none; margin: clamp(8px, 1.4vh, 14px) 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pz-modes li {
+  display: flex; align-items: center; gap: 12px;
+  padding: clamp(6px, 1vh, 10px) 12px;
+  border: var(--line-hairline) solid var(--line); border-radius: 20px;
+  background: color-mix(in srgb, var(--sunken) 70%, transparent);
+}
+.pz-modes strong { display: block; font: 600 1rem/1.3 var(--font-sans); }
+.pz-modes small { display: block; font-size: 0.875rem; line-height: 1.35; color: var(--text-muted); }
+.pz-mode-icon {
+  flex: none; display: grid; place-items: center;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--accent-tint); color: var(--accent-text);
+}
+.pz-mode-icon .hz-symbol { font-size: 22px; }
+.pz-promise { margin: clamp(10px, 1.6vh, 14px) 0 0; text-align: center; font-weight: 600; font-size: 0.9375rem; color: var(--text); }
+.pz-actions { display: flex; justify-content: space-around; margin-top: clamp(6px, 1.2vh, 12px); }
+.pz-actions a, .pz-actions button {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  min-width: 60px; padding: 6px 4px;
+  border: 0; border-radius: 12px; background: none;
+  color: var(--text); font: inherit; font-size: 0.75rem; text-decoration: none; cursor: pointer;
+}
+.pz-actions a:hover, .pz-actions button:hover, .pz-actions a:focus-visible, .pz-actions button:focus-visible { background: var(--accent-tint); outline: none; }
+.pz-actions .hz-symbol { font-size: 24px; }
+
+/* The devices on their table, as tall as the window leaves room for. A
+   press opens the pictures. */
+.pz-devices { display: flex; justify-content: center; align-items: flex-end; width: 100%; margin-top: auto; }
+.pz-devices-open { display: block; max-width: 100%; line-height: 0; cursor: zoom-in; border-radius: var(--r-6); }
+.pz-devices-open picture { display: block; }
+.pz-devices-open:focus-visible { outline: var(--line-selection) solid var(--accent); outline-offset: 4px; }
+.pz-devices img { display: block; width: auto; max-width: 100%; height: auto; max-height: clamp(120px, 30vh, 340px); }
+.pz-hint {
+  margin: 0; font: 500 0.75rem/1.4 var(--font-mono); color: var(--text-muted);
+  text-align: center; text-wrap: balance;
+  text-shadow: 0 1px 6px var(--bg);
+}
+
+/* The dialogs for the apps and for the rest of what the game is. */
+.pz-dialog {
+  width: min(34rem, calc(100vw - 2 * var(--s-16)));
+  max-height: calc(100dvh - 2 * var(--s-16));
+  padding: var(--s-24);
+  border: var(--line-hairline) solid var(--line-strong);
+  border-radius: 28px;
+  background: var(--surface); color: var(--text);
+  box-sizing: border-box;
+}
+.pz-dialog--wide { width: min(46rem, calc(100vw - 2 * var(--s-16))); }
+.pz-dialog::backdrop { background: rgb(0 0 0 / 0.55); }
+.pz-dialog-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-16); margin-bottom: var(--s-12); }
+.pz-dialog h2 { margin: 0; font: 600 1.375rem/1.25 var(--font-sans); }
+.pz-dialog h3 { margin: var(--s-24) 0 var(--s-12); font: 600 1rem/1.35 var(--font-sans); }
+.pz-dialog p { margin: 0 0 var(--s-16); color: var(--text-muted); }
+.pz-dialog .hz-facts { font-size: 0.875rem; margin: 0 0 var(--s-16); }
+.pz-dialog-note { margin-top: var(--s-24); padding-top: var(--s-16); border-top: var(--line-hairline) solid var(--line); }
+.pz-dialog-note p { margin: 0 0 var(--s-4); }
+
+/* Narrow: the two buttons side by side with their names only. */
+@media (max-width: 520px) {
+  .pz-button { flex-direction: column; gap: 6px; padding: 12px 8px; text-align: center; border-radius: 18px; }
+  .pz-button strong { font-size: 0.9375rem; }
+  .pz-button small { display: none; }
+  .pz-actions { gap: 2px; }
+  .pz-actions a, .pz-actions button { min-width: 0; flex: 1 1 0; padding-inline: 2px; font-size: 0.625rem; line-height: 1.25; text-align: center; hyphens: auto; }
+  .pz-modes li { min-width: 0; gap: 8px; padding-inline: 8px; }
+  .pz-modes strong { font-size: 0.875rem; overflow-wrap: anywhere; }
+  .pz-mode-icon { width: 30px; height: 30px; }
+}
+@media (max-width: 520px) and (max-height: 700px) {
+  .pz-subtitle { display: none; }
+}
+/* Low or narrow windows (phones, small laptops): the ways to play without
+   their sentence. */
+@media (max-height: 840px), (max-width: 520px) {
+  .pz-modes small { display: none; }
+}
+@media (max-height: 640px) {
+  .pz-hint, .pz-subtitle { display: none; }
+  .pz-stage { gap: 8px; padding-top: 8px; }
+}
+@media (max-height: 540px) {
+  .pz-modes { display: none; }
+}
+@media (max-width: 640px) {
+  .pz-dialog { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; padding: var(--s-16) var(--s-16) calc(var(--s-16) + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pz-plate { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

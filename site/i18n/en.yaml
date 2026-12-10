@@ -59,16 +59,9 @@ sender: a project by regetskcob
 nav-modes: Modes
 nav-devices: Devices
 nav-beta: Beta
-hero-kennung: In the browser · iPhone · iPad · Apple Watch · iMessage · Android
-hero-title: Battle in the living room.
-modes-kennung: Modes
-modes-title: Alone, against others or as a squad.
-devices-kennung: Devices
 devices-title: On every screen, in one room.
-beta-kennung: Beta
 store-ios: Get it on the App Store
 store-android: Get it on Google Play
-fair-kennung: Fair
 fair-price: Price
 fair-price-text: Free, in the browser and in the apps.
 fair-account: Sign-up
@@ -103,3 +96,20 @@ open-flutter: Flutter
 open-flutter-text: One Dart code base for browser, phone, Mac, television and watch, a showcase of what Flutter can do.
 open-costs: Costs
 open-costs-text: The game stays free. Voluntary packs in the apps pay for server, domain and hosting.
+playNote: In the browser, nothing to install
+mode-battle: Battle
+mode-battle-text: Last tank wins, against CPU or friends.
+mode-defense: Defense
+mode-defense-text: Hold the base against waves as a squad.
+mode-flag: Capture the flag
+mode-flag-text: "Red against Blue: take the other flag."
+mode-couch: Two on one screen
+mode-couch-text: One screen, a gamepad or phone in each hand.
+fairLine: Free · no sign-up · no ads, no tracking
+close: Close
+picturesTitle: Panzergefecht in pictures
+fairTitle: Played fair
+getAppNote: iPhone, iPad and Android, in beta
+about: About the game
+hint: Drive left, aim right, last tank wins.
+pictures: See pictures

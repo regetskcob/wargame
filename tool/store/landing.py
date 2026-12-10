@@ -1,4 +1,4 @@
-"""Builds the device artwork at the top of the landing page (site/).
+"""Builds the device artwork at the foot of the landing page (site/).
 
     python3 tool/store/landing.py <raw dir>
 
@@ -11,8 +11,12 @@ front of its foot) and pocket and wrist (Android phone, Wear OS, Apple
 Watch). Devices on the back line of the table stand a little smaller and
 darker than those in front. Reads the raw shots of tool/store_shots.sh and
 the Apple Watch shots in store/ios/watch/, writes
-site/assets/header/<lang>/devices.png and, two tables high for phones,
+site/assets/header/<lang>/devices.png and, with fewer devices for phones,
 devices-narrow.png. Needs Pillow.
+
+The pictures have no ground of their own: the page sets them on the battle
+field that runs behind it, so they are transparent around the devices and
+cut off just above the tallest one.
 """
 
 import sys
@@ -21,7 +25,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
 import horizont_fonts
-from compose import EDGE, LANGS, ROOT, backdrop, device, font
+from compose import EDGE, LANGS, ROOT, device, font
 
 WEB_ADDRESS = "panzergefecht.de/play"
 
@@ -125,18 +129,15 @@ WIDE = [
     ("wear", 0, "front", 0.905, 0.16),
     ("watch", 0, "front", 0.965, 0.20),
 ]
-# For phones: the living room on the upper table, desk, pocket and wrist on
-# the lower one.
+# For phones: one table, low enough to leave the screen to the page above
+# it. The browser, the TV with the phone as its controller, an iPhone and
+# the watch: one of each kind of screen.
 NARROW = [
-    ("tv", 0, "back", 0.58, 0.36),
-    ("iphone", 0, "front", 0.24, 0.24),
-    ("pad", 0, "front", 0.61, 0.10),
-    ("atablet", 1, "back", 0.13, 0.17),
-    ("ipad", 1, "front", 0.14, 0.18),
-    ("browser", 1, "front", 0.405, 0.20),
-    ("android", 1, "front", 0.645, 0.20),
-    ("wear", 1, "front", 0.775, 0.09),
-    ("watch", 1, "front", 0.895, 0.12),
+    ("browser", 0, "front", 0.19, 0.40),
+    ("tv", 0, "back", 0.52, 0.68),
+    ("pad", 0, "front", 0.545, 0.17),
+    ("iphone", 0, "front", 0.80, 0.42),
+    ("watch", 0, "front", 0.94, 0.21),
 ]
 
 # How much smaller and darker the back line stands.
@@ -170,10 +171,11 @@ def scene(lang, raw_dir, layout, size, tables, name):
     """Draws [layout] on [tables], each a (back line, front line, bottom of
     its top) in pixels, and saves it as [name]."""
     w, h = size
-    canvas = backdrop(size, f"landing-{w}x{h}").convert("RGBA")
+    canvas = Image.new("RGBA", size)
     for back, _, bottom in tables:
         table(canvas, back, bottom)
     art = pictures(raw_dir, lang)
+    top = h
     for key, index, line, cx, height in layout:
         scale, light = DEPTH[line]
         img = art[key]
@@ -190,10 +192,13 @@ def scene(lang, raw_dir, layout, size, tables, name):
         x = round(w * cx - img.width / 2)
         contact_shadow(canvas, x + img.width // 10, img.width * 8 // 10, floor)
         canvas.alpha_composite(img, (x, floor - img.height))
+        top = min(top, floor - img.height)
+    # Nothing above the tallest device but a little air.
+    canvas = canvas.crop((0, max(0, top - round(h * 0.02)), w, h))
     path = ROOT / "site" / "assets" / "header" / lang / f"{name}.png"
     path.parent.mkdir(parents=True, exist_ok=True)
-    canvas.convert("RGB").save(path, optimize=True)
-    print(f"{path.relative_to(ROOT)} {w}x{h}")
+    canvas.save(path, optimize=True)
+    print(f"{path.relative_to(ROOT)} {canvas.width}x{canvas.height}")
 
 
 def wide(lang, raw_dir):
@@ -203,10 +208,9 @@ def wide(lang, raw_dir):
 
 
 def narrow(lang, raw_dir):
-    w, h = 1800, 1600
+    w, h = 1800, 900
     scene(lang, raw_dir, NARROW, (w, h),
-          [(round(h * 0.43), round(h * 0.51), round(h * 0.57)),
-           (round(h * 0.85), round(h * 0.93), h)], "devices-narrow")
+          [(round(h * 0.80), round(h * 0.90), h)], "devices-narrow")
 
 
 if __name__ == "__main__":

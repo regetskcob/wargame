@@ -404,18 +404,44 @@ standard runners for free, so there these limits matter less.
 `site/` is a small Hugo site, the page in front of the game at the root of
 <https://panzergefecht.de/>. It is built from Horizont, the maintainer's
 design system (<https://github.com/regetskcob/horizont>, web guide in its
-`docs/web.md`), as one of its "Feldseite" pages:
+`docs/web.md`), and fits on one screen like the start page of the app,
+without scrolling down to the next part:
 
-- the head with the lockup and a quiet nav;
-- a hero with a "Kennung" (section mark), the headline in Literata and
-  "Jetzt spielen" as the one primary button;
-- every device in one picture on the horizon line (`devices.png` and
-  `devices-narrow.png` in `site/assets/header/<lang>/`, drawn by
+- the battlefield behind everything, the world of the app's start page
+  (`lib/src/ui/widgets/start_backdrop.dart`) redrawn by
+  `site/assets/js/backdrop.js`: the forest ground, trees and three
+  vehicles on patrol in the ground the page leaves open, still with
+  reduced motion. The vehicles and the name in Playfair come from the
+  game's own code: `tool/site/backdrop_sprites.sh` draws them into
+  `site/assets/backdrop/` (run it again after a vehicle's look changes);
+- the name and the store subtitle over the world, and under them one
+  plate like Bahnbaron's: "Jetzt spielen" as the one yellow button beside
+  "App laden", the four ways to play (`mode-*` in `site/i18n/`), the
+  pledge in one line and a row of symbols for "Über das Spiel", support,
+  privacy, legal notice and the other language. There is no nav, no foot
+  and no sender line; a mono hint line sits under the plate;
+- every device on one table, pinned to the bottom edge at about a third
+  of the window (`devices.png` and `devices-narrow.png` in
+  `site/assets/header/<lang>/`, transparent, drawn by
   `tool/store/landing.py` from the raw shots of `tool/release.sh shots`);
-- numbered sections `02 — Modi`, `03 — Geräte`, `04 — Beta` and
-  `05 — Fair`, with facts in mono and the store screenshots in Horizont's
-  device frames, which open full size in its lightbox;
-- the foot with the legal links.
+  a press opens the store screenshots in Horizont's lightbox, in the order
+  of a round: start page, vehicle, battle, defense, then Mac, iPad and
+  watch. Name and plate take the room above it and give way first: the
+  sentences of the ways to play go below 840 px of height, the subtitle
+  and hint on low windows, the ways to play last;
+- the apps' betas and stores ("App laden") and every device, the pledge
+  and the store description's closing lines ("Über das Spiel") in two
+  dialogs.
+
+Retake the devices with only the scenes the picture needs:
+
+```sh
+PHONE_SCENES="i_battle:battle i_defense:defense i_pad:pad" \
+TABLET_SCENES="p_battle:battle p_defense:defense" \
+TV_SCENES="tv_defense:defense" MAC_SCENES="m_battle:battle" \
+  tool/release.sh shots /tmp/raw ios ipad tv mac
+python3 tool/store/landing.py /tmp/raw
+```
 
 The page stays dark on Panzergefecht's own "Gelände" neutrals
 (`data-product="panzergefecht" data-theme="dark"` on `<html>`); the signal
@@ -426,9 +452,9 @@ yellow belongs to the play button alone.
 partials (`layouts/_partials/horizont/`), shortcodes and fonts as its
 `docs/web.md` says. The CSS is tokens, components, then
 `site/assets/css/site.css` with only the page's own layout, every value a
-Horizont variable. Layouts use the module's partials (`horizont/feld/*`,
-`device.html`, `facts.html`, `kennung.html`, `badge.html`,
-`lightbox.html`) and never copy their HTML. Hugo fetches the module with
+Horizont variable. Layouts use the module's partials (`horizont/nav/*`, `horizont/feld/*`,
+`facts.html`, `symbol.html`, `lightbox.html`) and never copy their
+HTML. Hugo fetches the module with
 Go (`brew install go` is enough locally). To move to a newer Horizont, read
 its CHANGELOG, then:
 
@@ -436,29 +462,25 @@ its CHANGELOG, then:
 cd site && hugo mod get github.com/regetskcob/horizont@vX.Y.Z
 ```
 
-and check the page in both languages and at 375 px.
+and check the page in both languages, from 360 × 640 to a wide screen
+(it must never scroll, and the devices must touch the bottom edge).
 
 **Texts and pictures come from the App Store listing.** Name, subtitle,
 promotional text and description come from `store/ios/metadata/<lang>/`,
 the shots from `store/ios/screenshots/`, `mac/`, `tv/` and `watch/`
 (mounts in `site/hugo.toml`). The store images carry a caption and a drawn
-device, so `site/layouts/_partials/shot.html` cuts the bare screen out of
-them (the rectangles in `site/data/screens.yaml` follow
-`tool/store/compose.py`; measure again if its layout changes) and sets it
-in Horizont's device frame, resized to WebP at build time. The description
-is parsed, so its layout matters:
-
-1. an opening paragraph, the text of `02 — Modi`;
-2. sections whose first line is a heading in capitals; only the first is
-   used, its `• Name: text` lines are the ways to play, and the page shows
-   each one's first sentence as a fact;
-3. loose paragraphs: the pledge and the disclaimer make `05 — Fair`, the
-   rest goes under the foot.
+device, so `site/layouts/_partials/shot-image.html` cuts the bare screen out
+of them for the lightbox (the rectangles in `site/data/screens.yaml`
+follow `tool/store/compose.py`; measure again if its layout changes),
+resized to WebP at build time. Of the description, the page uses only
+the loose paragraphs after its sections (`site/layouts/_partials/notes.html`):
+they close the "Über das Spiel" dialog. The ways to play are the page's
+own short lines, so that each fits one row of the plate.
 
 Only the page's own words live in `site/i18n/`, among them the devices
 section, since the store description is the iOS app's; `platformsNote`
 says what is out today and is the place to update when a platform ships.
-`04 — Beta` lists the ways into the apps in the order they have to be
+The "App laden" dialog lists the ways into the apps in the order they have to be
 taken: the store pages once `[params.stores]` in `site/hugo.toml` has
 them, then TestFlight, then for Android the tester group before the closed
 test on Google Play. German sits at the root, English under `en/`; a first

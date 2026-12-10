@@ -1,0 +1,22 @@
+{{- /*
+  A store screenshot as the lightbox shows it, returned as a webp resource.
+
+    partial "shot-image.html" (dict "kind" "iphone" "file" "iphone-01-gefecht")
+
+  kind   iphone | ipad (store/ios/screenshots) | mac | tv | watch
+         (store/ios/<kind>), in the language of the page
+  The App Store images carry a caption and a drawn device around the game;
+  only the screen is cut out of them (data/screens.yaml). The watch shots
+  are the bare screen already.
+*/ -}}
+{{- $store := site.Params.store -}}
+{{- $path := printf "store/%s/%s/%s.png" .kind $store .file -}}
+{{- if in (slice "iphone" "ipad") .kind }}{{ $path = printf "store/screenshots/%s/%s.png" $store .file }}{{ end -}}
+{{- $img := resources.Get $path -}}
+{{- if not $img }}{{ errorf "shot-image.html: %s is missing" $path }}{{ end -}}
+{{- with index hugo.Data.screens.crops .kind }}
+  {{- $x := index . 0 }}{{ $y := index . 1 }}{{ $w := index . 2 }}{{ $h := index . 3 }}
+  {{- $img = $img.Crop (printf "%dx%d TopLeft" (add $x $w) (add $y $h)) }}
+  {{- $img = $img.Crop (printf "%dx%d BottomRight" $w $h) }}
+{{- end -}}
+{{- return ($img.Process "webp") -}}
