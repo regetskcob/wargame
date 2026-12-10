@@ -40,6 +40,7 @@ gepflegt.
 - Mit Sticks auf dem Bildschirm liegt das Inventar auf quer gehaltenen
   Handys und Tablets als Reihe unter den Anzeigen, statt in den Fahr-Stick
   zu laufen
+- Impressum, Datenschutz und Lizenzen stehen statt am Fuß der Startseite in den Einstellungen; die Zeile „ein Projekt von regetskcob“ entfällt.
 
 ## 1.9.0 (24) – 2026-11-22
 

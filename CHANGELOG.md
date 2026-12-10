@@ -35,6 +35,7 @@ step, point for point.
 - With the sticks on screen the inventory lies in a row under the gauges
   on phones held sideways and on tablets, instead of running into the
   drive stick
+- Legal notice, privacy and licences moved from the foot of the start page into the settings; the line "a project by regetskcob" is gone.
 
 ## 1.9.0 (24) – 2026-11-22
 

@@ -6,67 +6,80 @@ import '../theme.dart';
 import 'panel.dart';
 import '../../l10n/l10n.dart';
 
-/// The sender "ein Projekt von regetskcob" with its mark, as at the foot of
-/// the landing page, over "Impressum · Datenschutz · Lizenzen" along the
-/// bottom edge of the welcome, the start and the account page. Each link
-/// opens its text in a dialog.
+/// "Impressum · Datenschutz · Lizenzen" along the bottom edge of the welcome
+/// and the account page, where an account is made and the settings are not
+/// in reach. Everywhere else the three stand as rows in the settings
+/// ([legalRows]). Each opens its text in a dialog.
 class LegalLinks extends StatelessWidget {
   const LegalLinks({super.key});
+
+  /// Opens the legal notice.
+  static void showImprint(BuildContext context) => _show(
+    context,
+    tr('Impressum', 'Legal notice'),
+    L10n.current == AppLang.de ? imprint : imprintEn,
+  );
+
+  /// Opens the privacy policy.
+  static void showPrivacy(BuildContext context) => _show(
+    context,
+    tr('Datenschutz', 'Privacy policy'),
+    L10n.current == AppLang.de ? privacy : privacyEn,
+  );
+
+  /// Opens the licence of the game, with the way on to its components'.
+  static void showLicences(BuildContext context) => _show(
+    context,
+    tr('Lizenzen', 'Licences'),
+    L10n.current == AppLang.de ? licenses : licensesEn,
+    action: (
+      tr('Lizenztexte der Komponenten', 'Licence texts of components'),
+      () => _showComponentLicenses(context),
+    ),
+  );
+
+  /// The three as rows for the settings.
+  static List<Widget> legalRows(BuildContext context) => [
+    ListTile(
+      leading: const Icon(HorizontSymbols.description),
+      title: Text(tr('Impressum', 'Legal notice')),
+      onTap: () => showImprint(context),
+    ),
+    ListTile(
+      leading: const Icon(HorizontSymbols.lock),
+      title: Text(tr('Datenschutz', 'Privacy')),
+      onTap: () => showPrivacy(context),
+    ),
+    ListTile(
+      leading: const Icon(HorizontSymbols.info),
+      title: Text(tr('Lizenzen', 'Licences')),
+      onTap: () => showLicences(context),
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
     final style = GameType.caption;
-    final links = Center(
+    return Center(
       child: Wrap(
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           TextButton(
-            onPressed: () => _show(
-              context,
-              tr('Impressum', 'Legal notice'),
-              L10n.current == AppLang.de ? imprint : imprintEn,
-            ),
+            onPressed: () => showImprint(context),
             child: Text(tr('Impressum', 'Legal notice'), style: style),
           ),
           Text('·', style: style),
           TextButton(
-            onPressed: () => _show(
-              context,
-              tr('Datenschutz', 'Privacy policy'),
-              L10n.current == AppLang.de ? privacy : privacyEn,
-            ),
+            onPressed: () => showPrivacy(context),
             child: Text(tr('Datenschutz', 'Privacy'), style: style),
           ),
           Text('·', style: style),
           TextButton(
-            onPressed: () => _show(
-              context,
-              tr('Lizenzen', 'Licences'),
-              L10n.current == AppLang.de ? licenses : licensesEn,
-              action: (
-                tr(
-                  'Lizenztexte der Komponenten',
-                  'Licence texts of components',
-                ),
-                () => _showComponentLicenses(context),
-              ),
-            ),
+            onPressed: () => showLicences(context),
             child: Text(tr('Lizenzen', 'Licences'), style: style),
           ),
         ],
       ),
-    );
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        HorizontLockup(
-          HorizontProduct.regetskcob,
-          label: tr('ein Projekt von regetskcob', 'a project by regetskcob'),
-          style: style.copyWith(color: GameColors.textMuted),
-          markColor: GameColors.textMuted,
-        ),
-        links,
-      ],
     );
   }
 

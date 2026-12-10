@@ -16,21 +16,34 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('the sender with the mark of regetskcob stands over the '
-      'links', (tester) async {
+  testWidgets('the links stand alone, without a sender line', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         theme: buildGameTheme(),
         home: const Scaffold(body: LegalLinks()),
       ),
     );
-    final sender = find.text('ein Projekt von regetskcob');
-    expect(sender, findsOneWidget);
-    expect(find.byType(HorizontMark), findsOneWidget);
-    expect(
-      tester.getRect(sender).bottom,
-      lessThanOrEqualTo(tester.getRect(find.text('Impressum')).top),
+    expect(find.text('ein Projekt von regetskcob'), findsNothing);
+    expect(find.byType(HorizontMark), findsNothing);
+    expect(find.text('Impressum'), findsOneWidget);
+  });
+
+  testWidgets('the settings rows open the same texts', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildGameTheme(),
+        home: Scaffold(
+          body: Builder(
+            builder: (context) =>
+                ListView(children: LegalLinks.legalRows(context)),
+          ),
+        ),
+      ),
     );
+    expect(find.byType(ListTile), findsNWidgets(3));
+    await tester.tap(find.text('Datenschutz'));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Schließen'), findsOneWidget);
   });
 
   testWidgets('the imprint names the operator and the address', (tester) async {

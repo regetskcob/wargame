@@ -227,7 +227,7 @@ void main() {
     );
   });
 
-  testWidgets('the sender over the legal links', (tester) async {
+  testWidgets('the legal links', (tester) async {
     await _shoot(
       tester,
       const Align(alignment: Alignment.bottomCenter, child: LegalLinks()),

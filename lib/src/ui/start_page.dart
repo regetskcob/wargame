@@ -18,7 +18,6 @@ import 'account_page.dart';
 import 'launch_view.dart';
 import 'theme.dart';
 import 'widgets/leaderboard.dart';
-import 'widgets/legal.dart';
 import 'widgets/nearby_rooms.dart';
 import 'widgets/pilot_card.dart';
 import 'widgets/room_list.dart';
@@ -129,7 +128,6 @@ class StartPage extends StatelessWidget {
               onTap: () => showGameSettings(context, game),
             ),
           ],
-          footer: const LegalLinks(),
         );
       },
     );

@@ -118,8 +118,6 @@ class LaunchView extends StatelessWidget {
             : 5,
       ),
     ),
-    const SizedBox(height: 16),
-    const LegalLinks(),
   ];
 
   /// Name, rank, the three ways to play and the open rooms.
@@ -372,6 +370,7 @@ void showGameSettings(BuildContext context, TankGame game) {
               game.showTutorial();
             },
           ),
+          ...LegalLinks.legalRows(context),
         ],
       ),
     ),
