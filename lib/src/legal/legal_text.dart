@@ -12,6 +12,7 @@ class LegalBlock {
 
 const _owner =
     'Daniel Bocksteger\n'
+    'Kalkar IT Solutions\n'
     'Kirchstraße 42\n'
     '47546 Kalkar\n'
     'Deutschland';
@@ -21,7 +22,7 @@ const _mail = 'info@panzergefecht.de';
 /// VAT identification number (USt-IdNr.) for the Impressum, § 5 (1) no. 6
 /// DDG. Empty until the tax office issues it; the line only shows once it is
 /// set, so filling it in is the whole change on launch day.
-const vatId = '';
+const vatId = 'DE466825530';
 
 /// Whether the apps sell anything (docs/purchases.md). Off until the first
 /// build with `PURCHASES=true` goes out: it adds the purchase paragraphs to
@@ -226,6 +227,7 @@ const privacy = [
 
 const _ownerEn =
     'Daniel Bocksteger\n'
+    'Kalkar IT Solutions\n'
     'Kirchstraße 42\n'
     '47546 Kalkar\n'
     'Germany';
