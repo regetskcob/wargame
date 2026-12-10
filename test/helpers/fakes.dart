@@ -11,6 +11,7 @@ import 'package:wargame/src/db/score_service.dart';
 import 'package:wargame/src/db/supabase_schema.g.dart';
 import 'package:wargame/src/game/tank_game.dart';
 import 'package:wargame/src/net/replay_store.dart';
+import 'package:wargame/src/store/product.dart';
 import 'package:wargame/src/store/shop.dart';
 import 'package:wargame/src/l10n/l10n.dart';
 import 'package:wargame/src/net/net_events.dart';
@@ -337,4 +338,17 @@ Future<TankGame> loadedGame({
   await game.ready();
   game.update(0);
   return game;
+}
+
+/// What a device remembers it bought, in memory.
+class MemoryOwnedStore implements OwnedStore {
+  MemoryOwnedStore([Set<Product> owned = const {}]) : owned = {...owned};
+
+  Set<Product> owned;
+
+  @override
+  Future<Set<Product>> load() async => owned;
+
+  @override
+  Future<void> save(Set<Product> owned) async => this.owned = {...owned};
 }

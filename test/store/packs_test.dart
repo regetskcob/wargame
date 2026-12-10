@@ -26,16 +26,16 @@ Replay _replay(int startedAt, {int length = 20000}) => Replay(
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  group('the two packs', () {
-    test('are two products with a store id each and perks of their own', () {
-      expect(Product.values, hasLength(2));
+  group('the purchase', () {
+    test('is one product with a store id and all the perks', () {
+      expect(Product.values, hasLength(1));
       expect(
         Product.byStoreId('de.regetskcob.wargame.commander'),
         Product.commander,
       );
-      expect(Product.byKey('supporter'), Product.supporter);
+      expect(Product.byKey('supporter'), isNull);
       for (final product in Product.values) {
-        expect(product.perks, isNotEmpty);
+        expect(product.perks, hasLength(6));
       }
     });
 

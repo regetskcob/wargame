@@ -512,7 +512,7 @@ extension TankGameRound on TankGame {
     myTank = tank;
     tank
       ..own = true
-      ..emblem = owns(Product.supporter)
+      ..emblem = owns(Product.commander)
       ..team = round?.teamOf(myId) ?? 0
       ..usesFuel = usesFuel
       ..endlessAmmo = endlessAmmo;

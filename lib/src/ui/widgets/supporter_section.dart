@@ -9,16 +9,14 @@ import '../../store/shop.dart';
 import '../theme.dart';
 import 'panel.dart';
 
-/// The two packs on the account page, each in the same sunken box as the
-/// controllers, with one way to restore below them. Shown only where [shop]
-/// can sell (docs/purchases.md); a guest sees the offers and that they need
-/// an account. Each pack stands alone: a store that lists only one sells
-/// that one.
+/// The purchase on the account page, in the same sunken box as the
+/// controllers, with one way to restore below it. Shown only where [shop]
+/// can sell (docs/purchases.md); guests buy too, the purchase belongs to
+/// the store account of the platform.
 class SupporterSection extends StatelessWidget {
-  const SupporterSection({required this.shop, required this.guest, super.key});
+  const SupporterSection({required this.shop, super.key});
 
   final Shop shop;
-  final bool guest;
 
   @override
   Widget build(BuildContext context) {
@@ -40,19 +38,10 @@ class SupporterSection extends StatelessWidget {
                 _pack(product, busy),
                 const SizedBox(height: HzSpace.s12),
               ],
-            if (guest)
-              Text(
-                tr(
-                  'Käufe gibt es nur mit Konto: Melde dich oben an.',
-                  'Purchases need an account: sign in above.',
-                ),
-                style: GameType.caption,
-              )
-            else
-              OutlinedButton(
-                onPressed: busy ? null : () => unawaited(shop.restore()),
-                child: Text(tr('Käufe wiederherstellen', 'Restore purchases')),
-              ),
+            OutlinedButton(
+              onPressed: busy ? null : () => unawaited(shop.restore()),
+              child: Text(tr('Käufe wiederherstellen', 'Restore purchases')),
+            ),
             if (shop.message.value case final message?) ...[
               const SizedBox(height: HzSpace.s8),
               Text(message, style: GameType.callout),
@@ -81,11 +70,7 @@ class SupporterSection extends StatelessWidget {
             Row(
               children: [
                 Icon(
-                  switch (product) {
-                    Product.supporter =>
-                      owned ? HorizontSymbols.starFill : HorizontSymbols.star,
-                    Product.commander => HorizontSymbols.militaryTech,
-                  },
+                  owned ? HorizontSymbols.starFill : HorizontSymbols.star,
                   color: GameColors.textMuted,
                   size: HzIconSize.row,
                 ),
@@ -114,9 +99,7 @@ class SupporterSection extends StatelessWidget {
             if (!owned && offer != null) ...[
               const SizedBox(height: HzSpace.s8),
               FilledButton(
-                onPressed: busy || guest
-                    ? null
-                    : () => unawaited(shop.buy(product)),
+                onPressed: busy ? null : () => unawaited(shop.buy(product)),
                 child: Text(
                   tr('Für ${offer.price} kaufen', 'Buy for ${offer.price}'),
                 ),

@@ -172,7 +172,7 @@ class TankGame extends FlameGame
 
   /// The two packs on the account page, null while purchases are off for
   /// this build (docs/purchases.md).
-  late final Shop? shop = _givenShop ?? openShop(accounts);
+  late final Shop? shop = _givenShop ?? openShop();
 
   /// Whether the signed in account owns [product]; never while purchases
   /// are off, so a build without them shows none of this.

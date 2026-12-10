@@ -545,7 +545,7 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
   /// who could buy it to see, for nobody else.
   List<Widget> _supporterSwatches() {
     final game = widget.game;
-    final owned = game.owns(Product.supporter);
+    final owned = game.owns(Product.commander);
     if (!owned && game.shop?.open.value != true) {
       return const [];
     }

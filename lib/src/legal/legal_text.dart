@@ -148,24 +148,18 @@ const privacy = [
     LegalBlock(
       'Käufe in den Apps',
       'In den Apps für iPhone, iPad, Mac und Android kannst du freiwillig '
-          'etwas kaufen: das Unterstützer-Paket (Tarnungen, ein Feldzeichen '
-          'auf deinem Panzer, das andere in der Runde sehen) und das '
-          'Kommandeur-Paket (Startwetter einer Runde, ein Einsatzarchiv nur '
-          'auf deinem Gerät, deine Bilanz je Fahrzeug). Beide bringen keinen '
-          'Vorteil im Spiel. Bezahlt '
+          'etwas kaufen: das Kommandeur-Paket (Tarnungen, ein Feldzeichen auf '
+          'deinem Panzer, das andere in der Runde sehen, das Startwetter einer '
+          'Runde, ein Einsatzarchiv nur auf deinem Gerät, deine Bilanz je '
+          'Fahrzeug). Es bringt keinen Vorteil im Spiel. Bezahlt '
           'wird allein über den App Store von Apple bzw. Google Play; '
           'Zahlungsdaten erhalten wir nie, es gelten die '
           'Datenschutzbestimmungen von Apple bzw. Google.\n\n'
-          'Käufe gibt es nur mit einem Konto, damit sie nicht mit einem '
-          'Gerät verloren gehen. Nach dem Kauf schickt die App den Kaufbeleg '
-          'des Stores an unsere Funktion bei Supabase (EU), die ihn bei Apple '
-          'bzw. Google prüft. Gespeichert werden dann zu deinem Konto: das '
-          'Produkt, der Store, die Kennung des ursprünglichen Kaufs und der '
-          'Zeitpunkt. Stellst du einen Kauf unter einem anderen Konto wieder '
-          'her, wandert er dorthin. Rechtsgrundlage ist die Erfüllung des '
-          'Kaufvertrags (Art. 6 Abs. 1 lit. b DSGVO). Löschst du dein Konto, '
-          'werden diese Angaben mit gelöscht; Apple und Google bewahren ihre '
-          'Kaufbelege nach ihren eigenen Regeln auf.',
+          'Ein Kauf gehört zu deinem Apple- bzw. Google-Konto, nicht zu deinem '
+          'Konto im Spiel, und gilt nur auf der Plattform, auf der du ihn '
+          'gekauft hast. Die App merkt sich auf deinem Gerät, dass du gekauft '
+          'hast; an uns geht dabei nichts. Auf einem neuen Gerät derselben '
+          'Plattform holst du den Kauf über „Käufe wiederherstellen“ zurück.',
     ),
   LegalBlock(
     'Konto mit E-Mail-Adresse (freiwillig)',
@@ -196,9 +190,8 @@ const privacy = [
     'Die Daten deines Kontos bleiben gespeichert, solange das Konto besteht. '
         'Du kannst dein Konto, auch ein Gastkonto, jederzeit im Spiel löschen: '
         'oben über den Knopf Konto, dann „Konto löschen“. Dabei werden Rang, '
-        'Wertung, Abzeichen, alle Spielstände, dein Rufname, eine '
-        'hinterlegte E-Mail-Adresse und die Zuordnung von Käufen sofort und '
-        'endgültig gelöscht. Du kannst '
+        'Wertung, Abzeichen, alle Spielstände, dein Rufname und eine '
+        'hinterlegte E-Mail-Adresse sofort und endgültig gelöscht. Du kannst '
         'die Löschung auch per E-Mail an $_mail verlangen.',
   ),
   LegalBlock(
@@ -337,21 +330,17 @@ const privacyEn = [
     LegalBlock(
       'Purchases in the apps',
       'In the apps for iPhone, iPad, Mac and Android you can buy things '
-          'voluntarily: the supporter pack (paints, a mark on your tank, which '
-          'others in a round see) and the commander pack (the opening weather '
-          'of a round, a battle archive kept only on your device, your score '
-          'per vehicle). Neither brings an advantage in the game. Payment runs '
+          'voluntarily: the commander pack (paints, a mark on your tank, which '
+          'others in a round see, the opening weather of a round, a battle '
+          'archive kept only on your device, your score per vehicle). It '
+          'brings no advantage in the game. Payment runs '
           'through Apple\'s App Store or Google Play alone; we never receive '
           'payment details, the privacy terms of Apple or Google apply.\n\n'
-          'Purchases need an account, so that they are not lost with a '
-          'device. After a purchase the app sends the store\'s receipt to our '
-          'function at Supabase (EU), which checks it with Apple or Google. '
-          'Stored with your account are then: the product, the store, the '
-          'identifier of the original purchase and the time. If you restore '
-          'a purchase under another account, it moves there. The legal basis '
-          'is the performance of the purchase contract (Art. 6 (1) (b) '
-          'GDPR). If you delete your account, these details are deleted with '
-          'it; Apple and Google keep their receipts under their own rules.',
+          'A purchase belongs to your Apple or Google account, not to your '
+          'account in the game, and counts only on the platform you bought it '
+          'on. The app remembers on your device that you bought it; nothing '
+          'is sent to us. On a new device of the same platform you bring the '
+          'purchase back with "Restore purchases".',
     ),
   LegalBlock(
     'Account with e-mail address (optional)',
@@ -381,8 +370,8 @@ const privacyEn = [
     'The data of your account stays stored as long as the account exists. '
         'You can delete your account, a guest account too, in the game at '
         'any time: via the Account button at the top, then "Delete account". '
-        'Rank, rating, badges, all saved games, your call sign, a stored '
-        'e-mail address and the record of purchases are deleted immediately '
+        'Rank, rating, badges, all saved games, your call sign and a stored '
+        'e-mail address are deleted immediately '
         'and permanently. You can '
         'also request deletion by e-mail to $_mail.',
   ),
@@ -461,10 +450,9 @@ const licenses = [
       'Käufe in den Apps schließt du mit Apple bzw. Google ab; es gelten '
           'deren Bedingungen, bei Apple die Standard-Lizenzvereinbarung für '
           'Apps (EULA). Ein Kauf schaltet nur Zusätze ohne spielerischen '
-          'Vorteil frei, gilt mit deinem Konto auf allen Geräten und lässt '
-          'sich unter „Käufe wiederherstellen“ zurückholen. Erstattungen '
-          'beantragst du bei Apple bzw. Google. Löschst du dein Konto, '
-          'stellst du den Kauf mit einem neuen Konto wieder her.',
+          'Vorteil frei, gilt nur auf der Plattform, auf der du gekauft hast, '
+          'und lässt sich dort unter „Käufe wiederherstellen“ zurückholen. '
+          'Erstattungen beantragst du bei Apple bzw. Google.',
     ),
   LegalBlock(
     'Marken',
@@ -519,9 +507,9 @@ const licensesEn = [
       'You make purchases in the apps with Apple or Google, under their '
           'terms; at Apple the Standard License Agreement for apps (EULA). '
           'A purchase only unlocks extras without an advantage in the game, '
-          'counts with your account on all devices and can be brought back '
-          'with "Restore purchases". Ask Apple or Google for refunds. If you '
-          'delete your account, restore the purchase with a new account.',
+          'counts only on the platform you bought it on and can be brought '
+          'back there with "Restore purchases". Ask Apple or Google for '
+          'refunds.',
     ),
   LegalBlock(
     'Trademarks',

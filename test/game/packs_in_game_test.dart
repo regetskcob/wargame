@@ -8,22 +8,10 @@ import 'package:wargame/src/store/shop.dart';
 
 import '../helpers/fakes.dart';
 
-class _Server implements PurchaseServer {
-  _Server(this.owns);
-
-  final Set<Product> owns;
-
-  @override
-  Future<Set<Product>> owned() async => owns;
-
-  @override
-  Future<bool> verify(String store, StorePurchase purchase) async => true;
-}
-
 Future<TankGame> _game(Set<Product> owns) async {
-  final shop = Shop.closed(server: _Server(owns), signedIn: () => true);
+  final shop = Shop.closed(owned: MemoryOwnedStore(owns));
   final game = await loadedGame(shop: shop);
-  await shop.refresh();
+  await shop.start();
   return game;
 }
 
@@ -33,7 +21,7 @@ void main() {
   test('without purchases nobody owns anything', () async {
     final game = await loadedGame();
     expect(game.shop, isNull);
-    expect(game.owns(Product.supporter), isFalse);
+    expect(game.owns(Product.commander), isFalse);
     game.chooseSupporterPaint(1);
     expect(game.supporterPaint.value, isNull);
   });
@@ -49,8 +37,8 @@ void main() {
     expect(Conditions.nightAt(seed, 0), isTrue);
   });
 
-  test('a wish without the pack changes nothing', () async {
-    final game = await _game({Product.supporter});
+  test('a wish without the purchase changes nothing', () async {
+    final game = await _game({});
     game
       ..skyWish.value = const SkyWish(sky: Sky.fog, night: true)
       ..chooseMode(GameMode.solo)
@@ -62,7 +50,7 @@ void main() {
   test(
     'the supporter drives an exclusive paint and carries the mark',
     () async {
-      final game = await _game({Product.supporter});
+      final game = await _game({Product.commander});
       game
         ..chooseMode(GameMode.solo)
         ..chooseSupporterPaint(2);
@@ -81,7 +69,7 @@ void main() {
   );
 
   test('with others in the room the paint stays at home', () async {
-    final game = await _game({Product.supporter});
+    final game = await _game({Product.commander});
     game
       ..chooseMode(GameMode.solo)
       ..chooseSupporterPaint(2)

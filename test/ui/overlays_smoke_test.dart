@@ -199,7 +199,7 @@ Future<void> _everyLobbyPage(
 }) async {
   final game = await _game(tester, shop: shop);
   if (shop != null) {
-    await tester.runAsync(shop.refresh);
+    await tester.runAsync(shop.start);
   }
   expect(game.overlays.isActive(OverlayIds.lobby), isTrue);
   game.welcomed.value = false;
@@ -220,14 +220,6 @@ Future<void> _everyLobbyPage(
     expect(find.byType(LobbyOverlay), findsOneWidget, reason: '$mode');
   }
   await tester.pumpWidget(const SizedBox());
-}
-
-class _OwnsAll implements PurchaseServer {
-  @override
-  Future<Set<Product>> owned() async => Product.values.toSet();
-
-  @override
-  Future<bool> verify(String store, StorePurchase purchase) async => true;
 }
 
 void main() {
@@ -291,7 +283,7 @@ void main() {
         await _everyLobbyPage(
           tester,
           size,
-          shop: Shop.closed(server: _OwnsAll(), signedIn: () => true),
+          shop: Shop.closed(owned: MemoryOwnedStore(Product.values.toSet())),
         );
       });
 

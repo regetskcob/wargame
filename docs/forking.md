@@ -102,11 +102,6 @@ reword them before pasting them into the dashboard. OAuth logins (GitHub,
 Google) are optional, and the game only shows those the project has
 switched on.
 
-The edge function [`supabase/functions/verify-purchase`](../supabase/functions/verify-purchase)
-is only needed with `PURCHASES=true`. It checks store receipts for one
-bundle id, set in the file, and needs store API keys as secrets. Leave it
-out unless you sell the packs yourself.
-
 ## 3. The web game on your own domain
 
 The [`pages`](../.github/workflows/pages.yaml) workflow runs the checks,
@@ -198,7 +193,7 @@ Pick your own reverse-domain id (`com.example.tanks` below) and replace
 | Mac | `macos/Runner/Configs/AppInfo.xcconfig`, tests in `macos/Runner.xcodeproj/project.pbxproj` |
 | Apple Watch | `watchos/Runner.xcodeproj/project.pbxproj` (`<id>.watchkitapp`; the host app, `de.regetskcob.game`, is only the container flutter-watchos builds the watch app in and never ships), `WKCompanionAppBundleIdentifier` in `watchos/Runner/Info.plist` |
 | Android phone, TV and Wear OS | `namespace` and `applicationId` in `android/app/build.gradle.kts`, `namespace` in `android/wear/build.gradle.kts`, the Kotlin package in `android/app/src/main/kotlin/de/regetskcob/wargame/` |
-| In-app products | `storeId` in `lib/src/store/product.dart`, `bundle` in `supabase/functions/verify-purchase/index.ts` |
+| In-app products | `storeId` in `lib/src/store/product.dart` |
 | Release tools | `ios/fastlane/Appfile`, `android/fastlane/Appfile`, `bundle` in `tool/store_shots.sh` |
 
 The iOS app and the iMessage extension share an app group for the round
@@ -265,7 +260,7 @@ write your own. Their READMEs describe the layout the tools expect.
 | Schema | `supabase link` + `supabase db push` | every copy |
 | Anonymous sign-ins | Supabase dashboard, Sign In / Providers | every copy |
 | Accounts | `ACCOUNTS=true`, Site URL, redirects, SMTP, `supabase/templates/` | optional |
-| Purchases | `PURCHASES`, `lib/src/store/product.dart`, `supabase/functions/verify-purchase/` | optional |
+| Purchases | `PURCHASES`, `lib/src/store/product.dart` | optional |
 | Game address | `WEB_URL` default in `env.dart` and `APP_WEB_URL` in `apple/App.xcconfig` (the web build sets it itself) | own domain |
 | Custom domain | GitHub Pages settings | own domain |
 | Imprint, privacy, licence page | `lib/src/legal/legal_text.dart` | anything published |

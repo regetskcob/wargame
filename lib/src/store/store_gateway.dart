@@ -9,14 +9,8 @@ import 'shop.dart';
 /// exist; the watch, the TV and the web never touch the plugin, which has
 /// no implementation there.
 class PluginStoreGateway implements StoreGateway {
-  PluginStoreGateway({required this._account});
-
   final InAppPurchase _plugin = InAppPurchase.instance;
 
-  /// The signed in account's id, sent along with a purchase (StoreKit's
-  /// app account token, Play's obfuscated account id), so the store ties
-  /// it to the account that paid.
-  final String? Function() _account;
   final _details = <String, ProductDetails>{};
 
   @override
@@ -50,16 +44,12 @@ class PluginStoreGateway implements StoreGateway {
       throw StateError('${product.storeId} is not on offer');
     }
     await _plugin.buyNonConsumable(
-      purchaseParam: PurchaseParam(
-        productDetails: details,
-        applicationUserName: _account(),
-      ),
+      purchaseParam: PurchaseParam(productDetails: details),
     );
   }
 
   @override
-  Future<void> restore() =>
-      _plugin.restorePurchases(applicationUserName: _account());
+  Future<void> restore() => _plugin.restorePurchases();
 
   @override
   Stream<List<StorePurchase>> get purchases => _plugin.purchaseStream.map(
@@ -69,7 +59,6 @@ class PluginStoreGateway implements StoreGateway {
           StorePurchase(
             product: product,
             transactionId: details.purchaseID ?? '',
-            proof: details.verificationData.serverVerificationData,
             restored: details.status == PurchaseStatus.restored,
             pending: details.status == PurchaseStatus.pending,
             failed: details.status == PurchaseStatus.error,
