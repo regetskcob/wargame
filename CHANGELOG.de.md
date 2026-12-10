@@ -15,10 +15,12 @@ gepflegt.
   dieselben Einstellungen (Ton, Sprache, Einführung) und dieselbe
   Kopplungskarte wie in Bahnbaron
 - Eine neue Startseite: ein Gefechtsfeld mit Fahrzeugen auf Streife
-  hinter einer Platte, deren Hauptknopf sofort eine Runde allein startet
-  (wischen für Verteidigung und Fahnenraub). Sie fragt zuerst, ob du
-  allein oder mit anderen spielst, dann nach der Spielart; Bestenliste
+  hinter einer Platte, mit einem Hauptknopf, der sofort ein Gefecht
+  allein startet, und den drei Spielarten darunter; Räume, Bestenliste
   und Abzeichen öffnen sich von dort
+- Eine Runde wird Schritt für Schritt eingerichtet statt auf einer
+  langen Seite: mit wem (allein oder mit anderen, bei jeder Spielart),
+  Einsatz, Gelände, Panzer und, mit anderen, der Raum
 - Texte stehen in normaler Schreibweise statt in Großbuchstaben, in Menüs,
   HUD und Hinweisen
 - Die Einweisung erklärt drei Dinge mehr: das Sperrgebiet, das jede Runde

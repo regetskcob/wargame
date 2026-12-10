@@ -10,6 +10,7 @@ extension TankGameLobby on TankGame {
   /// Start page: take [value] and move on to the waiting room.
   void chooseMode(GameMode value, {bool duel = false}) {
     duelNext.value = duel && value == GameMode.defense;
+    setupStep.value = 0;
     mode.value = value;
     configuring.value = false;
     choosingMode.value = false;
@@ -19,6 +20,8 @@ extension TankGameLobby on TankGame {
   /// names are those of the Messages extension, unknown ones change
   /// nothing.
   void chooseInvitedMode(String name) {
+    // Whoever invites a chat does not play alone.
+    playAlone.value = false;
     switch (name) {
       case 'multi':
         chooseMode(GameMode.multi);
@@ -31,17 +34,15 @@ extension TankGameLobby on TankGame {
     }
   }
 
-  /// One tap from the start page into a round alone, with the tank and the
-  /// settings used last: against the CPU, or holding the base or the flag
-  /// with CPU tanks at one's side. The play test needed two taps and the
-  /// countdown.
-  void quickStart([GameMode mode = GameMode.solo]) {
+  /// One tap from the start page into a solo round, with the tank and the
+  /// settings used last. The play test needed two taps and the countdown.
+  void quickStart() {
     if (!canStart) {
       return;
     }
     // Saved like a start from the waiting room does.
     setPilot(name: myName, colorIndex: myColorIndex);
-    chooseMode(mode);
+    chooseMode(GameMode.solo);
     startRound();
   }
 

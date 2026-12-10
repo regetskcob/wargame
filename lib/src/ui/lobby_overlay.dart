@@ -4,6 +4,11 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:horizont/horizont.dart';
+import 'package:spielwerk/spielwerk.dart';
+
+import '../db/room_slots.dart';
+import '../db/server_status.dart';
+import '../tv/seats.dart';
 
 import '../game/game_config.dart';
 import '../game/bot_level.dart';
@@ -653,7 +658,10 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
   /// and replay below. A replay that comes with the end of a round then
   /// leaves the start where it was, instead of pushing it down past the
   /// lower edge of a phone.
-  Widget _actions() {
+  ///
+  /// In the setup [back] is the step before: alone there is no room to
+  /// close, so the left button leads back instead.
+  Widget _actions({VoidCallback? back}) {
     final game = widget.game;
     return ValueListenableBuilder<List<LobbyPresence>>(
       valueListenable: game.roster,
@@ -661,9 +669,10 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
         final live = game.liveMatch;
         final Widget leave;
         // Alone there is nobody to close the room for: just go back.
-        if (game.mode.value == GameMode.solo && game.isHost.value) {
+        if (back != null ||
+            (game.mode.value == GameMode.solo && game.isHost.value)) {
           leave = OutlinedButton.icon(
-            onPressed: game.changeMode,
+            onPressed: back ?? game.changeMode,
             icon: const Icon(HorizontSymbols.arrowBack),
             label: _oneLine(tr('Zurück', 'Back')),
           );
@@ -1059,6 +1068,224 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
     );
   }
 
+  /// The host's setup outside the television, one question per step
+  /// instead of one long page: with whom, the mission, the terrain, the
+  /// own tank and, with others, the room. The bar on top says where one
+  /// is and jumps to any step; back from a round the host stands on the
+  /// last one, where the start is.
+  Widget _setup(BuildContext context, {required bool narrow}) {
+    final game = widget.game;
+    return ListenableBuilder(
+      listenable: Listenable.merge([
+        game.mode,
+        game.playAlone,
+        game.setupStep,
+        game.roster,
+        game.duelNext,
+        ServerStatus.available,
+        RoomSlots.load,
+        TvInputSeats.listenable,
+      ]),
+      builder: (context, _) {
+        final mode = game.mode.value;
+        // Somebody who joined all the same is there, alone or not.
+        final social =
+            mode.withOthers &&
+            (!game.playAlone.value || game.roster.value.length > 1);
+        final steps = [
+          _SetupStep.company,
+          _SetupStep.mission,
+          _SetupStep.terrain,
+          _SetupStep.tank,
+          if (social) _SetupStep.room,
+        ];
+        final at = game.setupStep.value.clamp(0, steps.length - 1);
+        void go(int step) => game.setupStep.value = step;
+        // A question with a few answers reads badly across a tablet: those
+        // steps keep the width of a column. The vehicles and the room use
+        // all there is.
+        final wide =
+            steps[at] == _SetupStep.tank || steps[at] == _SetupStep.room;
+        return Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: wide ? double.infinity : _setupColumn,
+            ),
+            child: _setupPage(context, steps, at, go, narrow: narrow),
+          ),
+        );
+      },
+    );
+  }
+
+  /// The widest a step of questions gets.
+  static const _setupColumn = 640.0;
+
+  Widget _setupPage(
+    BuildContext context,
+    List<_SetupStep> steps,
+    int at,
+    ValueChanged<int> go, {
+    required bool narrow,
+  }) {
+    final game = widget.game;
+    final mode = game.mode.value;
+    final social = steps.contains(_SetupStep.room);
+    return Builder(
+      builder: (context) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _header(
+              context,
+              switch (mode) {
+                GameMode.defense when game.duelNext.value => tr(
+                  'Duell',
+                  'Duel',
+                ),
+                GameMode.defense => tr('Verteidigung', 'Defense'),
+                GameMode.flag => tr('Fahnenraub', 'Capture the flag'),
+                _ => tr('Gefecht', 'Battle'),
+              },
+              extra: [
+                IconButton(
+                  tooltip: tr('Steuerung', 'Controls'),
+                  onPressed: () => _showControls(context),
+                  icon: const Icon(HorizontSymbols.help),
+                ),
+              ],
+            ),
+            const SizedBox(height: HzSpace.s12),
+            _StepBar(
+              labels: [for (final step in steps) step.label],
+              at: at,
+              onTap: go,
+            ),
+            const SizedBox(height: HzSpace.s16),
+            switch (steps[at]) {
+              _SetupStep.company => _companySection(),
+              _SetupStep.mission => _battleSection(context),
+              _SetupStep.terrain => _fieldSection(context),
+              _SetupStep.tank => _tankSection(context),
+              _SetupStep.room => _roomSection(narrow: narrow),
+            },
+            const SizedBox(height: HzSpace.s16),
+            if (at == steps.length - 1)
+              // With others the left button closes the room, as ever; the
+              // bar leads back to the steps before.
+              _actions(back: social ? null : () => go(at - 1))
+            else
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: at == 0 ? game.changeMode : () => go(at - 1),
+                      icon: const Icon(HorizontSymbols.arrowBack),
+                      label: _oneLine(swStrings.back),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: FilledButton.icon(
+                      onPressed: () => go(at + 1),
+                      icon: const Icon(Icons.arrow_forward_rounded),
+                      label: _oneLine(tr('Weiter', 'Next')),
+                    ),
+                  ),
+                ],
+              ),
+          ],
+        );
+      },
+    );
+  }
+
+  /// The first step: alone or with others. Each of the three games goes
+  /// both ways, and a tap is the answer and the way on.
+  Widget _companySection() {
+    final game = widget.game;
+    final mode = game.mode.value;
+    final battle = mode == GameMode.solo || mode == GameMode.multi;
+    final duel = game.duelNext.value;
+    final alone =
+        !duel && (battle ? mode == GameMode.solo : game.playAlone.value);
+    // A room for others needs the server, or people close by, who play
+    // from device to device without it.
+    final reachable = ServerStatus.available.value || game.net.isNearby;
+    void pick({required bool alone, bool duel = false}) {
+      game.playAlone.value = alone;
+      if (battle) {
+        game.setMode(alone ? GameMode.solo : GameMode.multi);
+      }
+      game
+        ..duelNext.value = duel && mode == GameMode.defense
+        ..setupStep.value = 1;
+    }
+
+    return _Section(
+      icon: HorizontSymbols.groups,
+      title: tr('Mit wem', 'With whom'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SwCard(
+            icon: HorizontSymbols.person,
+            title: tr('Allein', 'Alone'),
+            subtitle: battle
+                ? tr('Gegen CPU-Panzer', 'Against CPU tanks')
+                : tr('Mit und gegen CPU-Panzer', 'With and against CPU tanks'),
+            selected: alone,
+            onTap: () => pick(alone: true),
+          ),
+          SwCard(
+            icon: HorizontSymbols.groups,
+            title: tr('Mit anderen', 'With others'),
+            subtitle: !reachable
+                ? tr('Gerade nicht verfügbar', 'Not available now')
+                : RoomSlots.allTaken
+                ? tr('Alle Räume belegt', 'All rooms taken')
+                : tr(
+                    'Raum eröffnen und per Link oder Code einladen',
+                    'Open a room and invite by link or code',
+                  ),
+            selected: !alone && !duel,
+            onTap: reachable ? () => pick(alone: false) : null,
+          ),
+          // Two on this screen, once both have something to steer with.
+          if (mode == GameMode.defense &&
+              padsSupported &&
+              duelSeats().length >= 2 &&
+              splitScreenFits())
+            SwCard(
+              icon: HorizontSymbols.splitscreen,
+              title: tr('Duell', 'Duel'),
+              subtitle: tr(
+                'Zu zweit an diesem Bildschirm',
+                'Two on this screen',
+              ),
+              selected: duel,
+              onTap: () => pick(alone: true, duel: true),
+            ),
+        ],
+      ),
+    );
+  }
+
+  /// The last step with others: how they get in, and who is here.
+  Widget _roomSection({required bool narrow}) {
+    final game = widget.game;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const ServerNotice(),
+        if (game.roster.value.length < 2)
+          RoomsBusyNotice(slots: game.slots, waiting: true),
+        _columns([RoomInvite(game: game)], [_crewSection()], narrow: narrow),
+      ],
+    );
+  }
+
   /// The width from which the waiting room stands beside the vehicles: a
   /// tablet held sideways, not an upright one.
   static const _roomBesideTanks = 1000.0;
@@ -1274,6 +1501,9 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
                         0 => WelcomeView(game: widget.game),
                         1 => LaunchView(game: widget.game),
                         2 => _settings(context, narrow: narrow),
+                        // The host sets the round up step by step; a guest
+                        // and the television keep the one waiting room.
+                        _ when host && !onTv => _setup(context, narrow: narrow),
                         _ => _room(context, narrow: narrow),
                       },
                     ),
@@ -1283,6 +1513,86 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
             },
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// The steps of the host's setup, in their order.
+enum _SetupStep {
+  company,
+  mission,
+  terrain,
+  tank,
+  room;
+
+  String get label => switch (this) {
+    company => tr('Mit wem', 'With whom'),
+    mission => tr('Einsatz', 'Mission'),
+    terrain => tr('Gelände', 'Terrain'),
+    tank => tr('Panzer', 'Tank'),
+    room => tr('Raum', 'Room'),
+  };
+}
+
+/// Where the setup stands: one bar per step with its name, the ones done
+/// and the current one in the accent. A tap jumps to a step.
+class _StepBar extends StatelessWidget {
+  const _StepBar({required this.labels, required this.at, required this.onTap});
+
+  final List<String> labels;
+  final int at;
+  final ValueChanged<int> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      label: tr(
+        'Schritt ${at + 1} von ${labels.length}',
+        'Step ${at + 1} of ${labels.length}',
+      ),
+      child: Row(
+        children: [
+          for (final (i, label) in labels.indexed) ...[
+            if (i > 0) const SizedBox(width: HzSpace.s4),
+            Expanded(
+              child: InkWell(
+                onTap: () => onTap(i),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: HzSpace.s4),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      DecoratedBox(
+                        decoration: ShapeDecoration(
+                          color: i <= at
+                              ? GameColors.accent
+                              : GameColors.lineStrong,
+                          shape: const StadiumBorder(),
+                        ),
+                        child: const SizedBox(height: 4),
+                      ),
+                      const SizedBox(height: HzSpace.s4),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          label,
+                          maxLines: 1,
+                          style: GameType.caption.copyWith(
+                            color: i == at
+                                ? GameColors.accentText
+                                : GameColors.textMuted,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ],
       ),
     );
   }

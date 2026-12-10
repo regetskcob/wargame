@@ -226,6 +226,16 @@ class TankGame extends FlameGame
   /// end of the road, each side's waves against the other.
   final duelNext = ValueNotifier<bool>(false);
 
+  /// Whether the host sets a round up for themselves alone: the setup then
+  /// leaves the invitation and the list of crews out. Somebody who joins
+  /// all the same shows up as ever. The battle alone is [GameMode.solo].
+  final playAlone = ValueNotifier<bool>(true);
+
+  /// The step of the setup the host is on, kept here so it outlives the
+  /// overlay: back from a round the host stands on the last step, one tap
+  /// from the next round.
+  final setupStep = ValueNotifier<int>(0);
+
   /// Troops this player sent in a defense duel, for their ids.
   int _troopCounter = 0;
 

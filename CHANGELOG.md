@@ -13,9 +13,11 @@ step, point for point.
   rounder floating plates, and the same settings
   sheet (sound, language, introduction) and pairing card as in Bahnbaron
 - A new start page: a battlefield with vehicles on patrol behind one
-  plate, whose main button starts a round alone at once (swipe for
-  defense and capture the flag). It asks first whether you play alone or
-  with others, then for the way to play; ranking and badges open from it
+  plate, with a main button that starts a battle alone at once and the
+  three games below it; rooms, ranking and badges open from it
+- Setting a round up goes step by step instead of on one long page: with
+  whom (alone or with others, for every game), mission, terrain, tank
+  and, with others, the room
 - Texts are written in normal case instead of capitals throughout menus,
   HUD and notices
 - The briefing explains three more things: the restricted zone that ends

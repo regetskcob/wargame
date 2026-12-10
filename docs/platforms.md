@@ -495,7 +495,8 @@ too small for two halves.
 ### Duel
 
 With two players on one screen the television shows a fourth card on its
-start page and the other devices one more row among the ways to play, the duel:
+start page and the other devices a third answer in the first step of
+defense, the duel:
 a defense round with a base at either end of the road
 (`DefenseMap.duelForSeed`), red on the left, blue on the right. Each side's
 waves roll against the other's base, and every gun, tank and squad fights the
