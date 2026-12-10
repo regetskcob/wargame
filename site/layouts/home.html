@@ -1,86 +1,101 @@
 {{ define "main" }}
 {{- /*
-  The landing page as a Feldseite (Horizont, docs/web.md): the hero, every
-  device in one picture on the horizon line, then numbered sections with facts in
-  mono and the store screenshots in their device frames below them. Texts
-  come from the App Store listing (store/ios/metadata) where it has them,
-  everything else from i18n/<lang>.yaml.
+  The landing page on one screen, like the start page of the app: the
+  battlefield runs behind it (assets/js/backdrop.js draws the game's own
+  ground and tanks), the name and the plate with the play button and the
+  ways to play stand on it, and every device the game runs on stands on the
+  table at its foot. What used to fill the sections below (devices, the
+  apps' betas, the pledge, the screenshots) opens in a dialog or the
+  lightbox instead, so nothing scrolls. Texts come from the App Store
+  listing (store/ios/metadata) where it has them, everything else from
+  i18n/<lang>.yaml.
 */ -}}
 {{- $game := "play/" | relURL -}}
-
-{{- /* The App Store description: an opening paragraph, then sections with
-   a heading in capitals and "• Name: text" lines. The first section holds
-   the ways to play; the loose paragraphs at its end come from notes.html. */ -}}
-{{- $blocks := split (partial "store.html" "description") "\n\n" -}}
-{{- $opener := index $blocks 0 -}}
-{{- $sections := slice -}}
-{{- range $i, $block := $blocks -}}
-  {{- $lines := split (strings.TrimSpace $block) "\n" -}}
-  {{- $first := index $lines 0 -}}
-  {{- if and (gt $i 0) (gt (len $lines) 1) (eq (upper $first) $first) -}}
-    {{- $sections = $sections | append (dict "title" $first "lines" (after 1 $lines)) -}}
-  {{- end -}}
-{{- end -}}
 {{- $notes := partial "notes.html" -}}
 
-{{ partial "horizont/feld/hero.html" (dict
-  "kennung" (i18n "hero-kennung")
-  "title" (i18n "hero-title")
-  "text" (partial "store.html" "promotional_text")
-  "primary" (dict "label" (i18n "play") "url" $game)
-  "secondary" (dict "label" (i18n "getApp") "url" "#beta")) }}
+{{- /* The vehicles of the backdrop and the name in Playfair, both drawn by
+   the game's own code (tool/site/backdrop_sprites.sh). */}}
+{{- $tanks := resources.Get "backdrop/tanks.png" | fingerprint }}
+{{- $name := resources.Get "backdrop/name.png" }}
+{{- $name1 := $name.Resize (printf "%dx webp" (div $name.Width 2)) }}
+{{- $name2 := $name.Process "webp" }}
+{{- $script := resources.Get "js/backdrop.js" | minify | fingerprint }}
 
-{{- /* Every screen the game runs on, side by side on one table: the same
-   picture as before the Horizont page, drawn by tool/store/landing.py from
-   the store shots (one wide table, two for phones). The line under 03 says
-   what is out today. */}}
-{{- $h := resources.Get (printf "header/%s/devices.png" site.Params.store) }}
-{{- $h1 := $h.Resize "1600x webp" }}{{ $h2 := $h.Resize "3200x webp" }}
-{{- $n := resources.Get (printf "header/%s/devices-narrow.png" site.Params.store) }}
-{{- $n1 := $n.Resize "700x webp" }}{{ $n2 := $n.Resize "1400x webp" }}
-<picture class="pz-header">
-  <source media="(max-width: 760px)" srcset="{{ $n1.RelPermalink }} 1x, {{ $n2.RelPermalink }} 2x"
-    width="{{ $n1.Width }}" height="{{ $n1.Height }}">
-  <img src="{{ $h1.RelPermalink }}" srcset="{{ $h1.RelPermalink }} 1x, {{ $h2.RelPermalink }} 2x"
-    width="{{ $h1.Width }}" height="{{ $h1.Height }}" alt="{{ i18n "headerAlt" }}" fetchpriority="high">
-</picture>
+<div class="pz-stage">
+  <canvas class="pz-field" data-tanks="{{ $tanks.RelPermalink }}" aria-hidden="true"></canvas>
 
-{{- /* The ways to play: name and first sentence of each, the store has
-   the rest; the four iPhone screenshots below. */}}
-{{- $facts := slice }}
-{{- range (index $sections 0).lines }}
-  {{- with findRESubmatch `^•\s*([^:]+):\s*(.*)$` . 1 }}
-    {{- $m := index . 0 }}
-    {{- $text := index (split (index $m 2) ". ") 0 | strings.TrimSuffix "." }}
-    {{- $facts = $facts | append (dict "term" (index $m 1) "value" (printf "%s." (strings.FirstUpper $text))) }}
-  {{- end }}
-{{- end }}
-{{ partial "horizont/feld/section.html" (dict "id" "modes" "kennung" (i18n "modes-kennung") "title" (i18n "modes-title") "text" $opener "facts" $facts) }}
-<div class="pz-extend pz-shots" data-lightbox-group data-lightbox-title="{{ i18n "modes-title" }}">
-  {{- range slice "01-gefecht" "02-verteidigung" "03-fahrzeuge" "04-modi" }}
-  {{ partial "shot.html" (dict "kind" "iphone" "file" (printf "iphone-%s" .) "width" 180 "alt" (i18n (printf "shot-%s" .))) }}
-  {{- end }}
-</div>
+  <div class="pz-front">
+    <header class="pz-head">
+      <h1 class="pz-name">
+        <img src="{{ $name1.RelPermalink }}" srcset="{{ $name1.RelPermalink }} 1x, {{ $name2.RelPermalink }} 2x"
+          width="{{ $name1.Width }}" height="{{ $name1.Height }}" alt="{{ partial "store.html" "name" }}">
+      </h1>
+      <p class="pz-subtitle">{{ partial "store.html" "subtitle" }}</p>
+      <p class="pz-promo">{{ partial "store.html" "promotional_text" }}</p>
+      <p class="pz-fair t-caption">{{ i18n "fairLine" }}</p>
+    </header>
 
-{{- /* Every screen the game runs on, in the page's own words: the store
-   description is the iOS app's and leaves out the browser, iMessage, the
-   TVs and the Mac. */}}
-{{- $facts = slice }}
-{{- range slice "web" "phone" "gamepad" "chat" "watch" "tv" "mac" }}
-  {{- $facts = $facts | append (dict "term" (i18n (printf "device-%s" .)) "value" (i18n (printf "device-%s-text" .))) }}
-{{- end }}
-{{ partial "horizont/feld/section.html" (dict "id" "devices" "kennung" (i18n "devices-kennung") "title" (i18n "devices-title") "text" (i18n "platformsNote") "facts" $facts) }}
-<div class="pz-extend pz-shots pz-shots--devices" data-lightbox-group data-lightbox-title="{{ i18n "devices-title" }}">
-  {{ partial "shot.html" (dict "kind" "mac" "file" "mac-02-verteidigung" "width" 340 "alt" (i18n "shot-mac")) }}
-  {{ partial "shot.html" (dict "kind" "ipad" "file" "ipad-03-warteraum" "width" 290 "alt" (i18n "shot-ipad")) }}
-  {{ partial "shot.html" (dict "kind" "watch" "file" "watch-03-gefecht" "width" 110 "alt" (i18n "shot-watch")) }}
+    <div class="pz-plate">
+      <a class="pz-play" href="{{ $game }}">
+        {{ partial "horizont/symbol.html" "play_arrow" }}
+        <span><strong>{{ i18n "play" }}</strong><small>{{ i18n "playNote" }}</small></span>
+      </a>
+      <ul class="pz-modes">
+        {{- range slice (slice "battle" "my_location") (slice "defense" "shield") (slice "flag" "flag") (slice "couch" "sports_esports") }}
+        <li>
+          <span class="pz-mode-icon">{{ partial "horizont/symbol.html" (index . 1) }}</span>
+          <span><strong>{{ i18n (printf "mode-%s" (index . 0)) }}</strong><small>{{ i18n (printf "mode-%s-text" (index . 0)) }}</small></span>
+        </li>
+        {{- end }}
+      </ul>
+      <div class="pz-plate-actions">
+        <button type="button" class="hz-button hz-button--secondary" data-open="pz-apps">{{ partial "horizont/symbol.html" "download" }}{{ i18n "getApp" }}</button>
+        <button type="button" class="hz-button hz-button--quiet" data-open="pz-about">{{ i18n "more" }}</button>
+      </div>
+    </div>
+  </div>
+
+  {{- /* Every screen the game runs on, side by side on one table, drawn by
+     tool/store/landing.py from the raw store shots. A press opens the
+     store screenshots in the lightbox, in the order a round goes: the
+     start page, the vehicle, the battle, the defense; then the other
+     devices. */}}
+  {{- $h := resources.Get (printf "header/%s/devices.png" site.Params.store) }}
+  {{- $h1 := $h.Resize "1400x webp" }}{{ $h2 := $h.Resize "2800x webp" }}
+  {{- $n := resources.Get (printf "header/%s/devices-narrow.png" site.Params.store) }}
+  {{- $n1 := $n.Resize "700x webp" }}{{ $n2 := $n.Resize "1400x webp" }}
+  <div class="pz-devices" data-lightbox-group data-lightbox-title="{{ i18n "picturesTitle" }}">
+    {{- $shots := slice
+      (dict "kind" "iphone" "file" "iphone-04-modi" "alt" (i18n "shot-04-modi"))
+      (dict "kind" "iphone" "file" "iphone-03-fahrzeuge" "alt" (i18n "shot-03-fahrzeuge"))
+      (dict "kind" "iphone" "file" "iphone-01-gefecht" "alt" (i18n "shot-01-gefecht"))
+      (dict "kind" "iphone" "file" "iphone-02-verteidigung" "alt" (i18n "shot-02-verteidigung"))
+      (dict "kind" "mac" "file" "mac-02-verteidigung" "alt" (i18n "shot-mac"))
+      (dict "kind" "ipad" "file" "ipad-03-warteraum" "alt" (i18n "shot-ipad"))
+      (dict "kind" "watch" "file" "watch-03-gefecht" "alt" (i18n "shot-watch")) }}
+    {{- range $i, $s := $shots }}
+      {{- $large := partial "shot-image.html" $s }}
+      {{- if eq $i 0 }}
+    <a class="pz-devices-open" href="{{ $large.RelPermalink }}" data-lightbox data-caption="{{ $s.alt }}" aria-label="{{ i18n "pictures" }}">
+      <picture>
+        <source media="(max-width: 760px)" srcset="{{ $n1.RelPermalink }} 1x, {{ $n2.RelPermalink }} 2x"
+          width="{{ $n1.Width }}" height="{{ $n1.Height }}">
+        <img src="{{ $h1.RelPermalink }}" srcset="{{ $h1.RelPermalink }} 1x, {{ $h2.RelPermalink }} 2x"
+          width="{{ $h1.Width }}" height="{{ $h1.Height }}" alt="{{ i18n "headerAlt" }}" fetchpriority="high">
+      </picture>
+    </a>
+      {{- else }}
+    <a href="{{ $large.RelPermalink }}" data-lightbox data-caption="{{ $s.alt }}" hidden></a>
+      {{- end }}
+    {{- end }}
+  </div>
 </div>
 
 {{- /* Where to get the apps, in the order they have to be taken: the
    stores once they are set in hugo.toml, then the betas, Android's two
    steps one after the other (the closed test only lets in members of the
    tester group). */}}
-{{- $facts = slice }}
+{{- $facts := slice }}
 {{- with site.Params.stores }}
   {{- with .appStore }}{{ $facts = $facts | append (dict "term" "App Store" "value" (printf "[%s](%s)" (i18n "store-ios") .)) }}{{ end }}
   {{- with .googlePlay }}{{ $facts = $facts | append (dict "term" "Google Play" "value" (printf "[%s](%s)" (i18n "store-android") .)) }}{{ end }}
@@ -89,26 +104,66 @@
   {{- $facts = $facts | append (dict "term" (i18n "beta-ios") "value" (printf "%s [%s](%s)" (i18n "beta-ios-text") (i18n "beta-ios-link") .testflight)) }}
   {{- $facts = $facts | append (dict "term" (i18n "beta-android") "value" (printf "%s 1. [%s](%s) · 2. [%s](%s)" (i18n "beta-android-text") (i18n "beta-android-step1") .testerGroup (i18n "beta-android-step2") .playTest)) }}
 {{- end }}
-{{ partial "horizont/feld/section.html" (dict "id" "beta" "kennung" (i18n "beta-kennung") "title" (i18n "betaTitle") "text" (i18n "betaLead") "facts" $facts) }}
+<dialog class="pz-dialog" id="pz-apps" aria-labelledby="pz-apps-title">
+  <div class="pz-dialog-top">
+    <h2 id="pz-apps-title">{{ i18n "betaTitle" }}</h2>
+    <button type="button" class="hz-button hz-button--quiet" data-close aria-label="{{ i18n "close" }}">{{ partial "horizont/symbol.html" "close" }}</button>
+  </div>
+  <p>{{ i18n "betaLead" }}</p>
+  {{ partial "horizont/facts.html" (dict "items" $facts "term" "8rem") }}
+  <p class="t-caption">{{ i18n "platformsNote" }}</p>
+</dialog>
 
-{{- /* The pledge and the disclaimer of the store description. */}}
-{{- $facts = slice }}
+{{- /* Every screen in the page's own words (the store description is the
+   iOS app's and leaves out the browser, iMessage, the TVs and the Mac),
+   then the pledge, open source once the licence is switched, and the
+   loose closing lines of the store description. */}}
+{{- $devices := slice }}
+{{- range slice "web" "phone" "gamepad" "chat" "watch" "tv" "mac" }}
+  {{- $devices = $devices | append (dict "term" (i18n (printf "device-%s" .)) "value" (i18n (printf "device-%s-text" .))) }}
+{{- end }}
+{{- $fair := slice }}
 {{- range slice "price" "account" "delete" }}
-  {{- $facts = $facts | append (dict "term" (i18n (printf "fair-%s" .)) "value" (i18n (printf "fair-%s-text" .))) }}
+  {{- $fair = $fair | append (dict "term" (i18n (printf "fair-%s" .)) "value" (i18n (printf "fair-%s-text" .))) }}
 {{- end }}
-{{ partial "horizont/feld/section.html" (dict "id" "fair" "kennung" (i18n "fair-kennung") "title" (index $notes 0) "text" (index $notes 1) "facts" $facts) }}
+<dialog class="pz-dialog pz-dialog--wide" id="pz-about" aria-labelledby="pz-about-title">
+  <div class="pz-dialog-top">
+    <h2 id="pz-about-title">{{ i18n "devices-title" }}</h2>
+    <button type="button" class="hz-button hz-button--quiet" data-close aria-label="{{ i18n "close" }}">{{ partial "horizont/symbol.html" "close" }}</button>
+  </div>
+  <p>{{ i18n "platformsNote" }}</p>
+  {{ partial "horizont/facts.html" (dict "items" $devices "term" "9rem") }}
+  <h3>{{ i18n "fairTitle" }}</h3>
+  {{ partial "horizont/facts.html" (dict "items" $fair "term" "9rem") }}
+  {{- if site.Params.openSource }}
+  {{- $open := slice }}
+  {{- range slice "code" "flutter" "costs" }}
+    {{- $open = $open | append (dict "term" (i18n (printf "open-%s" .)) "value" (i18n (printf "open-%s-text" .))) }}
+  {{- end }}
+  <h3>{{ i18n "open-title" }}</h3>
+  {{ partial "horizont/facts.html" (dict "items" $open "term" "9rem") }}
+  {{- end }}
+  <div class="pz-dialog-note t-caption">
+    {{- range $notes }}<p>{{ . | markdownify }}</p>{{ end }}
+    <p>{{ (resources.Get "store/metadata/copyright.txt").Content | strings.TrimSpace }}</p>
+  </div>
+</dialog>
 
-{{- /* Open source and what pays for it; off until the licence is
-   switched, docs/open-source/README.md. */}}
-{{- if site.Params.openSource }}
-{{- $facts = slice }}
-{{- range slice "code" "flutter" "costs" }}
-  {{- $facts = $facts | append (dict "term" (i18n (printf "open-%s" .)) "value" (i18n (printf "open-%s-text" .))) }}
-{{- end }}
-{{ partial "horizont/feld/section.html" (dict "id" "open" "kennung" (i18n "open-kennung") "title" (i18n "open-title") "facts" $facts) }}
-{{- end }}
-
-{{- /* The screenshots open at full size in Horizont's lightbox, paged per
-   section. */}}
 {{ partial "horizont/lightbox.html" (dict "lang" site.Language.Lang) }}
+<script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
+<script>
+  // The two dialogs: a button names the one it opens; the close button, a
+  // click beside the box and Escape (the browser's own) close it.
+  document.querySelectorAll('[data-open]').forEach(function (b) {
+    var d = document.getElementById(b.getAttribute('data-open'));
+    if (!d || !d.showModal) return;
+    b.addEventListener('click', function () { d.showModal(); });
+    d.addEventListener('click', function (e) {
+      var r = d.getBoundingClientRect();
+      var outside = e.clientX < r.left || e.clientX > r.right ||
+        e.clientY < r.top || e.clientY > r.bottom;
+      if ((e.target === d && outside) || e.target.closest('[data-close]')) d.close();
+    });
+  });
+</script>
 {{ end }}

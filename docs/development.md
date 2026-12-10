@@ -404,18 +404,38 @@ standard runners for free, so there these limits matter less.
 `site/` is a small Hugo site, the page in front of the game at the root of
 <https://panzergefecht.de/>. It is built from Horizont, the maintainer's
 design system (<https://github.com/regetskcob/horizont>, web guide in its
-`docs/web.md`), as one of its "Feldseite" pages:
+`docs/web.md`), and fits on one screen like the start page of the app,
+without scrolling down to the next part:
 
-- the head with the lockup and a quiet nav;
-- a hero with a "Kennung" (section mark), the headline in Literata and
-  "Jetzt spielen" as the one primary button;
-- every device in one picture on the horizon line (`devices.png` and
-  `devices-narrow.png` in `site/assets/header/<lang>/`, drawn by
-  `tool/store/landing.py` from the raw shots of `tool/release.sh shots`);
-- numbered sections `02 — Modi`, `03 — Geräte`, `04 — Beta` and
-  `05 — Fair`, with facts in mono and the store screenshots in Horizont's
-  device frames, which open full size in its lightbox;
-- the foot with the legal links.
+- the battlefield behind everything, the world of the app's start page
+  (`lib/src/ui/widgets/start_backdrop.dart`) redrawn by
+  `site/assets/js/backdrop.js`: the forest ground, trees and three
+  vehicles on patrol in the ground the page leaves open, still with
+  reduced motion. The vehicles and the name in Playfair come from the
+  game's own code: `tool/site/backdrop_sprites.sh` draws them into
+  `site/assets/backdrop/` (run it again after a vehicle's look changes);
+- the name, the store subtitle and promotional text, and one plate with
+  "Jetzt spielen" as the one yellow button and the ways to play under it;
+- every device on one table at the foot (`devices.png` and
+  `devices-narrow.png` in `site/assets/header/<lang>/`, transparent,
+  drawn by `tool/store/landing.py` from the raw shots of
+  `tool/release.sh shots`); a press opens the store screenshots in
+  Horizont's lightbox, in the order of a round: start page, vehicle,
+  battle, defense, then Mac, iPad and watch;
+- the apps' betas and stores ("App laden") and every device, the pledge
+  and the store description's closing lines ("Mehr über das Spiel") in
+  two dialogs;
+- the legal links in one line under the devices.
+
+Retake the devices with only the scenes the picture needs:
+
+```sh
+PHONE_SCENES="i_battle:battle i_defense:defense i_pad:pad" \
+TABLET_SCENES="p_battle:battle p_defense:defense" \
+TV_SCENES="tv_defense:defense" MAC_SCENES="m_battle:battle" \
+  tool/release.sh shots /tmp/raw ios ipad tv mac
+python3 tool/store/landing.py /tmp/raw
+```
 
 The page stays dark on Panzergefecht's own "Gelände" neutrals
 (`data-product="panzergefecht" data-theme="dark"` on `<html>`); the signal
@@ -426,9 +446,9 @@ yellow belongs to the play button alone.
 partials (`layouts/_partials/horizont/`), shortcodes and fonts as its
 `docs/web.md` says. The CSS is tokens, components, then
 `site/assets/css/site.css` with only the page's own layout, every value a
-Horizont variable. Layouts use the module's partials (`horizont/feld/*`,
-`device.html`, `facts.html`, `kennung.html`, `badge.html`,
-`lightbox.html`) and never copy their HTML. Hugo fetches the module with
+Horizont variable. Layouts use the module's partials (`horizont/nav/*`, `horizont/feld/*`,
+`facts.html`, `symbol.html`, `lightbox.html`) and never copy their
+HTML. Hugo fetches the module with
 Go (`brew install go` is enough locally). To move to a newer Horizont, read
 its CHANGELOG, then:
 
@@ -436,7 +456,8 @@ its CHANGELOG, then:
 cd site && hugo mod get github.com/regetskcob/horizont@vX.Y.Z
 ```
 
-and check the page in both languages and at 375 px.
+and check the page in both languages, at 375 × 667 and 375 × 812 (it
+must not scroll there) and on a wide screen.
 
 **Texts and pictures come from the App Store listing.** Name, subtitle,
 promotional text and description come from `store/ios/metadata/<lang>/`,

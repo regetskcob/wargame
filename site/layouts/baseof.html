@@ -49,7 +49,7 @@
   {{- /* A page that stands in for a short while is not to be indexed. */}}
   {{- if site.Params.maintenance }}<meta name="robots" content="noindex">{{ end }}
 </head>
-<body class="hz">
+<body class="hz{{ if and .IsHome (not site.Params.maintenance) }} pz-home{{ end }}">
 <a class="pz-skip" href="#main">{{ i18n "skip" }}</a>
 {{ partial "horizont/nav/horizon.html" (dict
     "product" "panzergefecht"
@@ -61,6 +61,14 @@
 <main id="main">
 {{- if site.Params.maintenance }}{{ partial "maintenance.html" . }}{{ else }}{{ block "main" . }}{{ end }}{{ end }}
 </main>
+{{- /* The landing page fits on one screen: its foot is the legal links in
+       one quiet line under the devices, and the closing lines of the store
+       description sit in its "More about the game" dialog (home.html). */}}
+{{- if and .IsHome (not site.Params.maintenance) }}
+<footer class="pz-foot t-caption">
+  {{- range $links }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}
+</footer>
+{{- else }}
 {{ partial "horizont/feld/foot.html" (dict "links" $links "sender" (i18n "sender")) }}
 {{- /* The closing lines of the App Store description after the pledge and
        the disclaimer, then the copyright. */}}
@@ -68,6 +76,7 @@
   {{- range after 2 (partial "notes.html") }}<p>{{ . | markdownify }}</p>{{ end }}
   <p>{{ (resources.Get "store/metadata/copyright.txt").Content | strings.TrimSpace }}</p>
 </div>
+{{- end }}
 </div>
 {{ if ne .Kind "404" }}{{ partial "lang.html" $other }}{{ end }}
 {{ partial "launch.html" . }}
