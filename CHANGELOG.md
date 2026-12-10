@@ -15,6 +15,8 @@ step, point for point.
 - A new start page: a battlefield with vehicles on patrol behind one
   plate, with a main button that starts a battle alone at once and the
   three games below it; rooms, ranking and badges open from it
+- The game's name on the start page stands in Playfair, the typeface
+  the games of Kalkar IT share for their names
 - Setting a round up goes step by step instead of on one long page: with
   whom (alone or with others, for every game) and in which teams,
   mission and terrain, tank and, with others, the room

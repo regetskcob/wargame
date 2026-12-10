@@ -18,6 +18,8 @@ gepflegt.
   hinter einer Platte, mit einem Hauptknopf, der sofort ein Gefecht
   allein startet, und den drei Spielarten darunter; Räume, Bestenliste
   und Abzeichen öffnen sich von dort
+- Der Name des Spiels auf der Startseite steht in Playfair, der Schrift,
+  die die Spiele von Kalkar IT für ihre Namen teilen
 - Eine Runde wird Schritt für Schritt eingerichtet statt auf einer
   langen Seite: mit wem (allein oder mit anderen, bei jeder Spielart)
   und in welchen Teams, Einsatz und Gelände, Panzer und, mit anderen,
