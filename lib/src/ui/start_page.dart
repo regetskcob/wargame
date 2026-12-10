@@ -16,7 +16,6 @@ import '../tv/local_duo_panel.dart';
 import '../tv/tv_input.dart';
 import 'account_page.dart';
 import 'launch_view.dart';
-import 'product.dart';
 import 'theme.dart';
 import 'widgets/leaderboard.dart';
 import 'widgets/legal.dart';
@@ -26,17 +25,6 @@ import 'widgets/room_list.dart';
 import 'widgets/rooms_busy_notice.dart';
 import 'widgets/server_notice.dart';
 import 'widgets/start_backdrop.dart';
-
-/// Spielwerk's theme for this game with Playfair as its display voice,
-/// read for the name on the start page only.
-final SwTheme _serifName = buildSpielwerkTheme(
-  const SwGame(
-    product: panzergefecht,
-    display: SwDisplay.playfair,
-    brightness: Brightness.dark,
-  ),
-  Brightness.dark,
-).extension<SwTheme>()!;
 
 /// The start page on phones, tablets, the Mac and in the browser: the start
 /// page every game on Spielwerk shares, with a battlefield behind it. One
@@ -65,98 +53,83 @@ class StartPage extends StatelessWidget {
       builder: (context, _) {
         final guest = Env.accounts && game.accounts.isGuest;
         final badges = game.progress.badges.value.length;
-        final theme = Theme.of(context);
-        // Only the name on this page speaks in Bahnbaron's serif, as a
-        // trial; every other headline of the game stays sans.
-        return Theme(
-          data: theme.copyWith(
-            extensions: [
-              ...theme.extensions.values.where((e) => e is! SwTheme),
-              SwTheme.of(context).copyWith(display: _serifName.display),
+        return SwStartPage(
+          strings: swStrings,
+          backdrop: const StartBackdrop(),
+          subtitle: tr(
+            'Panzerduelle und Verteidigung',
+            'Tank duels and defense',
+          ),
+          notice: _Notices(game: game),
+          header: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _QuickStarts(game: game),
+              _PilotLine(game: game, guest: guest),
             ],
           ),
-          child: SwStartPage(
-            strings: swStrings,
-            backdrop: const StartBackdrop(),
-            subtitle: tr(
-              'Panzerduelle und Verteidigung',
-              'Tank duels and defense',
+          modes: [
+            SwMode(
+              id: GameMode.solo.name,
+              icon: Icons.gps_fixed_rounded,
+              label: tr('Gefecht', 'Battle'),
+              subtitle: tr('Der letzte Panzer gewinnt', 'Last tank standing'),
+              onTap: () => game.chooseMode(GameMode.solo),
             ),
-            notice: _Notices(game: game),
-            header: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _QuickStarts(game: game),
-                _PilotLine(game: game, guest: guest),
-              ],
+            SwMode(
+              id: GameMode.defense.name,
+              icon: HorizontSymbols.shield,
+              label: tr('Verteidigung', 'Defense'),
+              subtitle: tr(
+                'Stützpunkt gegen Wellen halten',
+                'Hold the base against waves',
+              ),
+              onTap: () => game.chooseMode(GameMode.defense),
             ),
-            modes: [
-              SwMode(
-                id: GameMode.solo.name,
-                icon: Icons.gps_fixed_rounded,
-                label: tr('Gefecht', 'Battle'),
-                subtitle: tr('Der letzte Panzer gewinnt', 'Last tank standing'),
-                onTap: () => game.chooseMode(GameMode.solo),
-              ),
-              SwMode(
-                id: GameMode.defense.name,
-                icon: HorizontSymbols.shield,
-                label: tr('Verteidigung', 'Defense'),
-                subtitle: tr(
-                  'Stützpunkt gegen Wellen halten',
-                  'Hold the base against waves',
-                ),
-                onTap: () => game.chooseMode(GameMode.defense),
-              ),
-              SwMode(
-                id: GameMode.flag.name,
-                icon: HorizontSymbols.flag,
-                label: tr('Fahnenraub', 'Capture the flag'),
-                subtitle: tr('Rot gegen Blau', 'Red against Blue'),
-                onTap: () => game.chooseMode(GameMode.flag),
-              ),
-            ],
-            actions: [
-              // A guest has no rank and no badges; the line under the main
-              // button leads to an account instead.
-              if (!guest)
-                SwStartAction(
-                  icon: Icons.military_tech_rounded,
-                  label: tr('Rang und Abzeichen', 'Rank and badges'),
-                  badge: badges == 0 ? null : '$badges',
-                  onTap: () => unawaited(
-                    _sheet(
-                      context,
-                      PilotCard(
-                        progress: game.progress,
-                        owned: game.shop?.owned,
-                      ),
-                    ),
+            SwMode(
+              id: GameMode.flag.name,
+              icon: HorizontSymbols.flag,
+              label: tr('Fahnenraub', 'Capture the flag'),
+              subtitle: tr('Rot gegen Blau', 'Red against Blue'),
+              onTap: () => game.chooseMode(GameMode.flag),
+            ),
+          ],
+          actions: [
+            // A guest has no rank and no badges; the line under the main
+            // button leads to an account instead.
+            if (!guest)
+              SwStartAction(
+                icon: Icons.military_tech_rounded,
+                label: tr('Rang und Abzeichen', 'Rank and badges'),
+                badge: badges == 0 ? null : '$badges',
+                onTap: () => unawaited(
+                  _sheet(
+                    context,
+                    PilotCard(progress: game.progress, owned: game.shop?.owned),
                   ),
                 ),
-              SwStartAction(
-                icon: Icons.leaderboard_rounded,
-                label: tr('Bestenliste', 'Leaderboard'),
-                onTap: () => unawaited(
-                  _sheet(context, Leaderboard(game: game, rows: 10)),
-                ),
               ),
-              SwStartAction(
-                icon: HorizontSymbols.school,
-                label: swStrings.intro,
-                // The briefing never opens by itself, so it stands out until
-                // the player went through it once.
-                badge: game.tutorialDone.value ? null : '1',
-                onTap: game.showTutorial,
-              ),
-              SwStartAction(
-                icon: HorizontSymbols.settings,
-                label: swStrings.settings,
-                onTap: () => showGameSettings(context, game),
-              ),
-            ],
-            footer: const LegalLinks(),
-          ),
+            SwStartAction(
+              icon: Icons.leaderboard_rounded,
+              label: tr('Bestenliste', 'Leaderboard'),
+              onTap: () =>
+                  unawaited(_sheet(context, Leaderboard(game: game, rows: 10))),
+            ),
+            SwStartAction(
+              icon: HorizontSymbols.school,
+              label: swStrings.intro,
+              // The briefing never opens by itself, so it stands out until
+              // the player went through it once.
+              badge: game.tutorialDone.value ? null : '1',
+              onTap: game.showTutorial,
+            ),
+            SwStartAction(
+              icon: HorizontSymbols.settings,
+              label: swStrings.settings,
+              onTap: () => showGameSettings(context, game),
+            ),
+          ],
+          footer: const LegalLinks(),
         );
       },
     );
