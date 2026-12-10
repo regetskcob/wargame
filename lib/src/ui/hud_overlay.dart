@@ -1155,32 +1155,194 @@ class _DefensePanelState extends State<_DefensePanel> {
     );
   }
 
-  /// A list toggle of the phone panel: only the symbol, the name is in the
-  /// tooltip and for the screen reader. Spelled out, the two tabs and the
-  /// funds took a line of their own on an upright phone.
+  /// A list toggle of the phone panel, symbol and word: the symbols alone
+  /// (a hammer, an arrow) did not say which opens what.
   Widget _tab(String label, IconData icon, _Shop shop) {
     final open = _shop == shop;
-    return Tooltip(
-      message: label,
-      child: Semantics(
-        button: true,
-        selected: open,
-        label: label,
-        value: _affordable(shop) ? tr('Münzen reichen', 'Enough coins') : null,
-        child: ExcludeSemantics(
-          child: _ready(
-            shop,
-            ShopTab.icon(
-              icon: icon,
-              open: open,
-              style: _iconStyle,
-              onPressed: () =>
-                  setState(() => _shop = open ? _Shop.closed : shop),
+    return Semantics(
+      button: true,
+      selected: open,
+      label: label,
+      value: _affordable(shop) ? tr('Münzen reichen', 'Enough coins') : null,
+      child: ExcludeSemantics(
+        child: _ready(
+          shop,
+          OutlinedButton.icon(
+            style: _buttonStyle.copyWith(
+              backgroundColor: WidgetStatePropertyAll(
+                open ? GameColors.accentTint : Colors.transparent,
+              ),
+              foregroundColor: WidgetStatePropertyAll(GameColors.text),
+              side: WidgetStatePropertyAll(
+                BorderSide(
+                  color: open ? GameColors.accent : GameColors.lineStrong,
+                ),
+              ),
+            ),
+            onPressed: () => setState(() => _shop = open ? _Shop.closed : shop),
+            icon: Icon(
+              open ? HorizontSymbols.close : icon,
+              size: HzIconSize.inline,
+            ),
+            label: Text(label, style: _small),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// One thing to buy in the phone's lists: its name, what it is for and
+  /// the price, as one low row a thumb still hits. What cannot be bought is faint and
+  /// says why in place of the purpose.
+  Widget _tile({
+    required String name,
+    required String purpose,
+    required int? cost,
+    required VoidCallback? onTap,
+    String? blocked,
+  }) {
+    final on = onTap != null;
+    final ink = on ? GameColors.text : GameColors.textFaint;
+    return Semantics(
+      button: true,
+      enabled: on,
+      label:
+          '$name, ${blocked ?? purpose}'
+          '${cost == null ? '' : ', $cost ${tr('Münzen', 'coins')}'}',
+      child: ExcludeSemantics(
+        child: Material(
+          color: on ? GameColors.sunken : Colors.transparent,
+          shape: GameShapes.chip(
+            edge: on ? GameColors.lineStrong : GameColors.line,
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Container(
+              // As low as a thumb still hits, like the panel's buttons.
+              constraints: const BoxConstraints(minHeight: 28),
+              padding: const EdgeInsets.symmetric(horizontal: HzSpace.s8),
+              child: Row(
+                children: [
+                  // One line: the name, then what it is for, which gives
+                  // way first when the room runs out.
+                  Text(
+                    name,
+                    maxLines: 1,
+                    style: _small.copyWith(
+                      color: ink,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(width: HzSpace.s8),
+                  Expanded(
+                    child: Text(
+                      blocked ?? purpose,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: _small.copyWith(
+                        color: on ? GameColors.textMuted : ink,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                  ),
+                  if (cost != null) ...[
+                    const SizedBox(width: HzSpace.s4),
+                    Text('$cost', style: _small.copyWith(color: ink)),
+                    const SizedBox(width: HzSpace.s2),
+                    Icon(HorizontSymbols.paid, size: 12, color: ink),
+                  ],
+                ],
+              ),
             ),
           ),
         ),
       ),
     );
+  }
+
+  /// The tiles of a list one below the other, under a line that says what
+  /// a tap does.
+  Widget _tiles(String lead, List<Widget> tiles) {
+    return SizedBox(
+      width: _listWidth,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(lead, style: _small.copyWith(color: GameColors.textMuted)),
+          const SizedBox(height: HzSpace.s4),
+          for (final (i, tile) in tiles.indexed) ...[
+            if (i > 0) const SizedBox(height: HzSpace.s2),
+            tile,
+          ],
+        ],
+      ),
+    );
+  }
+
+  /// Width of the phone's lists: as wide as the line of toggles above
+  /// them, so the panel keeps its width when a list opens.
+  static const _listWidth = 236.0;
+
+  /// The guns to build, as tiles. Standing by an own gun, its upgrade
+  /// comes first.
+  Widget _towerTiles(int credits) {
+    final wave = game.defense.value?.wave ?? 0;
+    final extended = game.extended;
+    return _tiles(
+      tr('Baut dort, wo dein Panzer steht', 'Builds where your tank stands'),
+      [
+        for (final kind in TowerKind.values)
+          if (!kind.extension || extended)
+            () {
+              final cost = game.buildCost(kind);
+              final open = kind.unlockedIn(wave, extended: extended);
+              return _tile(
+                name: kind.label,
+                purpose: kind.use,
+                cost: open ? cost : null,
+                blocked: !open
+                    ? tr(
+                        'Ab Welle ${kind.fromWave}',
+                        'From wave ${kind.fromWave}',
+                      )
+                    : credits < cost
+                    ? tr('Zu wenig Münzen', 'Not enough coins')
+                    : null,
+                onTap: open && credits >= cost
+                    ? () => game.buildTower(kind)
+                    : null,
+              );
+            }(),
+      ],
+    );
+  }
+
+  /// The upgrades for the own tank, as tiles with their step in dots.
+  Widget _upgradeTiles(int credits) {
+    final limit = GameConfig.upgradeLimit(extended: game.extended);
+    return _tiles(tr('Verbessert deinen Panzer', 'Improves your tank'), [
+      for (final kind in UpgradeKind.values)
+        () {
+          final level = game.upgrades.value[kind] ?? 0;
+          final maxed = level >= limit;
+          final cost = kind.costFrom(level);
+          return _tile(
+            name: '${kind.label} ${'●' * level}${'○' * (limit - level)}',
+            purpose: kind.effect,
+            cost: maxed ? null : cost,
+            blocked: maxed
+                ? tr('Höchste Stufe', 'Maximum level')
+                : credits < cost
+                ? tr('Zu wenig Münzen', 'Not enough coins')
+                : null,
+            onTap: !maxed && credits >= cost
+                ? () => game.buyUpgrade(kind)
+                : null,
+          );
+        }(),
+    ]);
   }
 
   ButtonStyle get _iconStyle => _buttonStyle.copyWith(
@@ -1196,8 +1358,12 @@ class _DefensePanelState extends State<_DefensePanel> {
       crossAxisAlignment: CrossAxisAlignment.end,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Row(
-          mainAxisSize: MainAxisSize.min,
+        // A wrap: with four digits of coins and the call for the next
+        // wave the line is wider than an upright phone leaves the panel.
+        Wrap(
+          alignment: WrapAlignment.end,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          runSpacing: HzSpace.s4,
           children: [
             Text(
               '$credits',
@@ -1212,16 +1378,12 @@ class _DefensePanelState extends State<_DefensePanel> {
             ),
             const SizedBox(width: HzSpace.s8),
             _tab(
-              tr('Geschütze', 'Guns'),
+              tr('Bauen', 'Build'),
               HorizontSymbols.construction,
               _Shop.towers,
             ),
             const SizedBox(width: HzSpace.s4),
-            _tab(
-              tr('Aufrüstung', 'Upgrades'),
-              HorizontSymbols.upgrade,
-              _Shop.upgrades,
-            ),
+            _tab(tr('Panzer', 'Tank'), HorizontSymbols.upgrade, _Shop.upgrades),
             if (game.canCallWave) ...[
               const SizedBox(width: HzSpace.s4),
               Tooltip(
@@ -1250,12 +1412,7 @@ class _DefensePanelState extends State<_DefensePanel> {
         ],
         if (_shop != _Shop.closed) ...[
           const SizedBox(height: HzSpace.s4),
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 330),
-            child: _shop == _Shop.towers
-                ? _towers(credits)
-                : _upgrades(credits),
-          ),
+          _shop == _Shop.towers ? _towerTiles(credits) : _upgradeTiles(credits),
         ],
       ],
     );
