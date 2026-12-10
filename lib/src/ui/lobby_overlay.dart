@@ -4,7 +4,6 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:horizont/horizont.dart';
-import 'package:spielwerk/spielwerk.dart';
 
 import '../db/room_slots.dart';
 import '../db/server_status.dart';
@@ -1146,26 +1145,10 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
         ];
         final at = game.setupStep.value.clamp(0, steps.length - 1);
         void go(int step) => game.setupStep.value = step;
-        // A question with a few answers reads badly across a tablet: those
-        // steps keep the width of a column. The vehicles and the room use
-        // all there is.
-        final wide =
-            steps[at] == _SetupStep.tank || steps[at] == _SetupStep.room;
-        return Align(
-          alignment: Alignment.topCenter,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              maxWidth: wide ? double.infinity : _setupColumn,
-            ),
-            child: _setupPage(context, steps, at, go, narrow: narrow),
-          ),
-        );
+        return _setupPage(context, steps, at, go, narrow: narrow);
       },
     );
   }
-
-  /// The widest a step of questions gets.
-  static const _setupColumn = 640.0;
 
   Widget _setupPage(
     BuildContext context,
@@ -1213,10 +1196,11 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
               // Who fights whom was the first step's; what is left of
               // the mission is short enough to share a step with the
               // ground.
-              _SetupStep.mission => _column([
-                _battleSection(context, party: false),
-                _fieldSection(context),
-              ]),
+              _SetupStep.mission => _columns(
+                [_battleSection(context, party: false)],
+                [_fieldSection(context)],
+                narrow: narrow,
+              ),
               _SetupStep.tank => _tankSection(context),
               _SetupStep.room => _roomSection(narrow: narrow),
             },
@@ -1253,6 +1237,9 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
 
   /// The first step: alone or with others, and who fights whom. Each of
   /// the three games goes both ways.
+  /// From this width the answers of the first step stand side by side.
+  static const _tilesBeside = 560.0;
+
   Widget _companySection() {
     final game = widget.game;
     final mode = game.mode.value;
@@ -1277,44 +1264,82 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SwCard(
-            icon: HorizontSymbols.person,
-            title: tr('Allein', 'Alone'),
-            subtitle: battle
-                ? tr('Gegen CPU-Panzer', 'Against CPU tanks')
-                : tr('Mit und gegen CPU-Panzer', 'With and against CPU tanks'),
-            selected: alone,
-            onTap: () => pick(alone: true),
-          ),
-          SwCard(
-            icon: HorizontSymbols.groups,
-            title: tr('Mit anderen', 'With others'),
-            subtitle: !reachable
-                ? tr('Gerade nicht verfügbar', 'Not available now')
-                : RoomSlots.allTaken
-                ? tr('Alle Räume belegt', 'All rooms taken')
-                : tr(
-                    'Raum eröffnen und per Link oder Code einladen',
-                    'Open a room and invite by link or code',
+          // The answers are the page: side by side and tall where there is
+          // the width, one above the other on a phone.
+          LayoutBuilder(
+            builder: (context, box) {
+              final tiles = <Widget>[
+                _CompanyTile(
+                  icon: HorizontSymbols.person,
+                  title: tr('Allein', 'Alone'),
+                  subtitle: battle
+                      ? tr('Gegen CPU-Panzer', 'Against CPU tanks')
+                      : tr(
+                          'Mit und gegen CPU-Panzer',
+                          'With and against CPU tanks',
+                        ),
+                  selected: alone,
+                  onTap: () => pick(alone: true),
+                ),
+                _CompanyTile(
+                  icon: HorizontSymbols.groups,
+                  title: tr('Mit anderen', 'With others'),
+                  subtitle: !reachable
+                      ? tr('Gerade nicht verfügbar', 'Not available now')
+                      : RoomSlots.allTaken
+                      ? tr('Alle Räume belegt', 'All rooms taken')
+                      : tr(
+                          'Raum eröffnen und per Link oder Code einladen',
+                          'Open a room and invite by link or code',
+                        ),
+                  selected: !alone && !duel,
+                  onTap: reachable ? () => pick(alone: false) : null,
+                ),
+                // Two on this screen, once both have something to steer with.
+                if (mode == GameMode.defense &&
+                    padsSupported &&
+                    duelSeats().length >= 2 &&
+                    splitScreenFits())
+                  _CompanyTile(
+                    icon: HorizontSymbols.splitscreen,
+                    title: tr('Duell', 'Duel'),
+                    subtitle: tr(
+                      'Zu zweit an diesem Bildschirm',
+                      'Two on this screen',
+                    ),
+                    selected: duel,
+                    onTap: () => pick(alone: true, duel: true),
                   ),
-            selected: !alone && !duel,
-            onTap: reachable ? () => pick(alone: false) : null,
+              ];
+              if (box.maxWidth < _tilesBeside) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final (i, tile) in tiles.indexed) ...[
+                      if (i > 0) const SizedBox(height: HzSpace.s12),
+                      tile,
+                    ],
+                  ],
+                );
+              }
+              return IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final (i, tile) in tiles.indexed) ...[
+                      if (i > 0) const SizedBox(width: HzSpace.s16),
+                      Expanded(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(minHeight: 200),
+                          child: tile,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              );
+            },
           ),
-          // Two on this screen, once both have something to steer with.
-          if (mode == GameMode.defense &&
-              padsSupported &&
-              duelSeats().length >= 2 &&
-              splitScreenFits())
-            SwCard(
-              icon: HorizontSymbols.splitscreen,
-              title: tr('Duell', 'Duel'),
-              subtitle: tr(
-                'Zu zweit an diesem Bildschirm',
-                'Two on this screen',
-              ),
-              selected: duel,
-              onTap: () => pick(alone: true, duel: true),
-            ),
           // Who fights whom belongs to the same question: teams, their
           // size and the own side, and CPU tanks to fill a room up.
           Column(
@@ -1565,6 +1590,82 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
                 ),
               );
             },
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// An answer of the setup's first step: a large tile with its sign on top,
+/// tinted and outlined in the accent once chosen, dimmed while it cannot be.
+class _CompanyTile extends StatelessWidget {
+  const _CompanyTile({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final bool selected;
+
+  /// Null while the answer cannot be picked.
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Opacity(
+      opacity: onTap == null ? 0.45 : 1,
+      child: Semantics(
+        selected: selected,
+        button: true,
+        child: Material(
+          color: selected ? GameColors.accentTint : GameColors.sunken,
+          shape: GameShapes.card(
+            edge: selected ? GameColors.accent : null,
+            width: selected ? HzLine.selection : HzLine.hairline,
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              // A phone stacks the tiles: lower ones leave the way on in
+              // sight below the teams.
+              padding: EdgeInsets.symmetric(
+                horizontal: HzSpace.s16,
+                vertical: MediaQuery.sizeOf(context).width < 600
+                    ? HzSpace.s12
+                    : HzSpace.s24,
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    icon,
+                    size: MediaQuery.sizeOf(context).width < 600 ? 32 : 40,
+                    color: selected ? GameColors.accentText : GameColors.text,
+                  ),
+                  const SizedBox(height: HzSpace.s12),
+                  Text(
+                    title,
+                    textAlign: TextAlign.center,
+                    style: GameType.title,
+                  ),
+                  const SizedBox(height: HzSpace.s4),
+                  Text(
+                    subtitle,
+                    textAlign: TextAlign.center,
+                    style: GameType.callout.copyWith(
+                      color: GameColors.textMuted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
         ),
       ),

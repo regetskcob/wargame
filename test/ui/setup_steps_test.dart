@@ -47,6 +47,7 @@ void main() {
   }
 
   Future<void> next(WidgetTester tester) async {
+    await tester.ensureVisible(find.text('Weiter'));
     await tester.tap(find.text('Weiter'));
     await tester.pump();
   }
