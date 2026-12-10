@@ -1192,7 +1192,7 @@ class _DefensePanelState extends State<_DefensePanel> {
   }
 
   /// One thing to buy in the phone's lists: its name, what it is for and
-  /// the price, as a tile a thumb hits. What cannot be bought is faint and
+  /// the price, as one low row a thumb still hits. What cannot be bought is faint and
   /// says why in place of the purpose.
   Widget _tile({
     required String name,
@@ -1218,53 +1218,39 @@ class _DefensePanelState extends State<_DefensePanel> {
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: onTap,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: HzSpace.s8,
-                vertical: HzSpace.s4,
-              ),
+            child: Container(
+              // As low as a thumb still hits, like the panel's buttons.
+              constraints: const BoxConstraints(minHeight: 28),
+              padding: const EdgeInsets.symmetric(horizontal: HzSpace.s8),
               child: Row(
                 children: [
+                  // One line: the name, then what it is for, which gives
+                  // way first when the room runs out.
+                  Text(
+                    name,
+                    maxLines: 1,
+                    style: _small.copyWith(
+                      color: ink,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(width: HzSpace.s8),
                   Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: GameType.label.copyWith(
-                            color: ink,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        Text(
-                          blocked ?? purpose,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: GameType.caption.copyWith(
-                            color: on ? GameColors.textMuted : ink,
-                          ),
-                        ),
-                      ],
+                    child: Text(
+                      blocked ?? purpose,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: _small.copyWith(
+                        color: on ? GameColors.textMuted : ink,
+                        fontWeight: FontWeight.w400,
+                      ),
                     ),
                   ),
                   if (cost != null) ...[
                     const SizedBox(width: HzSpace.s4),
-                    Text(
-                      '$cost',
-                      style: GameType.data.copyWith(
-                        color: ink,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
+                    Text('$cost', style: _small.copyWith(color: ink)),
                     const SizedBox(width: HzSpace.s2),
-                    Icon(
-                      HorizontSymbols.paid,
-                      size: HzIconSize.badge,
-                      color: ink,
-                    ),
+                    Icon(HorizontSymbols.paid, size: 12, color: ink),
                   ],
                 ],
               ),
@@ -1284,10 +1270,10 @@ class _DefensePanelState extends State<_DefensePanel> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(lead, style: GameType.caption),
+          Text(lead, style: _small.copyWith(color: GameColors.textMuted)),
           const SizedBox(height: HzSpace.s4),
           for (final (i, tile) in tiles.indexed) ...[
-            if (i > 0) const SizedBox(height: HzSpace.s4),
+            if (i > 0) const SizedBox(height: HzSpace.s2),
             tile,
           ],
         ],
