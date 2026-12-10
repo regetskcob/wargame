@@ -541,6 +541,10 @@ class TankGame extends FlameGame
   /// Whether the next round starts with red against blue.
   final teamMode = ValueNotifier<bool>(false);
 
+  /// How many tanks a side holds in a round of teams, people and CPU tanks
+  /// together. `null` leaves it at what the mode takes by itself.
+  final teamSize = ValueNotifier<int?>(null);
+
   /// Two players on this screen capturing the flag: on the same side
   /// against the CPU tanks, or one red and one blue.
   final duoTogether = ValueNotifier<bool>(true);

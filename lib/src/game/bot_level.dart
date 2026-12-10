@@ -112,15 +112,23 @@ enum BotLevel {
 /// [fill] is on: up to [fillTo] tanks in all, and in a team round one more
 /// if that makes the teams even. Whenever CPU tanks come, at least as many
 /// as there are people: two on one screen against a single CPU tank, or
-/// four in a room filled up to four with none, had nobody to fight.
+/// four in a room filled up to four with none, had nobody to fight. In a
+/// round of teams a [teamSize] picked by the host goes first: both sides
+/// are filled up to it.
 int botsFor({
   required bool solo,
   required int humans,
   required bool fill,
   required bool teams,
   int fillTo = GameConfig.fillTo,
+  int? teamSize,
   Random? random,
 }) {
+  // The host set the size of the teams: CPU tanks fill both sides up to
+  // it, alone as with others. More people than that play without them.
+  if (teams && teamSize != null && (solo || fill)) {
+    return max(teamSize * 2 - humans, 0);
+  }
   if (solo) {
     final roll = (random ?? Random()).nextInt(
       GameConfig.maxBots - GameConfig.minBots + 1,

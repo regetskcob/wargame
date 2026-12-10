@@ -41,14 +41,17 @@ another file holds them, the section says so.
   into the rooms somebody else opened, on the server, close by or by code.
   The television keeps its own page of rows and columns.
 - **Setup in steps.** A game leads its host through a few steps instead of
-  one long page: with whom (alone, with others, in defense also the duel on
-  one screen), the mission, the terrain, the own tank and, with others,
-  the room with the invitation and the crews. Every game goes both ways,
-  so the first step asks; the battle alone is single player, with others
-  multiplayer. The bar on top names the steps and jumps to any of them.
-  Alone the start is on the tank's step, with others in the room; back
-  from a round the host stands on that last step again. A guest in
-  somebody's room and the television keep the one waiting room.
+  one long page. The first asks with whom: alone or with others (in
+  defense also the duel on one screen), and who fights whom: free for all
+  or teams, the team size (2, 3 or 4 a side, CPU tanks fill both sides up
+  to it), the own side, and whether CPU tanks fill a room of people up.
+  Every game goes both ways; the battle alone is single player, with
+  others multiplayer. The second step holds the mission and the terrain,
+  the third the own tank, and with others a fourth the room with the
+  invitation and the crews. The bar on top names the steps and jumps to
+  any of them. Alone the start is on the tank's step, with others in the
+  room; back from a round the host stands on that last step again. A guest
+  in somebody's room and the television keep the one waiting room.
 - **Guests and accounts.** Everybody starts as a guest. A guest plays
   unranked: no experience, rating, badges or vehicles beyond the first
   three, and no place on the leaderboard. The account page signs in or

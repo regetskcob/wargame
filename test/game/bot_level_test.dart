@@ -33,6 +33,32 @@ void main() {
     expect(botsFor(solo: false, humans: 6, fill: true, teams: false), 6);
   });
 
+  test('a picked team size fills both sides up to it, alone as with '
+      'others', () {
+    expect(
+      botsFor(solo: true, humans: 1, fill: false, teams: true, teamSize: 3),
+      5,
+    );
+    expect(
+      botsFor(solo: false, humans: 2, fill: true, teams: true, teamSize: 4),
+      6,
+    );
+    // More people than the teams hold play without CPU tanks.
+    expect(
+      botsFor(solo: false, humans: 6, fill: true, teams: true, teamSize: 2),
+      0,
+    );
+    // Without teams, or without filling up, the size changes nothing.
+    expect(
+      botsFor(solo: false, humans: 2, fill: false, teams: true, teamSize: 4),
+      0,
+    );
+    expect(
+      botsFor(solo: false, humans: 2, fill: true, teams: false, teamSize: 4),
+      GameConfig.fillTo - 2,
+    );
+  });
+
   test('at least as many CPU tanks as people whenever they come', () {
     final random = Random(2);
     for (var humans = 1; humans <= 4; humans++) {

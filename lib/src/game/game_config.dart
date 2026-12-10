@@ -273,6 +273,10 @@ class GameConfig {
   /// CPU tanks fill a flag round up to three a side.
   static const flagFillTo = 6;
 
+  /// The team sizes a host can pick for a round of teams; twice the
+  /// largest is what a round start carries at most.
+  static const teamSizes = [2, 3, 4];
+
   /// Nobody holds the base alone: CPU comrades fill the squad up to this
   /// size, at least one of them even with a full room. They come back from
   /// the base a while after they were destroyed.

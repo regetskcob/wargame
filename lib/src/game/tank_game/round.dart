@@ -48,6 +48,9 @@ extension TankGameRound on TankGame {
       fill: fill,
       teams: teamMode.value || flag,
       fillTo: flag ? GameConfig.flagFillTo : GameConfig.fillTo,
+      // Two on one screen play side by side against the CPU tanks, which
+      // is no round of two even sides.
+      teamSize: together ? null : teamSize.value,
       random: random,
     );
     final bots = <String, int>{for (var i = 1; i <= botCount; i++) 'cpu-$i': 0};

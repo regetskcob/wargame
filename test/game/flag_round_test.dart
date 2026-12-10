@@ -21,10 +21,11 @@ class _RecordingNet extends FakeNet {
 
 /// A capture the flag round of this host alone with CPU tanks, past the
 /// countdown.
-Future<(TankGame, _RecordingNet)> _flagRound() async {
+Future<(TankGame, _RecordingNet)> _flagRound({int? teamSize}) async {
   final net = _RecordingNet()..othersPresent = true;
   final game = await loadedGame(net: net);
   game
+    ..teamSize.value = teamSize
     ..update(0)
     ..chooseMode(GameMode.flag)
     ..startRound();
@@ -77,6 +78,16 @@ void main() {
     expect(game.lobbyColorOf(game.myId, 0), GameConfig.teamColors[2]);
     game.setTeamPick(0);
     expect(game.lobbyColorOf(game.myId, 0), GameConfig.teamColors[0]);
+  });
+
+  test('the team size the host picked fills both sides up to it', () async {
+    for (final size in GameConfig.teamSizes) {
+      final (game, _) = await _flagRound(teamSize: size);
+      final round = game.round!;
+      expect(round.participants, hasLength(size * 2));
+      expect(round.aliveIn(1), size);
+      expect(round.aliveIn(2), size);
+    }
   });
 
   test('a flag round fills two even sides with CPU tanks and starts every '

@@ -16,8 +16,10 @@ step, point for point.
   plate, with a main button that starts a battle alone at once and the
   three games below it; rooms, ranking and badges open from it
 - Setting a round up goes step by step instead of on one long page: with
-  whom (alone or with others, for every game), mission, terrain, tank
-  and, with others, the room
+  whom (alone or with others, for every game) and in which teams,
+  mission and terrain, tank and, with others, the room
+- Teams come in three sizes, 2, 3 or 4 a side, in the battle and in
+  capture the flag; CPU tanks fill both sides up to it
 - Texts are written in normal case instead of capitals throughout menus,
   HUD and notices
 - The briefing explains three more things: the restricted zone that ends

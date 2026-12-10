@@ -163,7 +163,7 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
   }
 
   /// Difficulty, CPU tanks and teams. Host only.
-  Widget _battleSection(BuildContext context) {
+  Widget _battleSection(BuildContext context, {bool party = true}) {
     final game = widget.game;
     return _Section(
       icon: HorizontSymbols.tune,
@@ -213,79 +213,91 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
                 ],
               ),
             ),
-            if (mode == GameMode.multi) ...[
-              const SizedBox(height: HzSpace.s16),
-              _label(context, tr('CPU-Panzer', 'CPU tanks')),
-              ValueListenableBuilder<bool>(
-                valueListenable: game.fillWithBots,
-                builder: (context, fill, _) => ChoiceRow<bool>(
-                  options: [
-                    (false, tr('Nur Menschen', 'Humans only'), null),
-                    (true, tr('Mit CPU auffüllen', 'Fill with CPU'), null),
-                  ],
-                  selected: fill,
-                  onSelected: (v) => game.fillWithBots.value = v ?? false,
-                ),
-              ),
-              ListenableBuilder(
-                listenable: Listenable.merge([game.roster, game.padSteered]),
-                builder: (context, _) => game.roomHasPhone
-                    ? Padding(
-                        padding: const EdgeInsets.only(top: HzSpace.s8),
-                        child: Text(
-                          tr(
-                            'Mit Handy-Controller im Raum ohne CPU-Panzer, '
-                                'damit der Server beides trägt.',
-                            'With a phone controller in the room there are no '
-                                'CPU tanks, so the server carries both.',
-                          ),
-                          style: GameType.caption,
-                        ),
-                      )
-                    : const SizedBox.shrink(),
-              ),
-            ],
-            if (mode == GameMode.flag) ...[
-              if (game.partner != null) ...[
-                const SizedBox(height: HzSpace.s16),
-                _label(context, tr('Zu zweit', 'Two players')),
-                ValueListenableBuilder<bool>(
-                  valueListenable: game.duoTogether,
-                  builder: (context, together, _) => ChoiceRow<bool>(
-                    options: [
-                      (true, tr('Zusammen', 'Together'), null),
-                      (false, tr('Gegeneinander', 'Against each other'), null),
-                    ],
-                    selected: together,
-                    onSelected: (v) => game.duoTogether.value = v ?? together,
-                  ),
-                ),
-              ],
-              const SizedBox(height: HzSpace.s16),
-              _label(context, 'Team'),
-              _teamPickRow(),
-              const SizedBox(height: HzSpace.s8),
-              _hint(
-                tr(
-                  'CPU-Panzer füllen beide Seiten auf je '
-                      '${GameConfig.flagFillTo ~/ 2} auf. Zerstörte Panzer '
-                      'kehren nach ${GameConfig.respawnSeconds.round()} s am '
-                      'Stützpunkt zurück.',
-                  'CPU tanks fill both sides up to '
-                      '${GameConfig.flagFillTo ~/ 2} each. Destroyed tanks '
-                      'return to their base after '
-                      '${GameConfig.respawnSeconds.round()} s.',
-                ),
-              ),
-            ] else if (mode != GameMode.defense) ...[
-              const SizedBox(height: HzSpace.s16),
-              _label(context, tr('Modus', 'Mode')),
-              _teamChoice(),
-            ],
+            if (party) ..._partyChoices(context, mode),
           ],
         ),
       ),
     );
+  }
+
+  /// Who fights whom: CPU tanks to fill up, free for all or teams, their
+  /// size and the side the host takes. In the setup these stand with the
+  /// question "with whom", on the television with the mission.
+  List<Widget> _partyChoices(BuildContext context, GameMode mode) {
+    final game = widget.game;
+    return [
+      if (mode == GameMode.multi) ...[
+        const SizedBox(height: HzSpace.s16),
+        _label(context, tr('CPU-Panzer', 'CPU tanks')),
+        ValueListenableBuilder<bool>(
+          valueListenable: game.fillWithBots,
+          builder: (context, fill, _) => ChoiceRow<bool>(
+            options: [
+              (false, tr('Nur Menschen', 'Humans only'), null),
+              (true, tr('Mit CPU auffüllen', 'Fill with CPU'), null),
+            ],
+            selected: fill,
+            onSelected: (v) => game.fillWithBots.value = v ?? false,
+          ),
+        ),
+        ListenableBuilder(
+          listenable: Listenable.merge([game.roster, game.padSteered]),
+          builder: (context, _) => game.roomHasPhone
+              ? Padding(
+                  padding: const EdgeInsets.only(top: HzSpace.s8),
+                  child: Text(
+                    tr(
+                      'Mit Handy-Controller im Raum ohne CPU-Panzer, '
+                          'damit der Server beides trägt.',
+                      'With a phone controller in the room there are no '
+                          'CPU tanks, so the server carries both.',
+                    ),
+                    style: GameType.caption,
+                  ),
+                )
+              : const SizedBox.shrink(),
+        ),
+      ],
+      if (mode == GameMode.flag) ...[
+        if (game.partner != null) ...[
+          const SizedBox(height: HzSpace.s16),
+          _label(context, tr('Zu zweit', 'Two players')),
+          ValueListenableBuilder<bool>(
+            valueListenable: game.duoTogether,
+            builder: (context, together, _) => ChoiceRow<bool>(
+              options: [
+                (true, tr('Zusammen', 'Together'), null),
+                (false, tr('Gegeneinander', 'Against each other'), null),
+              ],
+              selected: together,
+              onSelected: (v) => game.duoTogether.value = v ?? together,
+            ),
+          ),
+        ],
+        const SizedBox(height: HzSpace.s16),
+        _label(context, tr('Teamgröße', 'Team size')),
+        _teamSizeRow(GameConfig.flagFillTo ~/ 2),
+        const SizedBox(height: HzSpace.s16),
+        _label(context, tr('Deine Seite', 'Your side')),
+        _teamPickRow(),
+        const SizedBox(height: HzSpace.s8),
+        _hint(
+          tr(
+            'CPU-Panzer füllen beide Seiten auf die Teamgröße auf. '
+                'Zerstörte Panzer kehren nach '
+                '${GameConfig.respawnSeconds.round()} s am Stützpunkt '
+                'zurück.',
+            'CPU tanks fill both sides up to the team size. Destroyed '
+                'tanks return to their base after '
+                '${GameConfig.respawnSeconds.round()} s.',
+          ),
+        ),
+      ] else if (mode != GameMode.defense) ...[
+        const SizedBox(height: HzSpace.s16),
+        _label(context, tr('Aufstellung', 'Sides')),
+        _teamChoice(),
+      ],
+    ];
   }
 
   /// Free for all or red against blue, and the side the host takes.
@@ -305,7 +317,24 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
             onSelected: (v) => game.teamMode.value = v ?? false,
           ),
           if (teams) ...[
-            const SizedBox(height: HzSpace.s12),
+            // The size is what CPU tanks fill the sides up to: among
+            // people only, the room decides it.
+            ListenableBuilder(
+              listenable: Listenable.merge([game.mode, game.fillWithBots]),
+              builder: (context, _) =>
+                  game.mode.value == GameMode.multi && !game.fillWithBots.value
+                  ? const SizedBox.shrink()
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(height: HzSpace.s16),
+                        _label(context, tr('Teamgröße', 'Team size')),
+                        _teamSizeRow(GameConfig.fillTo ~/ 2),
+                      ],
+                    ),
+            ),
+            const SizedBox(height: HzSpace.s16),
+            _label(context, tr('Deine Seite', 'Your side')),
             _teamPickRow(),
             const SizedBox(height: HzSpace.s8),
             _hint(
@@ -316,6 +345,23 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
             ),
           ],
         ],
+      ),
+    );
+  }
+
+  /// How many tanks a side holds, people and CPU tanks together; [usual]
+  /// is what the game takes while the host picked nothing.
+  Widget _teamSizeRow(int usual) {
+    final game = widget.game;
+    return ValueListenableBuilder<int?>(
+      valueListenable: game.teamSize,
+      builder: (context, size, _) => ChoiceRow<int>(
+        options: [
+          for (final n in GameConfig.teamSizes)
+            (n, tr('$n gegen $n', '$n against $n'), null),
+        ],
+        selected: size ?? usual,
+        onSelected: (v) => game.teamSize.value = v,
       ),
     );
   }
@@ -1069,8 +1115,8 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
   }
 
   /// The host's setup outside the television, one question per step
-  /// instead of one long page: with whom, the mission, the terrain, the
-  /// own tank and, with others, the room. The bar on top says where one
+  /// instead of one long page: with whom and in which teams, the mission
+  /// with its terrain, the own tank and, with others, the room. The bar on top says where one
   /// is and jumps to any step; back from a round the host stands on the
   /// last one, where the start is.
   Widget _setup(BuildContext context, {required bool narrow}) {
@@ -1095,7 +1141,6 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
         final steps = [
           _SetupStep.company,
           _SetupStep.mission,
-          _SetupStep.terrain,
           _SetupStep.tank,
           if (social) _SetupStep.room,
         ];
@@ -1165,8 +1210,13 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
             const SizedBox(height: HzSpace.s16),
             switch (steps[at]) {
               _SetupStep.company => _companySection(),
-              _SetupStep.mission => _battleSection(context),
-              _SetupStep.terrain => _fieldSection(context),
+              // Who fights whom was the first step's; what is left of
+              // the mission is short enough to share a step with the
+              // ground.
+              _SetupStep.mission => _column([
+                _battleSection(context, party: false),
+                _fieldSection(context),
+              ]),
               _SetupStep.tank => _tankSection(context),
               _SetupStep.room => _roomSection(narrow: narrow),
             },
@@ -1201,8 +1251,8 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
     );
   }
 
-  /// The first step: alone or with others. Each of the three games goes
-  /// both ways, and a tap is the answer and the way on.
+  /// The first step: alone or with others, and who fights whom. Each of
+  /// the three games goes both ways.
   Widget _companySection() {
     final game = widget.game;
     final mode = game.mode.value;
@@ -1218,9 +1268,7 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
       if (battle) {
         game.setMode(alone ? GameMode.solo : GameMode.multi);
       }
-      game
-        ..duelNext.value = duel && mode == GameMode.defense
-        ..setupStep.value = 1;
+      game.duelNext.value = duel && mode == GameMode.defense;
     }
 
     return _Section(
@@ -1267,6 +1315,12 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
               selected: duel,
               onTap: () => pick(alone: true, duel: true),
             ),
+          // Who fights whom belongs to the same question: teams, their
+          // size and the own side, and CPU tanks to fill a room up.
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: _partyChoices(context, mode),
+          ),
         ],
       ),
     );
@@ -1522,14 +1576,12 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
 enum _SetupStep {
   company,
   mission,
-  terrain,
   tank,
   room;
 
   String get label => switch (this) {
     company => tr('Mit wem', 'With whom'),
     mission => tr('Einsatz', 'Mission'),
-    terrain => tr('Gelände', 'Terrain'),
     tank => tr('Panzer', 'Tank'),
     room => tr('Raum', 'Room'),
   };

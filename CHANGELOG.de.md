@@ -19,8 +19,11 @@ gepflegt.
   allein startet, und den drei Spielarten darunter; Räume, Bestenliste
   und Abzeichen öffnen sich von dort
 - Eine Runde wird Schritt für Schritt eingerichtet statt auf einer
-  langen Seite: mit wem (allein oder mit anderen, bei jeder Spielart),
-  Einsatz, Gelände, Panzer und, mit anderen, der Raum
+  langen Seite: mit wem (allein oder mit anderen, bei jeder Spielart)
+  und in welchen Teams, Einsatz und Gelände, Panzer und, mit anderen,
+  der Raum
+- Teams gibt es in drei Größen, 2, 3 oder 4 je Seite, im Gefecht und im
+  Fahnenraub; CPU-Panzer füllen beide Seiten darauf auf
 - Texte stehen in normaler Schreibweise statt in Großbuchstaben, in Menüs,
   HUD und Hinweisen
 - Die Einweisung erklärt drei Dinge mehr: das Sperrgebiet, das jede Runde

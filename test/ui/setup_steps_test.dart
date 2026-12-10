@@ -51,17 +51,40 @@ void main() {
     await tester.pump();
   }
 
-  testWidgets('the setup asks with whom first, and the answer leads on', (
+  testWidgets('the first step asks with whom and in which teams', (
     tester,
   ) async {
     final game = await show(tester, GameMode.solo);
     expect(find.text('Allein'), findsOneWidget);
-    expect(find.text('Mit anderen'), findsOneWidget);
     await tester.tap(find.text('Mit anderen'));
     await tester.pump();
     expect(game.mode.value, GameMode.multi);
-    expect(game.setupStep.value, 1);
+    // The answer stays on the step: the teams follow below it.
+    expect(game.setupStep.value, 0);
+    expect(find.text('Mit CPU auffüllen'), findsOneWidget);
+    await tester.ensureVisible(find.text('Teams'));
+    await tester.tap(find.text('Teams'));
+    await tester.pump();
+    // Among people only the room decides the size of the teams.
+    expect(find.text('Teamgröße'), findsNothing);
+    await tester.tap(find.text('Mit CPU auffüllen'));
+    await tester.pump();
+    await tester.ensureVisible(find.text('4 gegen 4'));
+    await tester.tap(find.text('4 gegen 4'));
+    await tester.pump();
+    expect(game.teamSize.value, 4);
+    expect(find.text('Deine Seite'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    debugDefaultTargetPlatformOverride = null;
+  });
+
+  testWidgets('mission and terrain share the second step', (tester) async {
+    await show(tester, GameMode.flag);
+    await next(tester);
     expect(find.text('Schwierigkeit'), findsOneWidget);
+    expect(find.text('Gefechtsplatz'), findsOneWidget);
+    // Who fights whom was asked before.
+    expect(find.text('Teamgröße'), findsNothing);
     await tester.pumpWidget(const SizedBox());
     debugDefaultTargetPlatformOverride = null;
   });
@@ -70,11 +93,9 @@ void main() {
     tester,
   ) async {
     final game = await show(tester, GameMode.defense);
-    await tester.tap(find.text('Allein'));
-    await tester.pump();
     await next(tester);
     await next(tester);
-    expect(game.setupStep.value, 3);
+    expect(game.setupStep.value, 2);
     expect(find.text('Starten'), findsOneWidget);
     expect(find.text('Raum'), findsNothing);
     expect(find.byType(RoomInvite), findsNothing);
@@ -82,7 +103,7 @@ void main() {
     await tester.ensureVisible(find.text('Zurück'));
     await tester.tap(find.text('Zurück'));
     await tester.pump();
-    expect(game.setupStep.value, 2);
+    expect(game.setupStep.value, 1);
     await tester.pumpWidget(const SizedBox());
     debugDefaultTargetPlatformOverride = null;
   });
