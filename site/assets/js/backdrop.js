@@ -59,13 +59,11 @@
   // The open stretches between what the page shows: left and right of the
   // name and the plate, above them and between them and the devices.
   function openGround() {
-    var nav = rect(document.querySelector('.hz-horizon'));
-    var head = rect(document.querySelector('.pz-head'));
+    var head = rect(document.querySelector('.pz-brand'));
     var plate = rect(document.querySelector('.pz-plate'));
     var devices = rect(document.querySelector('.pz-devices img'));
-    var top = nav && nav.top < height / 2 ? nav.bottom : 0;
+    var top = 0;
     var bottom = devices ? devices.top + devices.height * 0.25 : height;
-    if (nav && nav.top >= height / 2) bottom = Math.min(bottom, nav.top);
     var blocks = [head, plate].filter(Boolean);
     var left = Math.min.apply(null, blocks.map(function (b) { return b.left; }).concat(width));
     var right = Math.max.apply(null, blocks.map(function (b) { return b.right; }).concat(0));
@@ -224,7 +222,7 @@
   addEventListener('resize', later);
   // Fonts and the name's picture move the plate once they arrive.
   if (window.ResizeObserver) {
-    var watched = document.querySelector('.pz-front');
+    var watched = document.querySelector('.pz-stage');
     if (watched) new ResizeObserver(later).observe(watched);
   }
   if (quiet && quiet.addEventListener) quiet.addEventListener('change', start);

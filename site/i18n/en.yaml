@@ -98,16 +98,18 @@ open-costs: Costs
 open-costs-text: The game stays free. Voluntary packs in the apps pay for server, domain and hosting.
 playNote: In the browser, nothing to install
 mode-battle: Battle
-mode-battle-text: Last tank standing
+mode-battle-text: Last tank wins, against CPU or friends.
 mode-defense: Defense
-mode-defense-text: Hold the base against waves
+mode-defense-text: Hold the base against waves as a squad.
 mode-flag: Capture the flag
-mode-flag-text: Red against Blue
+mode-flag-text: "Red against Blue: take the other flag."
 mode-couch: Two on one screen
-mode-couch-text: On one screen, with gamepads
+mode-couch-text: One screen, a gamepad or phone in each hand.
 fairLine: Free · no sign-up · no ads, no tracking
-pictures: See pictures
-more: More about the game
 close: Close
 picturesTitle: Panzergefecht in pictures
 fairTitle: Played fair
+getAppNote: iPhone, iPad and Android, in beta
+about: About the game
+hint: Drive left, aim right, last tank wins.
+pictures: See pictures

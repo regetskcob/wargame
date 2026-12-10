@@ -98,16 +98,18 @@ open-costs: Kosten
 open-costs-text: Das Spiel bleibt kostenlos. Freiwillige Pakete in den Apps tragen Server, Domain und Hosting.
 playNote: Im Browser, ohne Installation
 mode-battle: Gefecht
-mode-battle-text: Der letzte Panzer gewinnt
+mode-battle-text: Der Letzte gewinnt, gegen CPU oder Freunde.
 mode-defense: Verteidigung
-mode-defense-text: Stützpunkt gegen Wellen halten
+mode-defense-text: Im Trupp den Stützpunkt gegen Wellen halten.
 mode-flag: Fahnenraub
-mode-flag-text: Rot gegen Blau
+mode-flag-text: "Rot gegen Blau: Holt die Fahne der anderen."
 mode-couch: Zu zweit
-mode-couch-text: An einem Bildschirm, mit Controller
+mode-couch-text: Ein Bildschirm, Controller oder Handy in der Hand.
 fairLine: Kostenlos · ohne Anmeldung · keine Werbung, kein Tracking
-pictures: Bilder ansehen
-more: Mehr über das Spiel
 close: Schließen
 picturesTitle: Panzergefecht in Bildern
 fairTitle: Fair gespielt
+getAppNote: iPhone, iPad und Android, in der Beta
+about: Über das Spiel
+hint: Links fahren, rechts zielen, der Letzte gewinnt.
+pictures: Bilder ansehen

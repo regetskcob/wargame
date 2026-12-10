@@ -21,6 +21,9 @@
   (dict "name" (i18n "licenses") "url" ("lizenzen/" | relURL))
   (dict "name" (i18n "changelog") "url" ("changelog/" | relLangURL))
   (dict "name" (i18n "support") "url" ("support/" | relLangURL)) -}}
+{{- /* The landing page is one screen without the horizon line or a foot,
+       like the start pages of the apps: its plate carries the links. */}}
+{{- $home := and .IsHome (not site.Params.maintenance) -}}
 <!doctype html>
 <html lang="{{ site.Language.Locale }}" data-product="panzergefecht" data-theme="dark">
 <head>
@@ -49,26 +52,21 @@
   {{- /* A page that stands in for a short while is not to be indexed. */}}
   {{- if site.Params.maintenance }}<meta name="robots" content="noindex">{{ end }}
 </head>
-<body class="hz{{ if and .IsHome (not site.Params.maintenance) }} pz-home{{ end }}">
+<body class="hz{{ if $home }} pz-home{{ end }}">
 <a class="pz-skip" href="#main">{{ i18n "skip" }}</a>
+{{- if not $home }}
 {{ partial "horizont/nav/horizon.html" (dict
     "product" "panzergefecht"
     "place" (cond .IsHome (partial "store.html" "name") (printf "%s / %s" (partial "store.html" "name") .Title))
     "marks" "auto"
     "lang" $lang
     "karte" (dict "home" "panzergefecht" "here" "panzergefecht" "url" "https://www.regetskcob.de/karte/")) }}
+{{- end }}
 <div class="hz-feld">
 <main id="main">
 {{- if site.Params.maintenance }}{{ partial "maintenance.html" . }}{{ else }}{{ block "main" . }}{{ end }}{{ end }}
 </main>
-{{- /* The landing page fits on one screen: its foot is the legal links in
-       one quiet line under the devices, and the closing lines of the store
-       description sit in its "More about the game" dialog (home.html). */}}
-{{- if and .IsHome (not site.Params.maintenance) }}
-<footer class="pz-foot t-caption">
-  {{- range $links }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}
-</footer>
-{{- else }}
+{{- if not $home }}
 {{ partial "horizont/feld/foot.html" (dict "links" $links "sender" (i18n "sender")) }}
 {{- /* The closing lines of the App Store description after the pledge and
        the disclaimer, then the copyright. */}}
@@ -80,6 +78,6 @@
 </div>
 {{ if ne .Kind "404" }}{{ partial "lang.html" $other }}{{ end }}
 {{ partial "launch.html" . }}
-{{ partial "horizont/nav/script.html" . }}
+{{ if not $home }}{{ partial "horizont/nav/script.html" . }}{{ end }}
 </body>
 </html>

@@ -414,18 +414,24 @@ without scrolling down to the next part:
   reduced motion. The vehicles and the name in Playfair come from the
   game's own code: `tool/site/backdrop_sprites.sh` draws them into
   `site/assets/backdrop/` (run it again after a vehicle's look changes);
-- the name, the store subtitle and promotional text, and one plate with
-  "Jetzt spielen" as the one yellow button and the ways to play under it;
-- every device on one table at the foot (`devices.png` and
-  `devices-narrow.png` in `site/assets/header/<lang>/`, transparent,
-  drawn by `tool/store/landing.py` from the raw shots of
-  `tool/release.sh shots`); a press opens the store screenshots in
-  Horizont's lightbox, in the order of a round: start page, vehicle,
-  battle, defense, then Mac, iPad and watch;
+- the name and the store subtitle over the world, and under them one
+  plate like Bahnbaron's: "Jetzt spielen" as the one yellow button beside
+  "App laden", the four ways to play (`mode-*` in `site/i18n/`), the
+  pledge in one line and a row of symbols for "Über das Spiel", support,
+  privacy, legal notice and the other language. There is no nav, no foot
+  and no sender line; a mono hint line sits under the plate;
+- every device on one table, pinned to the bottom edge at about a third
+  of the window (`devices.png` and `devices-narrow.png` in
+  `site/assets/header/<lang>/`, transparent, drawn by
+  `tool/store/landing.py` from the raw shots of `tool/release.sh shots`);
+  a press opens the store screenshots in Horizont's lightbox, in the order
+  of a round: start page, vehicle, battle, defense, then Mac, iPad and
+  watch. Name and plate take the room above it and give way first: the
+  sentences of the ways to play go below 840 px of height, the subtitle
+  and hint on low windows, the ways to play last;
 - the apps' betas and stores ("App laden") and every device, the pledge
-  and the store description's closing lines ("Mehr über das Spiel") in
-  two dialogs;
-- the legal links in one line under the devices.
+  and the store description's closing lines ("Über das Spiel") in two
+  dialogs.
 
 Retake the devices with only the scenes the picture needs:
 
@@ -456,30 +462,25 @@ its CHANGELOG, then:
 cd site && hugo mod get github.com/regetskcob/horizont@vX.Y.Z
 ```
 
-and check the page in both languages, at 375 × 667 and 375 × 812 (it
-must not scroll there) and on a wide screen.
+and check the page in both languages, from 360 × 640 to a wide screen
+(it must never scroll, and the devices must touch the bottom edge).
 
 **Texts and pictures come from the App Store listing.** Name, subtitle,
 promotional text and description come from `store/ios/metadata/<lang>/`,
 the shots from `store/ios/screenshots/`, `mac/`, `tv/` and `watch/`
 (mounts in `site/hugo.toml`). The store images carry a caption and a drawn
-device, so `site/layouts/_partials/shot.html` cuts the bare screen out of
-them (the rectangles in `site/data/screens.yaml` follow
-`tool/store/compose.py`; measure again if its layout changes) and sets it
-in Horizont's device frame, resized to WebP at build time. The description
-is parsed, so its layout matters:
-
-1. an opening paragraph, the text of `02 — Modi`;
-2. sections whose first line is a heading in capitals; only the first is
-   used, its `• Name: text` lines are the ways to play, and the page shows
-   each one's first sentence as a fact;
-3. loose paragraphs: the pledge and the disclaimer make `05 — Fair`, the
-   rest goes under the foot.
+device, so `site/layouts/_partials/shot-image.html` cuts the bare screen out
+of them for the lightbox (the rectangles in `site/data/screens.yaml`
+follow `tool/store/compose.py`; measure again if its layout changes),
+resized to WebP at build time. Of the description, the page uses only
+the loose paragraphs after its sections (`site/layouts/_partials/notes.html`):
+they close the "Über das Spiel" dialog. The ways to play are the page's
+own short lines, so that each fits one row of the plate.
 
 Only the page's own words live in `site/i18n/`, among them the devices
 section, since the store description is the iOS app's; `platformsNote`
 says what is out today and is the place to update when a platform ships.
-`04 — Beta` lists the ways into the apps in the order they have to be
+The "App laden" dialog lists the ways into the apps in the order they have to be
 taken: the store pages once `[params.stores]` in `site/hugo.toml` has
 them, then TestFlight, then for Android the tester group before the closed
 test on Google Play. German sits at the root, English under `en/`; a first
