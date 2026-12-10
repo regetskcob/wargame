@@ -22,9 +22,6 @@ gepflegt.
   langen Seite: mit wem (allein oder mit anderen, bei jeder Spielart)
   und in welchen Teams, Einsatz und Gelände, Panzer und, mit anderen,
   der Raum
-- Am Handy ist das Bau-Menü der Verteidigung eine Liste mit Namen: wofür
-  ein Geschütz ist, was es kostet und warum es noch nicht geht, unter
-  Knöpfen mit den Worten Bauen und Panzer statt zweier Symbole
 - Teams gibt es in drei Größen, 2, 3 oder 4 je Seite, im Gefecht und im
   Fahnenraub; CPU-Panzer füllen beide Seiten darauf auf
 - Texte stehen in normaler Schreibweise statt in Großbuchstaben, in Menüs,

@@ -18,9 +18,6 @@ step, point for point.
 - Setting a round up goes step by step instead of on one long page: with
   whom (alone or with others, for every game) and in which teams,
   mission and terrain, tank and, with others, the room
-- On phones the build menu of the defense is a list with names: what a
-  gun is for, what it costs and why it cannot be built yet, under
-  buttons that say Build and Tank instead of two symbols
 - Teams come in three sizes, 2, 3 or 4 a side, in the battle and in
   capture the flag; CPU tanks fill both sides up to it
 - Texts are written in normal case instead of capitals throughout menus,

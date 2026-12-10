@@ -84,7 +84,7 @@ void main() {
       ),
     );
     // The fullest state: the guns to build folded out.
-    final towers = find.text('Bauen');
+    final towers = find.byIcon(HorizontSymbols.construction);
     await tester.tap(towers);
     await tester.pump();
 
@@ -127,13 +127,11 @@ void main() {
     await tester.pump();
 
     final flak = find.ancestor(
-      of: find.text(TowerKind.flak.label),
-      matching: find.byType(InkWell),
+      of: find.textContaining(TowerKind.flak.label),
+      matching: find.byType(OutlinedButton),
     );
     expect(flak, findsOneWidget);
-    expect(tester.widget<InkWell>(flak).onTap, isNull);
-    // What cannot be built says why.
-    expect(find.text('Zu wenig Münzen'), findsWidgets);
+    expect(tester.widget<OutlinedButton>(flak).onPressed, isNull);
     expect(
       find.ancestor(
         of: find.textContaining(TowerKind.flak.label),

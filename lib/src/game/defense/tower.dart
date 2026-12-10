@@ -195,17 +195,6 @@ enum TowerKind {
       } *
       (1 + 0.3 * (level - 1));
 
-  /// What the gun is for, in two or three words: the line under its name
-  /// in the build list of a phone, where [hint] is too long.
-  String get use => switch (this) {
-    TowerKind.cannon => tr('Gegen Panzer', 'Against tanks'),
-    TowerKind.flak => tr('Gegen Luftziele', 'Against aircraft'),
-    TowerKind.mortar => tr('Flächenfeuer', 'Area fire'),
-    TowerKind.howitzer => tr('Fläche, weit', 'Area, long range'),
-    TowerKind.trench => tr('Gegen Infanterie', 'Against infantry'),
-    TowerKind.rockets => tr('Panzer und Luft', 'Tanks and aircraft'),
-  };
-
   String get hint => switch (this) {
     TowerKind.cannon => tr('gegen Panzer', 'against tanks'),
     TowerKind.flak => tr('gegen Luftziele', 'against air targets'),
