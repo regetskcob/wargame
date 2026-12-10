@@ -130,6 +130,18 @@ void main() {
     expect(s.message.value, isNull);
   });
 
+  test(
+    'a buy after a quiet launch with nothing to restore still thanks',
+    () async {
+      store.name = 'play';
+      final s = shop();
+      await s.start();
+      await s.buy(Product.commander);
+      await deliver(_purchase());
+      expect(s.message.value, contains('Danke'));
+    },
+  );
+
   test('the App Store is not asked at launch', () async {
     final s = shop();
     await s.start();

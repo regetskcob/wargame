@@ -81,10 +81,6 @@ class Shop {
   final OwnedStore _owned;
   StreamSubscription<List<StorePurchase>>? _updates;
 
-  /// While the shop asks the store on its own, so a found purchase counts
-  /// without a line under the buttons.
-  var _quiet = false;
-
   /// Whether this device can buy at all. The section stays away otherwise.
   final open = ValueNotifier<bool>(false);
   final offers = ValueNotifier<List<Offer>>(const []);
@@ -94,6 +90,10 @@ class Shop {
   /// What the last purchase or restore came to, for a line under the
   /// buttons.
   final message = ValueNotifier<String?>(null);
+
+  /// Whether the player asked to restore. The store reports the restored
+  /// purchases after `restore()` has returned, so `busy` cannot tell.
+  var _restoreAsked = false;
 
   bool owns(Product product) => owned.value.contains(product);
 
@@ -111,11 +111,10 @@ class Shop {
     // after three days. Apple sends open purchases at launch on its own,
     // and asking there could prompt for the Apple ID.
     if (owned.value.isEmpty && gateway.store == 'play') {
-      _quiet = true;
       try {
         await gateway.restore();
       } on Object {
-        _quiet = false;
+        // Asked again with the next start or "Restore purchases".
       }
     }
   }
@@ -142,6 +141,7 @@ class Shop {
     }
     busy.value = true;
     message.value = null;
+    _restoreAsked = true;
     try {
       await gateway.restore();
     } on Object {
@@ -168,14 +168,15 @@ class Shop {
       }
       owned.value = {...owned.value, purchase.product};
       await _owned.save(owned.value);
-      if (!_quiet) {
+      // A restore nobody asked for (Play at launch) counts without a line
+      // under the buttons.
+      if (!purchase.restored || _restoreAsked) {
         message.value = purchase.restored
             ? tr('Käufe wiederhergestellt.', 'Purchases restored.')
             : tr('Danke für deine Unterstützung!', 'Thanks for your support!');
       }
       await gateway.finish(purchase);
     }
-    _quiet = false;
     busy.value = false;
   }
 
