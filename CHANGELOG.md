@@ -7,6 +7,12 @@ store texts for a release live in `store/ios/metadata/*/release_notes.txt`.
 The German version is [`CHANGELOG.de.md`](CHANGELOG.de.md); keep both in
 step, point for point.
 
+## 1.10.0 (26) – 2026-12-10
+
+- The legal notice names Kalkar IT Solutions as operator and shows the
+  VAT identification number
+- Everything from build 25 below
+
 ## 1.10.0 (25) – 2026-12-10
 
 - A new app icon in the look of Bahnbaron: the Keiler of the game on a dirt

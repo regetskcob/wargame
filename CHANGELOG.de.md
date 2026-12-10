@@ -8,6 +8,12 @@ von `main`. Die Store-Texte eines Release liegen in
 Fassung von [`CHANGELOG.md`](CHANGELOG.md) und wird mit ihr zusammen
 gepflegt.
 
+## 1.10.0 (26) – 2026-12-10
+
+- Das Impressum nennt Kalkar IT Solutions als Betreiber und zeigt die
+  Umsatzsteuer-Identifikationsnummer
+- Alles aus Build 25 darunter
+
 ## 1.10.0 (25) – 2026-12-10
 
 - Neues App-Icon im Stil von Bahnbaron: der Keiler aus dem Spiel auf einem
