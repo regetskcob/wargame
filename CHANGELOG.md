@@ -9,6 +9,9 @@ step, point for point.
 
 ## 1.10.0 (25) – 2026-12-10
 
+- A new app icon in the look of Bahnbaron: the Keiler of the game on a dirt
+  road in front of the dark night field, also on the Apple TV top shelf, in
+  Messages and on the launch screen.
 - Menus and HUD follow Spielwerk, the look the games of Kalkar IT share:
   rounder floating plates, and the same settings
   sheet (sound, language, introduction) and pairing card as in Bahnbaron

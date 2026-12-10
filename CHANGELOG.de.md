@@ -10,6 +10,9 @@ gepflegt.
 
 ## 1.10.0 (25) – 2026-12-10
 
+- Neues App-Icon im Stil von Bahnbaron: der Keiler aus dem Spiel auf einem
+  Feldweg vor dunklem Nachtfeld, auch im Top-Shelf des Apple TV, in
+  Nachrichten und auf dem Startbildschirm.
 - Menüs und HUD folgen Spielwerk, dem gemeinsamen Aussehen der Spiele von
   Kalkar IT: rundere, schwebende Platten, dazu
   dieselben Einstellungen (Ton, Sprache, Einführung) und dieselbe
