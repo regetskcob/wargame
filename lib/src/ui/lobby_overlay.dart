@@ -1289,8 +1289,8 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
                       : RoomSlots.allTaken
                       ? tr('Alle Räume belegt', 'All rooms taken')
                       : tr(
-                          'Raum eröffnen und per Link oder Code einladen',
-                          'Open a room and invite by link or code',
+                          'Raum eröffnen und einladen',
+                          'Open a room and invite',
                         ),
                   selected: !alone && !duel,
                   onTap: reachable ? () => pick(alone: false) : null,
@@ -1618,6 +1618,13 @@ class _CompanyTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final compact = MediaQuery.sizeOf(context).width < 600;
+    final sign = Icon(
+      icon,
+      size: compact ? 28 : 40,
+      color: selected ? GameColors.accentText : GameColors.text,
+    );
+    final hint = GameType.callout.copyWith(color: GameColors.textMuted);
     return Opacity(
       opacity: onTap == null ? 0.45 : 1,
       child: Semantics(
@@ -1633,38 +1640,47 @@ class _CompanyTile extends StatelessWidget {
           child: InkWell(
             onTap: onTap,
             child: Padding(
-              // A phone stacks the tiles: lower ones leave the way on in
-              // sight below the teams.
               padding: EdgeInsets.symmetric(
                 horizontal: HzSpace.s16,
-                vertical: MediaQuery.sizeOf(context).width < 600
-                    ? HzSpace.s12
-                    : HzSpace.s24,
+                vertical: compact ? HzSpace.s12 : HzSpace.s24,
               ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    icon,
-                    size: MediaQuery.sizeOf(context).width < 600 ? 32 : 40,
-                    color: selected ? GameColors.accentText : GameColors.text,
-                  ),
-                  const SizedBox(height: HzSpace.s12),
-                  Text(
-                    title,
-                    textAlign: TextAlign.center,
-                    style: GameType.title,
-                  ),
-                  const SizedBox(height: HzSpace.s4),
-                  Text(
-                    subtitle,
-                    textAlign: TextAlign.center,
-                    style: GameType.callout.copyWith(
-                      color: GameColors.textMuted,
+              // A phone stacks the tiles: there each is a flat row, sign
+              // beside the words, so the teams and the way on stay in
+              // sight below them.
+              child: compact
+                  ? Row(
+                      children: [
+                        sign,
+                        const SizedBox(width: HzSpace.s16),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(title, style: GameType.title),
+                              Text(subtitle, style: hint),
+                            ],
+                          ),
+                        ),
+                      ],
+                    )
+                  : Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        sign,
+                        const SizedBox(height: HzSpace.s12),
+                        Text(
+                          title,
+                          textAlign: TextAlign.center,
+                          style: GameType.title,
+                        ),
+                        const SizedBox(height: HzSpace.s4),
+                        Text(
+                          subtitle,
+                          textAlign: TextAlign.center,
+                          style: hint,
+                        ),
+                      ],
                     ),
-                  ),
-                ],
-              ),
             ),
           ),
         ),
