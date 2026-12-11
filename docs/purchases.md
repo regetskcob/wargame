@@ -102,11 +102,14 @@ account page --buy--> App Store / Google Play --purchase--> Shop
                           Shop.owned -> TankGame.owns(product) gates each perk
 ```
 
-- **The switch:** `Env.purchases` (`--dart-define=PURCHASES=true`,
-  [`env.dart`](../lib/src/app/env.dart)). Without it `TankGame.shop` is null,
-  the account page shows nothing and the plugin is never called. Every perk
-  asks `TankGame.owns`, which is false while `shop` is null, so a build
-  without `PURCHASES` shows none of them, not even as locked.
+- **The switch:** `PURCHASES`, the same in every Kalkar IT app
+  (tool/werkbank/STANDARD.md, "In-app purchases"; [`env.dart`](../lib/src/app/env.dart)).
+  `true` sells: every store build sets it (`tool/release_env.sh`), TestFlight
+  and Play licence testers buy in the sandbox for free. `false`
+  (`PURCHASES=false tool/release.sh …`) sells nothing and `TankGame.owns` is
+  true for every perk. Without the define (debug, tests, web, forks)
+  `TankGame.shop` is null, the account page shows nothing, the plugin is
+  never called and `owns` is false, so such a build shows no perk at all.
 - **Where one can buy:** iPhone, iPad and Mac (StoreKit 2) and Android (Play
   Billing), through the official `in_app_purchase` plugin. The web, the
   watch and the TV get no shop at all; the plugin has no implementation
@@ -160,15 +163,12 @@ These are maintainer steps for the hosted game.
 
 ### Server and builds
 
-1. Make a TestFlight build with `PURCHASES=true`, buy with a sandbox tester,
-   delete and reinstall the app and restore; the same on Android with a
-   licence tester.
-2. In one change, switch `PURCHASES` on in `tool/archive_ios.sh`,
-   `tool/archive_apple.sh`, `tool/release_android.sh` and the web build in
-   the `pages` workflow (or web owners get no perks), and set
-   `purchasesOffered` in `legal_text.dart`. That way the web pages and the
-   apps carry the purchase texts from the first build that sells. Add
-   "In-app purchases" to the store texts and the changelog.
+1. TestFlight build (purchases are on in every store build): buy with a
+   sandbox tester, delete and reinstall the app and restore; the same on
+   Android with a licence tester.
+2. Done in 1.10.2 (28): `PURCHASES` is on in `tool/release_env.sh` and
+   `purchasesOffered` is set in `legal_text.dart`, so the web pages and the
+   apps carry the purchase texts from the first build that sells.
 
 ### Open before going live
 

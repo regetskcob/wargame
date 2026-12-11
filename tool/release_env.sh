@@ -17,8 +17,9 @@
 
 # The loop variable has a name of its own: the scripts sourcing this file
 # keep the version in $name, and the loop once left it at PURCHASES.
-# Purchases are on in every store build (TestFlight and Play license testers buy
-# in the sandbox, free of charge); PURCHASES=false builds one without the shop.
+# Purchases (tool/werkbank/STANDARD.md, "In-app purchases"): every store build
+# sells (TestFlight and Play licence testers buy in the sandbox, free of
+# charge); PURCHASES=false builds one that sells nothing and gives every perk.
 release_defines=(--dart-define=ACCOUNTS=true "--dart-define=PURCHASES=${PURCHASES:-true}")
 for release_define in SUPABASE_URL SUPABASE_KEY WEB_URL MAX_PILOTS REALTIME_BUDGET; do
   if [ -n "${!release_define:-}" ]; then

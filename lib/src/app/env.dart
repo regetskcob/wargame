@@ -68,10 +68,19 @@ class Env {
   /// Build with `--dart-define=ACCOUNTS=true` to switch it on.
   static const accounts = bool.fromEnvironment('ACCOUNTS');
 
-  /// In-app purchases: the commander pack on the account page
-  /// (docs/purchases.md). The store builds set `--dart-define=PURCHASES=true`
-  /// (tool/release_env.sh); debug, web and forks stay without the shop.
-  static const purchases = bool.fromEnvironment('PURCHASES');
+  /// In-app purchases, the switch every Kalkar IT app shares
+  /// (tool/werkbank/STANDARD.md, "In-app purchases"): `PURCHASES=true` sells
+  /// the commander pack (the store builds, tool/release_env.sh),
+  /// `PURCHASES=false` sells nothing and gives every perk to everyone, and
+  /// without the define (debug, tests, web, forks) there is neither a shop nor
+  /// a perk. See docs/purchases.md.
+  static const _purchases = String.fromEnvironment('PURCHASES');
+
+  /// Whether this build sells (`PURCHASES=true`).
+  static const purchases = _purchases == 'true';
+
+  /// Whether this build gives everything for free (`PURCHASES=false`).
+  static const allFree = _purchases == 'false';
 
   /// Pilots a room holds, and the Realtime messages a second all rooms and
   /// phone controllers of the project may use together. Both follow the
