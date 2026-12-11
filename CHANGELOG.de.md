@@ -8,6 +8,15 @@ von `main`. Die Store-Texte eines Release liegen in
 Fassung von [`CHANGELOG.md`](CHANGELOG.md) und wird mit ihr zusammen
 gepflegt.
 
+## 1.10.2 (28) – 2026-12-11
+
+- Das Kommandeur-Paket ist käuflich: ein Paket mit allen sechs Vorteilen.
+  Ein Kauf gilt auf der Plattform, auf der er gemacht wurde, ohne Prüfung
+  auf dem Server und ohne Bindung ans Spielkonto; auch Gäste können kaufen,
+  und „Käufe wiederherstellen“ holt das Paket auf ein anderes Gerät
+  derselben Plattform
+- Das Copyright unter macOS nennt Kalkar IT Solutions
+
 ## 1.10.1 (27) – 2026-12-11
 
 - Spielen in der Nähe ist sicherer: Eine Einladung beweist den Code, statt

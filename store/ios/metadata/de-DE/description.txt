@@ -33,6 +33,6 @@ Dazu ein Widget, das zeigt, wer gerade online ist.
 
 Keine Werbung, kein Tracking.
 
-Panzergefecht ist ein privates, nicht kommerzielles Spiel und steht in keiner Verbindung zu Streitkräften oder Fahrzeugherstellern.
+Panzergefecht ist kostenlos spielbar, ohne Werbung und ohne Tracking. Ein freiwilliges Paket trägt Server, Domain und Hosting und bringt keinen Vorteil im Gefecht: das Kommandeur-Paket mit eigenen Tarnungen und Feldzeichen, Startwetter für den Raum, Einsatzarchiv und Einsatzakte. Es braucht kein Konto. Panzergefecht steht in keiner Verbindung zu Streitkräften oder Fahrzeugherstellern.
 
 Alle Rechte vorbehalten. Lizenzen und verwendete Open-Source-Komponenten: https://panzergefecht.de/lizenzen/

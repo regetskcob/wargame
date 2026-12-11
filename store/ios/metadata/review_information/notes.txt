@@ -4,7 +4,7 @@ Das freiwillige Konto mit E-Mail-Adresse wird über den Code aus der Anmeldemail
 
 Mehrspieler läuft über Supabase Realtime. Mit nur einem Gerät füllt die Option „Mit CPU auffüllen“ das Feld mit CPU-Panzern.
 
-Das Spiel ist privat und nicht kommerziell, ohne Werbung, ohne Käufe und ohne Tracking. Es steht in keiner Verbindung zu Streitkräften oder Fahrzeugherstellern.
+Das Spiel ist kostenlos spielbar, ohne Werbung und ohne Tracking. Ein In-App-Kauf (Nicht-Verbrauchsartikel „Kommandeur“, de.regetskcob.wargame.commander) liegt auf der Kontoseite und schaltet sechs kosmetische Vorteile frei; er braucht kein Konto, „Käufe wiederherstellen“ steht daneben. Es steht in keiner Verbindung zu Streitkräften oder Fahrzeugherstellern.
 
 Lizenzen: Spiel und Quelltext gehören Daniel Bocksteger, alle Rechte vorbehalten; der öffentliche Quelltext auf GitHub ist keine Open-Source-Lizenz. Verwendete Open-Source-Komponenten (Flutter, Flame, Supabase u. a., BSD/MIT/Apache 2.0) und die Schriften Horizont Sans, Horizont Mono und Literata (SIL Open Font License) sind mit ihren Lizenztexten in der App unter „Lizenzen“ am unteren Rand des Startbildschirms aufgeführt und unter https://panzergefecht.de/lizenzen/. Die Klänge erzeugt ein eigenes Skript, Icon und Grafiken sind selbst gezeichnet.
 
@@ -14,6 +14,6 @@ The optional account with an e-mail address is confirmed with the code from the 
 
 Multiplayer runs on Supabase Realtime. With only one device, the option "Fill with CPU" fills the field with CPU tanks.
 
-The game is private and non-commercial, with no ads, no purchases and no tracking. It has no connection to any armed forces or vehicle manufacturer.
+The game is free to play, with no ads and no tracking. One in-app purchase (non-consumable "Commander", de.regetskcob.wargame.commander) sits on the account page and unlocks six cosmetic perks; it needs no account, and "Restore purchases" sits next to it. It has no connection to any armed forces or vehicle manufacturer.
 
 Licences: the game and its source code belong to Daniel Bocksteger, all rights reserved; the public source code on GitHub is not an open source licence. The open source components used (Flutter, Flame, Supabase and others, BSD/MIT/Apache 2.0) and the fonts Horizont Sans, Horizont Mono and Literata (SIL Open Font License) are listed with their licence texts in the app under "Licences" at the bottom of the start screen and at https://panzergefecht.de/lizenzen/. The sounds come from our own script, the icon and graphics are our own drawings.

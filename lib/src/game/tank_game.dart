@@ -174,9 +174,9 @@ class TankGame extends FlameGame
   /// this build (docs/purchases.md).
   late final Shop? shop = _givenShop ?? openShop();
 
-  /// Whether the signed in account owns [product]; never while purchases
-  /// are off, so a build without them shows none of this.
-  bool owns(Product product) => shop?.owns(product) ?? false;
+  /// Whether this device owns [product]: always in a build that gives
+  /// everything for free (`PURCHASES=false`), never in one without a shop.
+  bool owns(Product product) => Env.allFree || (shop?.owns(product) ?? false);
 
   /// The commander's archive on this device, null where there is no file
   /// system to keep it in: the web and the watch.

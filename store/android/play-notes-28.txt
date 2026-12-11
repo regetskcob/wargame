@@ -1,0 +1,6 @@
+<de-DE>
+Neu: das Kommandeur-Paket mit allen sechs Vorteilen, auch für Gäste ohne Konto. Neues Aussehen mit ruhigeren, runderen Menüs. Die Einweisung erklärt auch Sperrgebiet, Fahnenraub und das gemeinsame Spielen. Spielen in der Nähe ist sicherer.
+</de-DE>
+<en-US>
+New: the Commander pack with all six perks, for guests without an account too. A new look with calmer, rounder menus. The briefing also explains the restricted zone, capture the flag and playing together. Playing close by is safer.
+</en-US>

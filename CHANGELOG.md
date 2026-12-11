@@ -7,6 +7,14 @@ store texts for a release live in `store/ios/metadata/*/release_notes.txt`.
 The German version is [`CHANGELOG.de.md`](CHANGELOG.de.md); keep both in
 step, point for point.
 
+## 1.10.2 (28) – 2026-12-11
+
+- The Commander pack can be bought: one pack with all six perks. A
+  purchase counts on the platform it was made on, without a server check or
+  a link to the game account; guests can buy too, and "Restore purchases"
+  brings the pack back on another device of the same platform
+- The macOS copyright names Kalkar IT Solutions
+
 ## 1.10.1 (27) – 2026-12-11
 
 - Playing close by is safer: an invitation proves the code instead of

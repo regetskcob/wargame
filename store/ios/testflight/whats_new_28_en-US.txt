@@ -1,0 +1,5 @@
+Please buy: The account page now offers the Commander pack. In TestFlight the purchase is free (sandbox). Buy it once, play a round with the perks and try "Restore purchases" on a second device, also as a guest without an account.
+
+Please play: a round of capture the flag and, with two Apple devices in the same room, a "Nearby" room.
+
+Devices on build 25 or 26 do not find builds 27 and 28 close by, so please update every device.

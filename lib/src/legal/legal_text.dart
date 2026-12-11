@@ -24,12 +24,12 @@ const _mail = 'info@panzergefecht.de';
 /// set, so filling it in is the whole change on launch day.
 const vatId = 'DE466825530';
 
-/// Whether the apps sell anything (docs/purchases.md). Off until the first
-/// build with `PURCHASES=true` goes out: it adds the purchase paragraphs to
+/// Whether the apps sell anything (docs/purchases.md). On since 1.10.2 (28),
+/// the first store build with `PURCHASES=true`: it adds the purchase paragraphs to
 /// the privacy notice and the licence terms and drops "non-commercial" from
 /// the Impressum. The texts never depend on the build, so the web pages say
 /// the same as every app.
-const purchasesOffered = false;
+const purchasesOffered = true;
 
 /// Whether the source code is under the MIT licence
 /// (docs/open-source/README.md). Off until every author agreed; it changes
