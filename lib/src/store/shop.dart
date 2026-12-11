@@ -14,13 +14,11 @@ class Offer {
   final String price;
 }
 
-/// A purchase the store reports, new or restored, still to be checked by
-/// the server.
+/// A purchase the store reports, new or restored.
 class StorePurchase {
   const StorePurchase({
     required this.product,
     required this.transactionId,
-    required this.proof,
     this.restored = false,
     this.pending = false,
     this.failed = false,
@@ -31,9 +29,6 @@ class StorePurchase {
   final Product product;
   final String transactionId;
 
-  /// What the server shows the store: the signed transaction on Apple's
-  /// side, the purchase token on Google's.
-  final String proof;
   final bool restored;
 
   /// Waiting for a parent's approval or a payment to clear.
@@ -50,7 +45,7 @@ class StorePurchase {
 /// Apple's or Google's store, behind one face so the shop can be tested
 /// without either.
 abstract interface class StoreGateway {
-  /// `app_store` or `play`, as the database writes it.
+  /// `app_store` or `play`.
   String get store;
   Future<bool> available();
   Future<List<Offer>> offers(Set<Product> products);
@@ -62,39 +57,28 @@ abstract interface class StoreGateway {
   Future<void> finish(StorePurchase purchase);
 }
 
-/// The server's side: the edge function verify-purchase asks Apple or
-/// Google whether a purchase is real and only then enters it, and the
-/// table `entitlements` says what the signed in account owns.
-abstract interface class PurchaseServer {
-  /// Whether the server accepted [purchase] for the signed in account.
-  Future<bool> verify(String store, StorePurchase purchase);
-
-  /// What the signed in account owns; empty when it cannot be read.
-  Future<Set<Product>> owned();
+/// Where this device remembers what was bought here. A purchase counts
+/// only on the platform it was made on: the store of that platform is the
+/// proof, there is no account or server behind it (docs/purchases.md).
+abstract interface class OwnedStore {
+  /// What was bought on this device; empty when it cannot be read.
+  Future<Set<Product>> load();
+  Future<void> save(Set<Product> owned);
 }
 
 /// The shop on the account page. Off unless the build has `PURCHASES=true`
-/// and the platform has a store (docs/purchases.md); purchases need an
-/// account, never a guest, so a purchase is never lost with a device and
-/// counts wherever the account signs in, the web, the watch and the TV
-/// included.
+/// and the platform has a store (docs/purchases.md). A purchase belongs to
+/// the store account of the platform, not to the game's account: guests
+/// buy too, and "Restore purchases" brings it back on another device of
+/// the same platform.
 class Shop {
-  Shop({
-    required this._gateway,
-    required this._server,
-    required this._signedIn,
-  });
+  Shop({required this._gateway, required this._owned});
 
-  /// A shop that sells nothing, for builds and platforms without one. It
-  /// still knows what the account owns.
-  Shop.closed({
-    required PurchaseServer server,
-    required bool Function() signedIn,
-  }) : this(gateway: null, server: server, signedIn: signedIn);
+  /// A shop that sells nothing, for tests. It still knows what was bought.
+  Shop.closed({required OwnedStore owned}) : this(gateway: null, owned: owned);
 
   final StoreGateway? _gateway;
-  final PurchaseServer _server;
-  final bool Function() _signedIn;
+  final OwnedStore _owned;
   StreamSubscription<List<StorePurchase>>? _updates;
 
   /// Whether this device can buy at all. The section stays away otherwise.
@@ -107,10 +91,14 @@ class Shop {
   /// buttons.
   final message = ValueNotifier<String?>(null);
 
+  /// Whether the player asked to restore. The store reports the restored
+  /// purchases after `restore()` has returned, so `busy` cannot tell.
+  var _restoreAsked = false;
+
   bool owns(Product product) => owned.value.contains(product);
 
   Future<void> start() async {
-    await refresh();
+    owned.value = await _owned.load();
     final gateway = _gateway;
     if (gateway == null || !await gateway.available()) {
       return;
@@ -118,20 +106,22 @@ class Shop {
     _updates = gateway.purchases.listen(_handle);
     offers.value = await gateway.offers(Product.values.toSet());
     open.value = offers.value.isNotEmpty;
-  }
-
-  /// Reads what the account owns, after signing in or out.
-  Future<void> refresh() async {
-    owned.value = _signedIn() ? await _server.owned() : const {};
+    // Google Play does not report earlier purchases by itself: ask once
+    // quietly, or a paid purchase stays unacknowledged and is refunded
+    // after three days. Apple sends open purchases at launch on its own,
+    // and asking there could prompt for the Apple ID.
+    if (owned.value.isEmpty && gateway.store == 'play') {
+      try {
+        await gateway.restore();
+      } on Object {
+        // Asked again with the next start or "Restore purchases".
+      }
+    }
   }
 
   Future<void> buy(Product product) async {
     final gateway = _gateway;
     if (gateway == null || busy.value) {
-      return;
-    }
-    if (!_signedIn()) {
-      message.value = _signInFirst;
       return;
     }
     busy.value = true;
@@ -149,12 +139,9 @@ class Shop {
     if (gateway == null || busy.value) {
       return;
     }
-    if (!_signedIn()) {
-      message.value = _signInFirst;
-      return;
-    }
     busy.value = true;
     message.value = null;
+    _restoreAsked = true;
     try {
       await gateway.restore();
     } on Object {
@@ -179,28 +166,16 @@ class Shop {
         await gateway.finish(purchase);
         continue;
       }
-      // A guest's purchase stays open in the store and is checked once an
-      // account signs in and restores.
-      if (!_signedIn()) {
-        message.value = _signInFirst;
-        continue;
-      }
-      if (await _server.verify(gateway.store, purchase)) {
-        owned.value = {...owned.value, purchase.product};
+      owned.value = {...owned.value, purchase.product};
+      await _owned.save(owned.value);
+      // A restore nobody asked for (Play at launch) counts without a line
+      // under the buttons.
+      if (!purchase.restored || _restoreAsked) {
         message.value = purchase.restored
             ? tr('Käufe wiederhergestellt.', 'Purchases restored.')
             : tr('Danke für deine Unterstützung!', 'Thanks for your support!');
-        await gateway.finish(purchase);
-      } else {
-        // Left open, so the store reports it again and the next try can
-        // still count it.
-        message.value = tr(
-          'Der Kauf ließ sich nicht prüfen. Später über „Käufe '
-              'wiederherstellen“ erneut versuchen.',
-          'The purchase could not be checked. Try again later with '
-              '"Restore purchases".',
-        );
       }
+      await gateway.finish(purchase);
     }
     busy.value = false;
   }
@@ -208,11 +183,6 @@ class Shop {
   void dispose() {
     unawaited(_updates?.cancel());
   }
-
-  static String get _signInFirst => tr(
-    'Käufe gibt es nur mit Konto. Melde dich zuerst an.',
-    'Purchases need an account. Sign in first.',
-  );
 
   static String get _failed =>
       tr('Der Kauf hat nicht geklappt.', 'The purchase did not go through.');

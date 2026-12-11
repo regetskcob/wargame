@@ -313,15 +313,9 @@ class _AccountPageState extends State<AccountPage> {
           valueListenable: shop.open,
           builder: (context, open, _) => !open
               ? const SizedBox.shrink()
-              : ValueListenableBuilder(
-                  valueListenable: accounts.user,
-                  builder: (context, _, _) => Padding(
-                    padding: const EdgeInsets.only(top: 24),
-                    child: SupporterSection(
-                      shop: shop,
-                      guest: accounts.isGuest,
-                    ),
-                  ),
+              : Padding(
+                  padding: const EdgeInsets.only(top: 24),
+                  child: SupporterSection(shop: shop),
                 ),
         ),
       // Last on the page, below everything one comes here for, so it is

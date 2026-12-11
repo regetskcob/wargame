@@ -50,7 +50,7 @@ class _PilotCardState extends State<PilotCard> {
         final rank = progress.rank.value;
         final rating = progress.rating.value;
         final supporter =
-            widget.owned?.value.contains(Product.supporter) ?? false;
+            widget.owned?.value.contains(Product.commander) ?? false;
         final commander =
             widget.owned?.value.contains(Product.commander) ?? false;
         return Container(

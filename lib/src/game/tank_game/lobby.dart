@@ -125,8 +125,6 @@ extension TankGameLobby on TankGame {
       welcomed.value = true;
     }
     _refreshTutorialDone();
-    // What an account owns goes with it when signing in or out.
-    unawaited(shop?.refresh());
     final id = accounts.user.value?.id;
     if (id == null || id == _accountId) {
       return;
@@ -246,7 +244,7 @@ extension TankGameLobby on TankGame {
       pad: padSteered.value && !padNearby.value,
       mode: isHost.value ? mode.value.name : null,
       content: GameConfig.contentLevel,
-      star: owns(Product.supporter),
+      star: owns(Product.commander),
       level: isHost.value ? botLevel.value.name : null,
       map: isHost.value ? mapChoice.value ?? -1 : null,
       teams: isHost.value && teamMode.value,
@@ -507,7 +505,7 @@ extension TankGameLobby on TankGame {
   Color? get _myPaint => switch (supporterPaint.value) {
     // A round with others shows the same look on every screen, and they
     // only know the style on the wire.
-    final index? when owns(Product.supporter) && !mode.value.withOthers =>
+    final index? when owns(Product.commander) && !mode.value.withOthers =>
       GameConfig.supporterColors[index],
     _ => null,
   };
@@ -516,7 +514,7 @@ extension TankGameLobby on TankGame {
   /// with null. Without the pack only the way back works.
   void chooseSupporterPaint(int? index) {
     if (index != null &&
-        (!owns(Product.supporter) ||
+        (!owns(Product.commander) ||
             index < 0 ||
             index >= GameConfig.supporterColors.length)) {
       return;
