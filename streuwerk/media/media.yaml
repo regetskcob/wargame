@@ -496,3 +496,14 @@ media:
     poster: streuwerk/media/szenen/verteidigung.png
     seconds: 19.7
     alt: Verteidigung in der Wüste, Welle drei läuft, ein Hubschrauber fliegt den Stützpunkt am Fluss an
+  - id: kauf-kommandeur
+    path: store/graphics/iap/kommandeur_promo_1024.png
+    kind: logo
+    size: [1024, 1024]
+    alt: Panzer in Dämmerviolett mit gelbem Stern auf dem Turm, von oben auf dem Gefechtsfeld, das Bild des Kommandeur-Pakets
+  - id: phone-kommandeur
+    path: store/ios/review/kommandeur_de.png
+    kind: screenshot
+    device: phone
+    size: [1320, 2868]
+    alt: Das Kommandeur-Paket auf der Kontoseite mit Tarnungen, Feldzeichen, Startwetter und Einsatzarchiv, für 4,99 Euro
