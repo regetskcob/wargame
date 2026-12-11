@@ -1,0 +1,5 @@
+Please look at: menus, deployment and gauges in the new look, on phone, tablet and television. Does everything fit, nothing overlap, is any text cut off?
+
+Please play: the briefing once in full, a round of capture the flag, and with two Apple devices in the same room a "Nearby" room as well as the phone as a controller next to Apple TV or Mac.
+
+New in build 27: playing close by is safer. Devices on build 25 or 26 no longer find build 27 close by, so please update every device.

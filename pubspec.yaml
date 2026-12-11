@@ -1,7 +1,7 @@
 name: wargame
 description: "Last-tank-standing multiplayer Panzergefecht built with Flame and Supabase."
 publish_to: none
-version: 1.10.0+26
+version: 1.10.1+27
 
 environment:
   sdk: ^3.13.0

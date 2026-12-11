@@ -7,7 +7,7 @@ store texts for a release live in `store/ios/metadata/*/release_notes.txt`.
 The German version is [`CHANGELOG.de.md`](CHANGELOG.de.md); keep both in
 step, point for point.
 
-## Unreleased
+## 1.10.1 (27) – 2026-12-11
 
 - Playing close by is safer: an invitation proves the code instead of
   carrying it, and messages of a pairing are tagged with its code, so a

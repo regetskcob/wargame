@@ -1,0 +1,5 @@
+Bitte ansehen: Menüs, Bereitstellung und Anzeigen im neuen Aussehen, auf Handy, Tablet und Fernseher. Sitzt alles, überlagert sich nichts, ist irgendwo Text abgeschnitten?
+
+Bitte spielen: die Einweisung einmal ganz, eine Runde Fahnenraub, und mit zwei Apple-Geräten im selben Zimmer einen Raum „In der Nähe“ sowie das Handy als Controller neben Apple TV oder Mac.
+
+Neu in Build 27: Spielen in der Nähe ist sicherer. Geräte mit Build 25 oder 26 finden Build 27 in der Nähe nicht mehr – bitte alle Geräte aktualisieren.

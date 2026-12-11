@@ -8,7 +8,7 @@ von `main`. Die Store-Texte eines Release liegen in
 Fassung von [`CHANGELOG.md`](CHANGELOG.md) und wird mit ihr zusammen
 gepflegt.
 
-## Unveröffentlicht
+## 1.10.1 (27) – 2026-12-11
 
 - Spielen in der Nähe ist sicherer: Eine Einladung beweist den Code, statt
   ihn mitzuschicken, und Nachrichten einer Kopplung tragen ein Siegel aus
