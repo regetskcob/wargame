@@ -8,6 +8,13 @@ von `main`. Die Store-Texte eines Release liegen in
 Fassung von [`CHANGELOG.md`](CHANGELOG.md) und wird mit ihr zusammen
 gepflegt.
 
+## 1.10.2 (28) – 2026-12-11
+
+- Käufe, in den Stores noch abgeschaltet, sind als ein Paket vorbereitet
+  (Kommandeur, alle sechs Vorteile), das auf der Plattform gilt, auf der es
+  gekauft wurde, ohne Prüfung auf dem Server und ohne Bindung ans Spielkonto
+- Das Copyright unter macOS nennt Kalkar IT Solutions
+
 ## 1.10.1 (27) – 2026-12-11
 
 - Spielen in der Nähe ist sicherer: Eine Einladung beweist den Code, statt

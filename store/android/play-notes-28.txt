@@ -1,0 +1,6 @@
+<de-DE>
+Neues Aussehen: ruhigere, rundere Menüs und Anzeigen. Die Einweisung erklärt auch Sperrgebiet, Fahnenraub und das gemeinsame Spielen. Spielen in der Nähe ist sicherer; Geräte mit 1.10.0 finden neuere Versionen dort nicht mehr.
+</de-DE>
+<en-US>
+A new look: calmer, rounder menus and gauges. The briefing also explains the restricted zone, capture the flag and playing together. Playing close by is safer; devices on 1.10.0 no longer find newer versions there.
+</en-US>

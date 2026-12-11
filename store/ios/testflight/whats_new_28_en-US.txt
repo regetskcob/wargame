@@ -1,0 +1,3 @@
+Please play: the briefing once in full, a round of capture the flag, and with two Apple devices in the same room a "Nearby" room as well as the phone as a controller next to Apple TV or Mac.
+
+New in build 28: purchases were rebuilt inside (still switched off), otherwise as build 27. Devices on build 25 or 26 do not find builds 27 and 28 close by, so please update every device.
