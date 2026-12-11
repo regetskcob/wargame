@@ -9,9 +9,10 @@ step, point for point.
 
 ## 1.10.2 (28) – 2026-12-11
 
-- Purchases, still switched off in the stores, are ready as one pack
-  (Commander, all six perks) that counts on the platform it was bought on,
-  without a server check or a link to the game account
+- The Commander pack can be bought: one pack with all six perks. A
+  purchase counts on the platform it was made on, without a server check or
+  a link to the game account; guests can buy too, and "Restore purchases"
+  brings the pack back on another device of the same platform
 - The macOS copyright names Kalkar IT Solutions
 
 ## 1.10.1 (27) – 2026-12-11

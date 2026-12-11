@@ -10,9 +10,11 @@ gepflegt.
 
 ## 1.10.2 (28) – 2026-12-11
 
-- Käufe, in den Stores noch abgeschaltet, sind als ein Paket vorbereitet
-  (Kommandeur, alle sechs Vorteile), das auf der Plattform gilt, auf der es
-  gekauft wurde, ohne Prüfung auf dem Server und ohne Bindung ans Spielkonto
+- Das Kommandeur-Paket ist käuflich: ein Paket mit allen sechs Vorteilen.
+  Ein Kauf gilt auf der Plattform, auf der er gemacht wurde, ohne Prüfung
+  auf dem Server und ohne Bindung ans Spielkonto; auch Gäste können kaufen,
+  und „Käufe wiederherstellen“ holt das Paket auf ein anderes Gerät
+  derselben Plattform
 - Das Copyright unter macOS nennt Kalkar IT Solutions
 
 ## 1.10.1 (27) – 2026-12-11

@@ -68,10 +68,9 @@ class Env {
   /// Build with `--dart-define=ACCOUNTS=true` to switch it on.
   static const accounts = bool.fromEnvironment('ACCOUNTS');
 
-  /// In-app purchases: the commander pack on the account page. Prepared,
-  /// not live: the product and the paid apps agreement come first
-  /// (docs/purchases.md). Build with
-  /// `--dart-define=PURCHASES=true` to try it against the store's sandbox.
+  /// In-app purchases: the commander pack on the account page
+  /// (docs/purchases.md). The store builds set `--dart-define=PURCHASES=true`
+  /// (tool/release_env.sh); debug, web and forks stay without the shop.
   static const purchases = bool.fromEnvironment('PURCHASES');
 
   /// Pilots a room holds, and the Realtime messages a second all rooms and

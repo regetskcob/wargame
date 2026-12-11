@@ -1,3 +1,5 @@
-Bitte spielen: die Einweisung einmal ganz, eine Runde Fahnenraub, und mit zwei Apple-Geräten im selben Zimmer einen Raum „In der Nähe“ sowie das Handy als Controller neben Apple TV oder Mac.
+Bitte kaufen: Auf der Kontoseite gibt es jetzt das Kommandeur-Paket. In TestFlight ist der Kauf kostenlos (Sandbox). Bitte einmal kaufen, eine Runde mit den Vorteilen spielen und auf einem zweiten Gerät „Käufe wiederherstellen“ probieren, gern auch als Gast ohne Konto.
 
-Neu in Build 28: Käufe sind intern umgebaut (noch abgeschaltet), sonst wie Build 27. Geräte mit Build 25 oder 26 finden Build 27 und 28 in der Nähe nicht – bitte alle Geräte aktualisieren.
+Bitte spielen: eine Runde Fahnenraub und mit zwei Apple-Geräten im selben Zimmer einen Raum „In der Nähe“.
+
+Geräte mit Build 25 oder 26 finden Build 27 und 28 in der Nähe nicht – bitte alle Geräte aktualisieren.

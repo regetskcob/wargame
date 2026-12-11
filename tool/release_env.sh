@@ -17,8 +17,10 @@
 
 # The loop variable has a name of its own: the scripts sourcing this file
 # keep the version in $name, and the loop once left it at PURCHASES.
-release_defines=(--dart-define=ACCOUNTS=true)
-for release_define in SUPABASE_URL SUPABASE_KEY WEB_URL MAX_PILOTS REALTIME_BUDGET PURCHASES; do
+# Purchases are on in every store build (TestFlight and Play license testers buy
+# in the sandbox, free of charge); PURCHASES=false builds one without the shop.
+release_defines=(--dart-define=ACCOUNTS=true "--dart-define=PURCHASES=${PURCHASES:-true}")
+for release_define in SUPABASE_URL SUPABASE_KEY WEB_URL MAX_PILOTS REALTIME_BUDGET; do
   if [ -n "${!release_define:-}" ]; then
     release_defines+=("--dart-define=$release_define=${!release_define}")
   fi
