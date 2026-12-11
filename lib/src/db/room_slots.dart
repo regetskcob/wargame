@@ -53,9 +53,8 @@ class RoomSlots {
   }
 
   /// Waits in line for a slot of [messages] a second for the room [key]
-  /// (migration 0023): null once the slot is taken, else the place in line.
-  /// Null as well when the server cannot tell (offline, a database without
-  /// the migration), as [claim] lets in then too.
+  /// (migration 0023): null once the slot is taken, else the place in line,
+  /// or [QueueSpot.unanswered] when the server could not be asked.
   Future<QueueSpot?> queue(String key, int messages) async {
     try {
       final answer = await _client.rpc<Map<String, dynamic>>(
@@ -68,8 +67,8 @@ class RoomSlots {
       );
       return QueueSpot.fromJson(answer);
     } on Object catch (error) {
-      debugPrint('Waiting for slot $key failed, letting it in: $error');
-      return null;
+      debugPrint('Waiting for slot $key failed: $error');
+      return QueueSpot.unanswered;
     }
   }
 
@@ -112,6 +111,10 @@ class QueueSpot {
 
   /// Not asked yet: the place is still unknown.
   static const unknown = QueueSpot(0, Duration.zero);
+
+  /// The server gave no answer (offline, a database without the
+  /// migration). Never shown: the line keeps the last place it knew.
+  static const unanswered = QueueSpot(-1, Duration.zero);
 
   /// 1 is next; 0 while unknown.
   final int place;

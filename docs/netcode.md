@@ -410,8 +410,13 @@ its messages. Android, the browser and the watches have no Multipeer and
 stay on Realtime.
 
 **One session, many topics.** Each device holds one Multipeer session, and
-every message names its topic: `game-arena-<room>` for a room, `pad-<CODE>`
-for a pairing. A `NearbyChannel` is one topic with a presence of its own:
+every message carries its topic: `game-arena-<room>` for a room, `pad-<CODE>`
+for a pairing. Every device in the session hears every message, also one let
+in for another topic (a guest of an open room next to a paired phone), so a
+message goes out under a hash of its topic (`NearbyLink.topicId`) with an
+HMAC of its body keyed with the topic's code (`NearbyLink.tagOf`). Only
+channels whose code checks the tag hear it: who does not know a pairing
+code can neither read its name off the air nor steer its tank. A `NearbyChannel` is one topic with a presence of its own:
 every end tracks a record, sends it again when somebody joins the session
 and drops the records of devices that left it. Two games on one device (the
 second player on a television) hear each other in the app, as the session
@@ -419,8 +424,13 @@ sends nothing back to its own device.
 
 **Who gets in.** A device shows hashes of the codes it takes part in
 (`NearbyLink.hashOf`) in its Bonjour record, and an invitation only counts
-with the code itself as its context. Seeing a hash in the air is therefore
-not enough to join. A pairing code, which steers a tank, is never shown; a
+with a proof of the code as its context: an HMAC keyed with the code over
+the names of inviter and invited (`NearbyPlugin.proof`), never the code
+itself. Seeing a hash in the air is therefore not enough to join, and a
+device that copies a hash to draw invitations learns no code from them.
+Codes are short, so a hash or a proof can be searched for its code offline;
+what keeps a pairing safe is that this takes effort and somebody in radio
+range, not that it is impossible. A pairing code, which steers a tank, is never shown; a
 room also shows its code, a pilot's name and the number of pilots, for the
 list of rooms close by. In a room everybody shows and looks for the code,
 and of two devices the one with the smaller name invites, so everybody is
@@ -736,7 +746,9 @@ plays every mode without the server.
   once the slot is held for it. First come, first served: `claim_load`
   refuses new rooms to anybody while somebody who came earlier waits, older
   builds included. A place nobody asks for in 45 seconds is dropped; back
-  to the start page leaves the line at once (`queue_leave`). The wait
+  to the start page leaves the line at once (`queue_leave`). A poll without
+  an answer keeps the place; only three in a row let the pilot in, as a
+  claim without an answer does. The wait
   assumes a slot frees up about every two minutes per playing room.
 - **Phones that have to wait**: the pairing says so; the phone steers once
   there is room. Controllers, keyboard and touch always work.

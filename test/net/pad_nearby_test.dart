@@ -3,6 +3,7 @@
 // keeps its CPU tanks.
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:wargame/src/game/game_config.dart';
 import 'package:wargame/src/game/game_mode.dart';
 import 'package:wargame/src/game/tank_game.dart';
 import 'package:wargame/src/net/pad_link.dart';
@@ -97,6 +98,21 @@ void main() {
       await screen.debugClaimSlot();
       expect(screen.busy.value, isFalse);
       expect(screen.gameOf('a'), same(main));
+    });
+
+    test('a phone that goes direct gives its share back at once', () async {
+      screen.debugPeers(const [('a', 'Anna')], lanes: {'a'});
+      await screen.debugClaimSlot();
+      expect(slots.claimed.last, ('pad-ABCDEFGH', GameConfig.padLoad));
+
+      screen.debugNearPeers([_phone('a', 'Anna')]);
+      await screen.debugClaimSlot();
+      expect(slots.claimed.last, ('pad-ABCDEFGH', 0));
+
+      // Lowered once: the next round of claims asks nothing.
+      final claims = slots.claimed.length;
+      await screen.debugClaimSlot();
+      expect(slots.claimed, hasLength(claims));
     });
 
     test('in a duel only the phone over Realtime takes a share', () async {

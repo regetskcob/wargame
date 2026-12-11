@@ -229,6 +229,34 @@ void main() {
       },
     );
 
+    test('a missing answer keeps the place, only a few in a row let in', () {
+      fakeAsync((async) {
+        final slots = FakeSlots(free: false);
+        final net = FakeNet(isHost: false);
+        late TankGame game;
+        loadedGame(net: net, slots: slots).then((g) => game = g);
+        async.flushMicrotasks();
+        game.chooseMode(GameMode.multi);
+        net.onRosterChanged!([
+          _pilot('host', joined: 1, owner: true),
+          _pilot('me', joined: net.joinedAt),
+        ]);
+        async.flushMicrotasks();
+        final shown = game.queueSpot.value;
+
+        final connects = net.connects;
+        slots.spot = QueueSpot.unanswered;
+        for (var i = 1; i < TankGame.queueMissesBeforeIn; i++) {
+          async.elapse(TankGame.queuePoll);
+          expect(game.phase.value, GamePhase.closed);
+          expect(game.queueSpot.value, shown);
+        }
+        async.elapse(TankGame.queuePoll);
+        expect(game.phase.value, GamePhase.lobby);
+        expect(net.connects, connects + 1);
+      });
+    });
+
     test('back to the start page gives up the place in line', () async {
       final slots = FakeSlots(free: false);
       final net = FakeNet(isHost: false);

@@ -513,6 +513,12 @@ class TankGame extends FlameGame
   static const queuePoll = Duration(seconds: 10);
   int? _queueLoad;
   Future<void>? _queueLeaving;
+
+  /// Asks in a row the server did not answer. After a few the pilot goes
+  /// back in, as a claim without an answer lets in: a database that cannot
+  /// say must not keep anybody out for good.
+  var _queueMisses = 0;
+  static const queueMissesBeforeIn = 3;
   var _slotHeld = false;
   int? _claimedLoad;
 

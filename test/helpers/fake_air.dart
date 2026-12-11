@@ -19,6 +19,9 @@ class FakeAir {
   /// it was to be sent again when lost.
   final sent = <({String from, Map<String, dynamic> message, bool reliable})>[];
 
+  /// Every message exactly as it went over the air.
+  final wire = <String>[];
+
   NearbyLink device(String name) {
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
@@ -32,9 +35,14 @@ class FakeAir {
             configs[name] = arguments;
           case 'send':
             final text = arguments['d']! as String;
+            wire.add(text);
             sent.add((
               from: name,
-              message: jsonDecode(text) as Map<String, dynamic>,
+              // The body of what went over the air; topic and tag stay
+              // around it.
+              message: jsonDecode(
+                (jsonDecode(text) as Map<String, dynamic>)['b']! as String,
+              ) as Map<String, dynamic>,
               reliable: arguments['r']! as bool,
             ));
             if (_session.contains(name)) {

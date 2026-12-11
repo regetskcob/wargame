@@ -7,6 +7,18 @@ store texts for a release live in `store/ios/metadata/*/release_notes.txt`.
 The German version is [`CHANGELOG.de.md`](CHANGELOG.de.md); keep both in
 step, point for point.
 
+## Unreleased
+
+- Playing close by is safer: an invitation proves the code instead of
+  carrying it, and messages of a pairing are tagged with its code, so a
+  guest of an open room next to a paired phone can no longer read the
+  pairing or steer its tank. Devices on 1.10.0 no longer find these close
+  by
+- A phone that switches to the direct way gives its share of the Realtime
+  budget back at once
+- Waiting in line, a missing answer from the server keeps the place instead
+  of going in and being turned away again
+
 ## 1.10.0 (26) – 2026-12-10
 
 - The legal notice names Kalkar IT Solutions as operator and shows the

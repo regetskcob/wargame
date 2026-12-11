@@ -224,4 +224,41 @@ void main() {
       ..handleEvent({'type': 'data', 'd': '{"c":"t","e":1}', 'from': 'b'});
     expect(heard, isEmpty);
   });
+
+  test(
+    'a device let in for one topic can neither read nor steer another',
+    () async {
+      // The screen hosts an open room and has a phone paired: the guest of
+      // the room is in the same session, but does not know the pad code.
+      final screen = air.device('tv');
+      final pad = screen.open('pad-SECRET', code: 'SECRET', advertise: true);
+      final heard = <String>[];
+      pad.onMessage = (event, _) => heard.add(event);
+      final phone = air.device('phone').open('pad-SECRET', code: 'SECRET');
+      final guest = air.device('guest');
+      air.connect(['tv', 'phone', 'guest']);
+      await air.settle();
+
+      phone.send('act', {'k': 'fire'});
+      await air.settle();
+      expect(heard, ['act']);
+      // Nothing on the air names the topic or its code.
+      expect(air.wire.any((text) => text.contains('SECRET')), isFalse);
+
+      // A message heard in the air and sent again passes the tag, but not
+      // twice.
+      final press = air.wire.last;
+      air.device('tv').handleEvent({
+        'type': 'data',
+        'd': press,
+        'from': 'guest',
+      });
+      expect(heard, ['act']);
+
+      // The guest knows the topic's name but not its code: dropped.
+      guest.open('pad-SECRET', code: 'GUESS').send('act', {'k': 'fire'});
+      await air.settle();
+      expect(heard, ['act']);
+    },
+  );
 }

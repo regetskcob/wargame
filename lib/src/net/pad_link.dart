@@ -484,6 +484,9 @@ class PadScreen extends _PadChannel {
 
   /// Takes the phones' slot of the Realtime budget: a phone and its screen
   /// cost [GameConfig.padLoad] messages a second, each on its own lane.
+  /// Whether the phones' slot holds load of the budget right now.
+  var _padClaimed = false;
+
   Future<void> _claimSlot() async {
     final pairing = code.value;
     final slots = (_game ?? _routes.values.firstOrNull)?.slots;
@@ -507,6 +510,12 @@ class PadScreen extends _PadChannel {
         'pad-$pairing',
         costly.length * GameConfig.padLoad,
       );
+      _padClaimed = ok;
+    } else if (_padClaimed) {
+      // Every phone went over to the direct way: the load it held goes
+      // back to the budget now instead of when the slot runs out.
+      _padClaimed = false;
+      await slots.claim('pad-$pairing', 0);
     }
     if (busy.value != !ok) {
       busy.value = !ok;

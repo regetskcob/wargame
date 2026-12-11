@@ -5,6 +5,7 @@
   import Flutter
   import UIKit
 #endif
+import CryptoKit
 import MultipeerConnectivity
 
 /// The native half of `lib/src/net/nearby_link.dart`: devices in the same
@@ -19,8 +20,10 @@ import MultipeerConnectivity
 /// - `advertise`: what this device shows to others (`h` holds hashes of the
 ///   codes it takes part in, a room adds its code and host for the list of
 ///   rooms nearby), or nothing to stay hidden.
-/// - `accept`: the codes themselves. An invitation only counts with one of
-///   them as its context, so knowing a hash from the air is not enough.
+/// - `accept`: the codes themselves. An invitation only counts with a proof
+///   of one of them as its context: a tag of the code over both names,
+///   never the code itself. Knowing a hash from the air is not enough, and
+///   whoever shows a stolen hash to be invited learns no code either.
 /// - `seek`: codes this device looks for. A found device showing the hash
 ///   is invited. With `m` both ends look for each other (a room), and the
 ///   one with the smaller name invites, so they do not invite each other
@@ -182,9 +185,32 @@ class NearbyPlugin: NSObject, FlutterPlugin, FlutterStreamHandler, MCSessionDele
       }
       inviting.insert(peer)
       browser.invitePeer(
-        peer, to: session, withContext: entry.code.data(using: .utf8), timeout: 15)
+        peer, to: session,
+        withContext: NearbyPlugin.proof(entry.code, from: me.displayName, to: peer.displayName),
+        timeout: 15)
       return
     }
+  }
+
+  /// What an invitation carries instead of [code]: a tag of the code over
+  /// the names of both ends. The invited device checks it against the codes
+  /// it takes, and a device that drew the invitation with a copied hash
+  /// gets nothing it can turn back into the code or use towards another.
+  static func proof(_ code: String, from: String, to: String) -> Data {
+    Data(HMAC<SHA256>.authenticationCode(for: proofInput(from, to), using: proofKey(code)))
+  }
+
+  static func proves(_ tag: Data, _ code: String, from: String, to: String) -> Bool {
+    HMAC<SHA256>.isValidAuthenticationCode(
+      tag, authenticating: proofInput(from, to), using: proofKey(code))
+  }
+
+  private static func proofKey(_ code: String) -> SymmetricKey {
+    SymmetricKey(data: Data("panzer-nah-invite:\(code)".utf8))
+  }
+
+  private static func proofInput(_ from: String, _ to: String) -> Data {
+    Data("\(from)>\(to)".utf8)
   }
 
   private func emit(_ event: [String: Any]) {
@@ -262,11 +288,14 @@ class NearbyPlugin: NSObject, FlutterPlugin, FlutterStreamHandler, MCSessionDele
     withContext context: Data?, invitationHandler: @escaping (Bool, MCSession?) -> Void
   ) {
     DispatchQueue.main.async {
-      let code = context.flatMap { String(data: $0, encoding: .utf8) }
       let session = self.currentSession()
-      let ok =
-        code.map(self.accept.contains) ?? false
-        && session.connectedPeers.count < NearbyPlugin.maxPeers
+      let proven =
+        context.map { tag in
+          self.accept.contains { code in
+            NearbyPlugin.proves(tag, code, from: peerID.displayName, to: self.me.displayName)
+          }
+        } ?? false
+      let ok = proven && session.connectedPeers.count < NearbyPlugin.maxPeers
       invitationHandler(ok, ok ? session : nil)
     }
   }

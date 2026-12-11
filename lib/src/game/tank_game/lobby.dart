@@ -972,7 +972,14 @@ extension TankGameLobby on TankGame {
     if (_queueLoad == null) {
       return;
     }
-    if (spot != null) {
+    if (identical(spot, QueueSpot.unanswered) &&
+        ++_queueMisses < TankGame.queueMissesBeforeIn) {
+      // One missing answer is no turn: going in now would only be turned
+      // away again by the next claim.
+      return;
+    }
+    if (spot != null && !identical(spot, QueueSpot.unanswered)) {
+      _queueMisses = 0;
       queueSpot.value = spot;
       return;
     }
@@ -995,6 +1002,7 @@ extension TankGameLobby on TankGame {
     _queueTimer = null;
     _queueLoad = null;
     _queueLeaving = null;
+    _queueMisses = 0;
     queueSpot.value = null;
   }
 

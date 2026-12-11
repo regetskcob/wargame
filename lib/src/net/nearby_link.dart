@@ -221,7 +221,7 @@ class NearbyLink {
           return;
         }
         if (message is Map<String, dynamic>) {
-          _route(message, from, null);
+          _open(message, from);
         }
       case 'found':
         final id = event['id'];
@@ -262,6 +262,47 @@ class NearbyLink {
     }
   }
 
+  /// What goes over the air for [topic] instead of its name: the names
+  /// hold the codes (`pad-<code>`), and every device in the session hears
+  /// every message, also those let in for another topic.
+  static String topicId(String topic) => sha256
+      .convert(utf8.encode('panzer-nah-topic:$topic'))
+      .toString()
+      .substring(0, 16);
+
+  /// The tag that proves a message of a topic was sent by somebody who
+  /// knows its code: without it a device let in for an open room could
+  /// steer the tank of a phone paired to the same screen.
+  static String tagOf(String code, String body) => Hmac(
+    sha256,
+    utf8.encode('panzer-nah-msg:$code'),
+  ).convert(utf8.encode(body)).toString();
+
+  /// A message from another device: only the channels of its topic whose
+  /// code checks out get it.
+  void _open(Map<String, dynamic> wire, String device) {
+    final topic = wire['t'];
+    final body = wire['b'];
+    final tag = wire['m'];
+    if (topic is! String || body is! String || tag is! String) {
+      return;
+    }
+    final Object? message;
+    try {
+      message = jsonDecode(body);
+    } on FormatException {
+      return;
+    }
+    if (message is! Map<String, dynamic>) {
+      return;
+    }
+    for (final channel in List.of(_channels)) {
+      if (topicId(channel.topic) == topic && tagOf(channel.code, body) == tag) {
+        channel._incoming(message, device);
+      }
+    }
+  }
+
   void _route(Map<String, dynamic> message, String device, NearbyChannel? not) {
     final topic = message['c'];
     for (final channel in List.of(_channels)) {
@@ -288,7 +329,16 @@ class NearbyLink {
       );
     }
     if (_devices.isNotEmpty) {
-      unawaited(_invoke('send', {'d': text, 'r': reliable}));
+      final body = jsonEncode({
+        for (final MapEntry(:key, :value) in message.entries)
+          if (key != 'c') key: value,
+      });
+      final wire = jsonEncode({
+        't': topicId(from.topic),
+        'b': body,
+        'm': tagOf(from.code, body),
+      });
+      unawaited(_invoke('send', {'d': wire, 'r': reliable}));
     }
   }
 
@@ -352,6 +402,11 @@ class NearbyChannel {
   Map<String, dynamic>? _own;
   String? _ownJson;
   final _others = <String, ({String device, Map<String, dynamic> record})>{};
+  var _reliableSent = 0;
+  var _passingSent = 0;
+
+  /// The highest count heard of each end, see [_fresh].
+  final _seen = <String, int>{};
   var _closed = false;
 
   /// Everybody's records, the own one first.
@@ -405,6 +460,9 @@ class NearbyChannel {
       'f': id,
       'e': event,
       'p': payload,
+      // Counted apart: what is sent again when lost comes in order, the
+      // rest may pass it.
+      if (reliable) 'n': _reliableSent++ else 'u': _passingSent++,
     }, reliable: reliable);
   }
 
@@ -416,7 +474,8 @@ class NearbyChannel {
         from is! String ||
         from == id ||
         event is! String ||
-        payload is! Map<String, dynamic>) {
+        payload is! Map<String, dynamic> ||
+        !_fresh(from, message)) {
       return;
     }
     switch (event) {
@@ -434,6 +493,22 @@ class NearbyChannel {
       default:
         onMessage?.call(event, payload);
     }
+  }
+
+  /// Whether [message] of the end [from] is new: a tagged message heard in
+  /// the air and sent again (a press, the sticks) would still check out,
+  /// so each end counts what it sends and nothing older passes twice.
+  bool _fresh(String from, Map<String, dynamic> message) {
+    final (key, count) = switch (message) {
+      {'n': final int n} => (from, n),
+      {'u': final int u} => ('$from~u', u),
+      _ => (null, 0),
+    };
+    if (key == null || count <= (_seen[key] ?? -1)) {
+      return false;
+    }
+    _seen[key] = count;
+    return true;
   }
 
   void _devicesChanged(Set<String> devices, {required bool announce}) {

@@ -8,6 +8,18 @@ von `main`. Die Store-Texte eines Release liegen in
 Fassung von [`CHANGELOG.md`](CHANGELOG.md) und wird mit ihr zusammen
 gepflegt.
 
+## Unveröffentlicht
+
+- Spielen in der Nähe ist sicherer: Eine Einladung beweist den Code, statt
+  ihn mitzuschicken, und Nachrichten einer Kopplung tragen ein Siegel aus
+  ihrem Code. Wer als Gast in einem offenen Raum neben einem gekoppelten
+  Handy sitzt, kann die Kopplung nicht mehr mitlesen und den Panzer nicht
+  steuern. Geräte mit 1.10.0 finden diese in der Nähe nicht mehr
+- Ein Handy, das auf den direkten Weg wechselt, gibt seinen Anteil am
+  Realtime-Budget sofort zurück
+- In der Warteschlange behält eine fehlende Antwort des Servers den Platz,
+  statt hineinzugehen und wieder abgewiesen zu werden
+
 ## 1.10.0 (26) – 2026-12-10
 
 - Das Impressum nennt Kalkar IT Solutions als Betreiber und zeigt die
