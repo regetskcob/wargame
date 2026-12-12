@@ -41,6 +41,27 @@ class PlayerList extends StatelessWidget {
           count: members.length,
         ),
         const SizedBox(height: HzSpace.s8),
+        // Bis die Anwesenheit da ist (auch die eigene), stand hier nichts und
+        // der Raum wirkte tot. Jetzt zeigt eine Zeile, dass gewartet wird.
+        if (sorted.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: HzSpace.s4),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const SizedBox.square(
+                  dimension: HzIconSize.inline,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
+                const SizedBox(width: HzSpace.s8),
+                Flexible(
+                  child: Text(
+                    tr('Warte auf Besatzungen …', 'Waiting for crews …'),
+                  ),
+                ),
+              ],
+            ),
+          ),
         for (final member in sorted)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: HzSpace.s4),
