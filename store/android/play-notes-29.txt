@@ -1,0 +1,6 @@
+<de-DE>
+Behoben: Wird der eigene Panzer nach dem Sieg noch getroffen, zeigt das Spiel nicht mehr kurz „Gewonnen“ und dann „Niederlage“. Im Warteraum steht jetzt ein Hinweis, solange noch keine Besatzung da ist.
+</de-DE>
+<en-US>
+Fixed: a hit on your tank after the round was won no longer flips "Victory" to "Defeat". The waiting room now says it is waiting while no crew has arrived yet.
+</en-US>

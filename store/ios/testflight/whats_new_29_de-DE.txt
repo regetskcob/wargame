@@ -1,0 +1,3 @@
+Behoben: Wird der eigene Panzer nach dem Sieg noch getroffen, zeigt das Spiel nicht mehr kurz „Gewonnen“ und dann „Niederlage“. Im Warteraum steht jetzt ein Hinweis, solange noch keine Besatzung da ist.
+
+Bitte weiter testen: das Kommandeur-Paket kaufen und „Käufe wiederherstellen“.

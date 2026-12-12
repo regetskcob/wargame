@@ -1,0 +1,3 @@
+Fixed: a hit on your tank after the round was won no longer flips "Victory" to "Defeat". The waiting room now says it is waiting while no crew has arrived yet.
+
+Please keep testing: buy the Commander pack and try "Restore purchases".
