@@ -843,7 +843,9 @@ extension TankGameRound on TankGame {
     _addWreck(tank);
     AudioService.play('explosion');
     Haptics.destroyed();
-    outcome.value = RoundOutcome.lost;
+    // A shell still in the air after the last enemy fell must not turn a
+    // won round into a defeat: that flashed "Victory", then "Defeat".
+    if (outcome.value == RoundOutcome.none) outcome.value = RoundOutcome.lost;
     tank.removeFromParent();
     myTank = null;
     aliveCount.value = round?.alive.length ?? 0;
