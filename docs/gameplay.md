@@ -77,7 +77,8 @@ another file holds them, the section says so.
     training ground with their own tank and a task (drive into the ring,
     three hits, grenades on the special weapon card). The card keeps its
     text and its height (testers took a card that folded at the first touch
-    for the next step) and shows the task and its progress; once done, NEXT lights up in amber and the
+    for the next step; only a phone in landscape folds it, to leave room
+    for the ring) and shows the task and its progress; once done, NEXT lights up in amber and the
     card waits for the player instead of moving on.
   - The sticks and buttons sit where and as large as the game draws them.
     On a television the remote's swipes never turn the card, and a click

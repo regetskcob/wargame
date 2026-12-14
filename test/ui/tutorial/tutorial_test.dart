@@ -236,6 +236,22 @@ void main() {
     expect(painter(tester).practice, isNull);
   });
 
+  // In portrait the card keeps its text while practising; in landscape
+  // there is no room for that, the text folds and the stage stays usable.
+  testWidgets('a phone in landscape keeps room to practise under the card', (
+    tester,
+  ) async {
+    await pump(tester, touch: true, size: const Size(740, 360));
+    final gesture = await tester.startGesture(const Offset(100, 300));
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    final practice = painter(tester).practice!;
+    expect(practice.bounds.height, greaterThan(150));
+    expect(practice.bounds.contains(practice.ring!), isTrue);
+    await gesture.up();
+  });
+
   testWidgets('a game key takes over on a computer, the arrows then drive', (
     tester,
   ) async {
