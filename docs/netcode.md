@@ -100,7 +100,7 @@ All events of a room are in
 | `shoot` | owner of the gun | A shell left a barrel (tanks, guns, soldiers, aircraft) |
 | `hit` | victim | Damage the victim applied to itself |
 | `death` | victim | The tank is destroyed, with the start of its round |
-| `roundStart` | host | Seed, start time and the tanks of the round |
+| `roundStart` | host | Seed, start time and the tanks of the round; `sky` names the commander who wished the opening sky (optional, older clients skip it) |
 | `pickup` | picker | A crate was picked up |
 | `use` | user | A repair or rapid fire was used, so others believe what follows |
 | `smoke` | user | A smoke screen |

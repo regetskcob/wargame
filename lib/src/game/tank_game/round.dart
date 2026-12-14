@@ -91,8 +91,9 @@ extension TankGameRound on TankGame {
     final lanes = defending && duelNext.value && humans.length == 2
         ? [myId, humans.firstWhere((id) => id != myId)]
         : const <String>[];
+    final roundSeed = seed ?? _freshSeed(random);
     final payload = RoundStartPayload(
-      seed: seed ?? _freshSeed(random),
+      seed: roundSeed,
       // The countdown gives the others time to get the start. Alone there
       // is nobody to wait for, only the moment to look at the field.
       startedAt:
@@ -111,6 +112,8 @@ extension TankGameRound on TankGame {
       lanes: lanes,
       // Also without CPU tanks: the level sets fuel, ammo and terrain.
       botLevel: botLevel.value.index,
+      // Everybody sees who wished the sky; older clients skip the field.
+      skyBy: _skyWishedFor(roundSeed, searched: seed == null) ? myId : null,
     );
     if (!solo) {
       net.send(NetEvent.roundStart, payload.toJson());
@@ -315,6 +318,7 @@ extension TankGameRound on TankGame {
       flag: payload.flag && !payload.defense,
     );
     myTeam = activeRound.teamOf(myId);
+    skyCredit.value = replay ? null : _skyCreditFor(payload.skyBy);
     // Two players on one screen share one view of the duel.
     GameConfig.swapSides =
         activeRound.duel &&
@@ -1211,6 +1215,7 @@ extension TankGameRound on TankGame {
       outcome.value = RoundOutcome.won;
       AudioService.play('win');
       Haptics.roundOver(won: true);
+      _offerCommander();
     } else if (activeRound.participants.contains(myId)) {
       outcome.value = RoundOutcome.lost;
       AudioService.play('lose');
@@ -1460,6 +1465,8 @@ extension TankGameRound on TankGame {
     _powerUpSlots = const [];
     rapidFireSeconds.value = 0;
     outcome.value = RoundOutcome.none;
+    // The offer belongs to the end screen it came up on.
+    commanderOffer.close();
     camera.stop();
     camera.moveTo(Vector2.zero());
     spectatingName.value = null;

@@ -8,6 +8,14 @@ von `main`. Die Store-Texte eines Release liegen in
 Fassung von [`CHANGELOG.md`](CHANGELOG.md) und wird mit ihr zusammen
 gepflegt.
 
+## Unreleased
+
+- Nach der ersten gewonnenen Runde bietet der Ergebnisbildschirm einmal das
+  Kommandeur-Paket an, mit Store-Preis, Kaufen, Wiederherstellen und
+  „Später“; nie während des Spiels und nur, wo das Gerät kaufen kann
+- Hat ein Kommandeur als Gastgeber den Himmel gewünscht, sehen es alle im
+  Countdown: „★ Himmel gewünscht von <Name> (Kommandeur)“
+
 ## 1.10.2 (28) – 2026-12-11
 
 - Das Kommandeur-Paket ist käuflich: ein Paket mit allen sechs Vorteilen.

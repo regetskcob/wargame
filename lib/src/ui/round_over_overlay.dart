@@ -10,6 +10,7 @@ import '../net/payloads/defense_payload.dart';
 import '../game/flag_match.dart';
 import '../game/tank_game.dart';
 import 'theme.dart';
+import 'widgets/commander_offer_card.dart';
 import 'widgets/fit_or_scroll.dart';
 import 'widgets/panel.dart';
 import 'widgets/round_rewards.dart';
@@ -215,6 +216,26 @@ class _RoundOverOverlayState extends State<RoundOverOverlay>
               ),
               RoundRewards(progress: game.progress),
             ],
+            // Once, after the first won round, and only where the device
+            // can buy (docs/purchases.md).
+            if (game.shop case final shop?)
+              ValueListenableBuilder<bool>(
+                valueListenable: game.commanderOffer.visible,
+                builder: (context, visible, _) => !visible
+                    ? const SizedBox.shrink()
+                    : LayoutBuilder(
+                        builder: (context, box) => Padding(
+                          padding: const EdgeInsets.only(top: HzSpace.s16),
+                          child: SizedBox(
+                            width: min(box.maxWidth, 320),
+                            child: CommanderOfferCard(
+                              offer: game.commanderOffer,
+                              shop: shop,
+                            ),
+                          ),
+                        ),
+                      ),
+              ),
             const SizedBox(height: 24),
             ValueListenableBuilder<bool>(
               valueListenable: game.isHost,

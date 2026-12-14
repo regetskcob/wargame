@@ -10,6 +10,7 @@ class RoundStartPayload {
     this.defense = false,
     this.lanes = const [],
     this.flag = false,
+    this.skyBy,
   });
 
   factory RoundStartPayload.fromJson(Map<String, dynamic> json) {
@@ -21,6 +22,10 @@ class RoundStartPayload {
       botLevel: json['botLevel'] as int?,
       defense: json['defense'] as bool? ?? false,
       flag: json['flag'] as bool? ?? false,
+      skyBy: switch (json['sky']) {
+        final String id when id.isNotEmpty && id.length <= 64 => id,
+        _ => null,
+      },
       lanes: [
         for (final id in json['lanes'] as List<dynamic>? ?? const [])
           if (id is String) id,
@@ -86,6 +91,11 @@ class RoundStartPayload {
   /// over the flags.
   final bool flag;
 
+  /// The pilot whose commander pack wished the opening sky, null when the
+  /// sky came by chance. The sky itself is in the seed; this only names
+  /// who to credit, so clients without the field play the same round.
+  final String? skyBy;
+
   Map<String, dynamic> toJson() {
     return {
       'seed': seed,
@@ -98,6 +108,7 @@ class RoundStartPayload {
       if (defense) 'defense': true,
       if (lanes.isNotEmpty) 'lanes': lanes,
       if (flag) 'flag': true,
+      if (skyBy != null) 'sky': skyBy,
     };
   }
 }

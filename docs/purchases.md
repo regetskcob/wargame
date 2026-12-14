@@ -48,10 +48,16 @@ ever on sale. The pack, its texts and perks are the `Product` enum in
 
 - **Opening sky:** the host picks weather and day or night in the settings
   (`SkyWish` in [`weather.dart`](../lib/src/game/weather.dart)). The seed
-  already carries both, so the host searches for a fitting seed. Nothing new
-  travels, and **one buys, all play**, older clients included. The weather
-  may still turn later, as in any round; a wish outranks the gentle first
-  round.
+  already carries both, so the host searches for a fitting seed, and **one
+  buys, all play**, older clients included. The weather may still turn
+  later, as in any round; a wish outranks the gentle first round. So that
+  the room sees whose sky it is, the round start names the wisher in an
+  optional field `sky` (the pilot id), and the countdown shows
+  "★ Sky wished by <name> (Commander)" to everybody. The credit only shows
+  when that pilot's own presence carries `star`, as for the star in the
+  room list. Older clients skip the field and play the same round. The
+  credit has no price and no way to the shop, so it shows in every build,
+  also where purchases are off.
 - **Battle archive:** the last 10 rounds of at least 15 seconds as gzipped
   JSON in the app's support folder (`FileReplayStore` in
   [`replay_store.dart`](../lib/src/net/replay_store.dart)), behind ARCHIVE in
@@ -59,6 +65,25 @@ ever on sale. The pack, its texts and perks are the `Product` enum in
   web and the watch, which have no such folder; the store texts must say so.
 - **Service record:** score per vehicle on the opened pilot card, from the
   view `tank_scores` the server keeps anyway. ◆ on the pilot card.
+
+### When the game offers it
+
+The pack sits on the account page, and the game offers it once by itself:
+on the end screen of the **first round a free player wins**, in any mode
+with a winner (last tank standing, alone against CPU tanks, defense,
+capture the flag). Most purchases happen on the day of the install, and a
+game converts best at its high points; a won round is the highest. A small
+card below the numbers says what the pack adds, shows the store's price
+and offers buy, restore and "Later" (`CommanderOffer` in
+[`commander_offer.dart`](../lib/src/store/commander_offer.dart),
+`CommanderOfferCard`).
+
+- Only once per device (`commander_offer_shown` in the shared preferences),
+  never during play, never in a replay, never for an owner.
+- Only where this device can buy: a build without `PURCHASES=true`, the
+  web, the watch and the TV have no shop and so no offer and no buy
+  button; `PURCHASES=false` owns everything. A win before the store
+  answered does not count, the next one gets the card.
 
 ### Rules every product follows
 
@@ -137,7 +162,11 @@ A fork that wants to sell under its own name changes the bundle id in
 - [`test/store/packs_test.dart`](../test/store/packs_test.dart): products,
   sky wish and archive.
 - [`test/game/packs_in_game_test.dart`](../test/game/packs_in_game_test.dart):
-  the perks in a running game.
+  the perks in a running game, the sky credit and the offer after the
+  first won round.
+- [`test/store/commander_offer_test.dart`](../test/store/commander_offer_test.dart):
+  when the offer shows, the `sky` field of the round start and the card on
+  the end screen.
 
 ## Going live
 

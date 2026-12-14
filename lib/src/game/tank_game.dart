@@ -26,6 +26,7 @@ import '../db/room_slots.dart';
 import '../db/score_service.dart';
 import '../store/open_shop.dart';
 import '../store/product.dart';
+import '../store/commander_offer.dart';
 import '../store/shop.dart';
 import '../db/supabase_schema.g.dart' show PlayersRow;
 import '../app/env.dart';
@@ -124,6 +125,7 @@ part 'tank_game/flag.dart';
 part 'tank_game/supply.dart';
 part 'tank_game/shots.dart';
 part 'tank_game/identity.dart';
+part 'tank_game/commander.dart';
 
 /// Whether the welcome page comes before the start page. Everybody else
 /// lands right on the three ways to play and signs in from the account
@@ -147,8 +149,10 @@ class TankGame extends FlameGame
     this._slots,
     Shop? shop,
     ReplayStore? replayStore,
+    OfferMemory? offerMemory,
   }) : _givenShop = shop,
        _givenReplays = replayStore,
+       _givenOfferMemory = offerMemory,
        super(camera: CameraComponent()) {
     welcomed.addListener(_wake);
     choosingMode.addListener(_wake);
@@ -169,6 +173,7 @@ class TankGame extends FlameGame
 
   final Shop? _givenShop;
   final ReplayStore? _givenReplays;
+  final OfferMemory? _givenOfferMemory;
 
   /// The two packs on the account page, null while purchases are off for
   /// this build (docs/purchases.md).
@@ -185,6 +190,16 @@ class TankGame extends FlameGame
 
   /// How the host wants the next round to open, with the commander pack.
   final skyWish = ValueNotifier<SkyWish>(const SkyWish());
+
+  /// Who wished the sky of the current round, for the credit in the
+  /// countdown; null when nobody did (docs/purchases.md).
+  final skyCredit = ValueNotifier<String?>(null);
+
+  /// The commander pack offered once on the end screen of the first won
+  /// round; only ever shown where [shop] sells.
+  late final commanderOffer = CommanderOffer(
+    memory: _givenOfferMemory ?? PrefsOfferMemory(),
+  );
 
   /// The chosen paint of the supporter pack, an index into
   /// `GameConfig.supporterColors`; null for the usual schemes. Only on this
@@ -725,6 +740,9 @@ class TankGame extends FlameGame
     // A pack bought or restored shows in the room at once.
     shop?.owned.addListener(_pushOwned);
     unawaited(_loadSupporterPaint());
+    if (shop != null) {
+      unawaited(commanderOffer.load());
+    }
     _adoptLanguage();
     L10n.lang.addListener(_saveLanguage);
     net.recorder = _recorder;
