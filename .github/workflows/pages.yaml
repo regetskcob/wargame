@@ -14,6 +14,8 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  # To see the uploaded artifact before the deploy asks for it.
+  actions: read
 
 # A newer push replaces the run still going: only the newest commit is
 # deployed, and the cancelled minutes are no longer billed.
@@ -106,5 +108,19 @@ jobs:
           path: build/site
           retention-days: 1
           include-hidden-files: true
+      # deploy-pages looks the artifact up once, and right after the upload
+      # GitHub sometimes lists none yet ("Found 0 artifact(s)", twice on
+      # 2026-12-14). Wait until it shows, at most a minute.
+      - name: Wait until the artifact is listed
+        run: |
+          for _ in $(seq 1 12); do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" \
+              --jq '[.artifacts[] | select(.name == "github-pages")] | length')
+            [ "$n" -gt 0 ] && exit 0
+            sleep 5
+          done
+          echo "::warning::github-pages artifact still not listed, deploying anyway"
+        env:
+          GH_TOKEN: ${{ github.token }}
       - id: deployment
         uses: actions/deploy-pages@v5
