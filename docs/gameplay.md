@@ -758,7 +758,9 @@ and [`defense/defense_brain.dart`](../lib/src/game/defense/defense_brain.dart).
   normal ×1, hard ×1.5 (`BotLevel.xpFactor`, rounded). The server takes the
   level from the CPU rating the client sends and applies it only when the
   round ticket counted CPU tanks, so rounds of people only and defense
-  rounds keep ×1. The level choice says the factor.
+  rounds keep ×1. The level choice says the factor. Like the rating, it
+  trusts the level the client names: `plausibility.dart` and the server
+  clamp numbers, they are no anti-cheat.
 - **Elo rating.** The pilot is compared pairwise with every opponent: won
   against those who went down earlier, lost against those who outlasted
   them. So the second to last loses far less than the first one out.

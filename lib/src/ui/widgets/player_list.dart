@@ -41,8 +41,8 @@ class PlayerList extends StatelessWidget {
           count: members.length,
         ),
         const SizedBox(height: HzSpace.s8),
-        // Bis die Anwesenheit da ist (auch die eigene), stand hier nichts und
-        // der Raum wirkte tot. Jetzt zeigt eine Zeile, dass gewartet wird.
+        // Until the presence arrives (the own one too) nothing stood here and
+        // the room looked dead; a line now says that it is waiting.
         if (sorted.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: HzSpace.s4),

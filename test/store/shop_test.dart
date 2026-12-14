@@ -120,6 +120,19 @@ void main() {
     expect(s.message.value, contains('wiederhergestellt'));
   });
 
+  test(
+    'one tap on restore answers once, a later restore stays quiet',
+    () async {
+      final s = shop();
+      await s.start();
+      await s.restore();
+      await deliver(_purchase(restored: true));
+      s.message.value = null;
+      await deliver(_purchase(restored: true));
+      expect(s.message.value, isNull);
+    },
+  );
+
   test('Play is asked once and quietly at launch', () async {
     store.name = 'play';
     final s = shop();

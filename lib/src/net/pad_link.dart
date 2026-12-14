@@ -482,11 +482,11 @@ class PadScreen extends _PadChannel {
     }
   }
 
-  /// Takes the phones' slot of the Realtime budget: a phone and its screen
-  /// cost [GameConfig.padLoad] messages a second, each on its own lane.
   /// Whether the phones' slot holds load of the budget right now.
   var _padClaimed = false;
 
+  /// Takes the phones' slot of the Realtime budget: a phone and its screen
+  /// cost [GameConfig.padLoad] messages a second, each on its own lane.
   Future<void> _claimSlot() async {
     final pairing = code.value;
     final slots = (_game ?? _routes.values.firstOrNull)?.slots;

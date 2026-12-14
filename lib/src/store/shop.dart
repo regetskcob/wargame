@@ -171,6 +171,8 @@ class Shop {
       // A restore nobody asked for (Play at launch) counts without a line
       // under the buttons.
       if (!purchase.restored || _restoreAsked) {
+        // One answer per tap: a later quiet restore stays quiet again.
+        if (purchase.restored) _restoreAsked = false;
         message.value = purchase.restored
             ? tr('Käufe wiederhergestellt.', 'Purchases restored.')
             : tr('Danke für deine Unterstützung!', 'Thanks for your support!');
