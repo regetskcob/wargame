@@ -1,0 +1,9 @@
+A small follow-up to build 30, made from your screenshots of today.
+
+Tap "Rank and badges" on the start page: your career now opens as a sheet, and when you pull it up you see the whole ladder of ranks, with the XP each one takes and what it unlocks. Is that what you had in mind?
+
+The briefing now stays put when you take over the stick or the keys: the text stays, and you can practise in peace before you tap Next. And the tanks behind the start page no longer drive over each other.
+
+Still feel free to "buy" anything, nothing is charged in TestFlight. Feedback any time as a screenshot straight from TestFlight or to review@panzergefecht.de.
+
+Have fun out there – Daniel

@@ -7,7 +7,7 @@ store texts for a release live in `store/ios/metadata/*/release_notes.txt`.
 The German version is [`CHANGELOG.de.md`](CHANGELOG.de.md); keep both in
 step, point for point.
 
-## Unreleased
+## 1.11.1 (31) – 2026-12-14
 
 - The career opens as a sheet that pulls up to the ladder of all ranks,
   with the experience each one takes and the vehicles and paints it opens;

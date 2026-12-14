@@ -1,0 +1,9 @@
+Ein kleiner Nachschlag zu Build 30, gebaut aus euren Screenshots von heute.
+
+Tippt auf der Startseite auf „Rang und Abzeichen“: Die Karriere öffnet jetzt als Blatt, und wenn ihr es hochzieht, seht ihr die ganze Leiter aller Ränge, mit den EP und was jeder Rang freischaltet. Ist das so, wie ihr es euch gewünscht habt?
+
+Die Einweisung bleibt jetzt stehen, wenn ihr den Stick oder die Tasten übernehmt: Der Text bleibt da, und ihr könnt in Ruhe üben, bevor ihr auf Weiter tippt. Und die Panzer im Hintergrund der Startseite fahren nicht mehr übereinander.
+
+„Kauf“ weiterhin ruhig alles, in TestFlight wird nichts abgebucht. Feedback gerne per Screenshot direkt aus TestFlight oder an review@panzergefecht.de.
+
+Viel Spaß im Gefecht – Daniel

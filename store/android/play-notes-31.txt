@@ -1,0 +1,6 @@
+<de-DE>
+Die Karriere öffnet als Blatt, das sich bis zur Leiter aller Ränge hochziehen lässt, mit den EP und was jeder Rang freischaltet. Die Einweisung behält ihren Text, wenn man Stick oder Tasten übernimmt. Die Panzer hinter der Startseite fahren nicht mehr übereinander.
+</de-DE>
+<en-US>
+Your career opens as a sheet that pulls up to the ladder of all ranks, with the XP each takes and what it unlocks. The briefing keeps its text when you take over the stick or the keys. The tanks behind the start page no longer drive over each other.
+</en-US>

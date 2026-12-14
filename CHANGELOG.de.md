@@ -8,7 +8,7 @@ von `main`. Die Store-Texte eines Release liegen in
 Fassung von [`CHANGELOG.md`](CHANGELOG.md) und wird mit ihr zusammen
 gepflegt.
 
-## Unreleased
+## 1.11.1 (31) – 2026-12-14
 
 - Die Karriere öffnet als Blatt, das sich bis zur Leiter aller Ränge
   hochziehen lässt, mit den EP je Rang und den Fahrzeugen und Tarnungen, die
