@@ -36,7 +36,8 @@ another file holds them, the section says so.
   one plate. Its main button starts a battle alone at once, with the
   vehicle and level used last. Below it stand the call sign (the way to
   the account page, where it is changed) and the three games: battle,
-  defense and capture the flag. A row of signs opens rank and badges, the
+  defense and capture the flag. A row of signs opens the career (rank, badges and, pulled up, the
+  ladder of all ranks with what each one opens), the
   leaderboard, the briefing and the settings; a line above the plate leads
   into the rooms somebody else opened, on the server, close by or by code.
   The television keeps its own page of rows and columns.
@@ -74,8 +75,9 @@ another file holds them, the section says so.
   - On a controls card the player can take over at any time: touching the
     sticks, pressing a game key or clicking turns the scene into a
     training ground with their own tank and a task (drive into the ring,
-    three hits, grenades on the special weapon card). The card then shows
-    the task and its progress; once done, NEXT lights up in amber and the
+    three hits, grenades on the special weapon card). The card keeps its
+    text and its height (testers took a card that folded at the first touch
+    for the next step) and shows the task and its progress; once done, NEXT lights up in amber and the
     card waits for the player instead of moving on.
   - The sticks and buttons sit where and as large as the game draws them.
     On a television the remote's swipes never turn the card, and a click

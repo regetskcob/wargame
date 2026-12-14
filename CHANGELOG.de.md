@@ -8,6 +8,15 @@ von `main`. Die Store-Texte eines Release liegen in
 Fassung von [`CHANGELOG.md`](CHANGELOG.md) und wird mit ihr zusammen
 gepflegt.
 
+## Unreleased
+
+- Die Karriere öffnet als Blatt, das sich bis zur Leiter aller Ränge
+  hochziehen lässt, mit den EP je Rang und den Fahrzeugen und Tarnungen, die
+  er freischaltet; die Pilotenkarte hat die runde Form der Karten daneben
+- Die Einweisung behält ihren Text, wenn man Stick oder Tasten übernimmt,
+  statt die Karte zusammenzuklappen, als käme schon der nächste Schritt
+- Die Fahrzeuge hinter der Startseite fahren nicht mehr übereinander
+
 ## 1.11.0 (30) – 2026-12-14
 
 - EP folgen der Stufe der CPU-Panzer: Eine Runde gegen sie zählt auf

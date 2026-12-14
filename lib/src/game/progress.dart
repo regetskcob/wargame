@@ -76,8 +76,14 @@ class Rank {
     'Major',
   ];
 
-  String get title {
-    final i = min(level, _titlesDe.length) - 1;
+  String get title => titleOf(level);
+
+  /// Ranks with a title of their own; past the last one the title stays.
+  static int get titled => _titlesDe.length;
+
+  /// The title of rank [level], for the ladder of all ranks.
+  static String titleOf(int level) {
+    final i = min(max(level, 1), _titlesDe.length) - 1;
     return tr(_titlesDe[i], _titlesEn[i]);
   }
 }

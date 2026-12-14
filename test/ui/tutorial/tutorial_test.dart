@@ -207,11 +207,18 @@ void main() {
     await pump(tester, touch: true);
     expect(painter(tester).practice, isNull);
     expect(painter(tester).invite, isTrue);
+    final drive = tutorialSteps(touch: true).first;
+    final card = tester.getSize(find.byKey(TutorialOverlay.cardKey));
     final gesture = await tester.startGesture(const Offset(120, 620));
     await tester.pump();
     final practice = painter(tester).practice!;
     final start = practice.pos;
     expect(find.textContaining('Du steuerst'), findsOneWidget);
+    // The card stays as it was, with its text: testers read a card that
+    // folded at the first touch as the next step.
+    expect(onCard('Fahren'), findsOneWidget);
+    expect(find.text(drive.text), findsOneWidget);
+    expect(tester.getSize(find.byKey(TutorialOverlay.cardKey)), card);
     // Push the stick to the right and hold it there.
     await gesture.moveBy(const Offset(60, 0));
     for (var i = 0; i < 30; i++) {

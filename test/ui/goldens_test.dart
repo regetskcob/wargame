@@ -15,11 +15,14 @@ import 'package:spielwerk/testing.dart';
 import 'package:wargame/src/game/components/tank_painter.dart';
 import 'package:wargame/src/game/game_config.dart';
 import 'package:wargame/src/game/game_mode.dart';
+import 'package:wargame/src/game/pilot_progress.dart';
+import 'package:wargame/src/game/progress.dart';
 import 'package:wargame/src/game/tank_game.dart';
 import 'package:wargame/src/l10n/l10n.dart';
 import 'package:wargame/src/tv/tv_focus_frame.dart';
 import 'package:wargame/src/ui/lobby_overlay.dart';
 import 'package:wargame/src/ui/theme.dart';
+import 'package:wargame/src/ui/widgets/career_sheet.dart';
 import 'package:wargame/src/ui/widgets/choice_row.dart';
 import 'package:wargame/src/ui/widgets/legal.dart';
 import 'package:wargame/src/ui/widgets/shop_tab.dart';
@@ -103,6 +106,42 @@ void main() {
         ..welcomed.value = true
         ..chooseMode(GameMode.solo);
       await _shoot(tester, LobbyOverlay(game: g), size, 'solo_$screen');
+    });
+  }
+
+  // The career sheet as it opens and pulled up to the ladder, on a pilot
+  // halfway through rank 6.
+  for (final pulled in [false, true]) {
+    testWidgets('the career sheet${pulled ? ' pulled up' : ''}', (
+      tester,
+    ) async {
+      final progress = PilotProgress(
+        scores: FakeScores(),
+        profiles: FakeProfiles(),
+      )..rank.value = Rank.of(Rank.xpFor(6) + 1300);
+      await _shoot(
+        tester,
+        Builder(
+          builder: (context) => Center(
+            child: TextButton(
+              onPressed: () => showCareerSheet(context, progress: progress),
+              child: const Text('open'),
+            ),
+          ),
+        ),
+        _screens['phone']!,
+        pulled ? 'career_sheet_pulled' : 'career_sheet',
+        prepare: () async {
+          await tester.tap(find.text('open'));
+          await tester.pumpAndSettle();
+          if (pulled) {
+            await tester.drag(
+              find.text('Karriereleiter'),
+              const Offset(0, -600),
+            );
+          }
+        },
+      );
     });
   }
 

@@ -666,9 +666,10 @@ class _TutorialOverlayState extends State<TutorialOverlay>
                 )
               else
                 title,
-              // While the player drives, the text folds away and leaves them
-              // the stage; they have read it already.
-              if (_practice == null) ...[
+              // The text stays while the player drives. It once folded away
+              // at the first touch, and testers read the smaller card as the
+              // next step before they had tried anything.
+              ...[
                 SizedBox(height: compact ? HzSpace.s2 : HzSpace.s8),
                 // Every text of the tutorial is laid out, only this step's
                 // shows: the card is as tall as for the longest text and keeps
@@ -696,8 +697,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
                     ),
                   ),
                 ),
-              ] else
-                SizedBox(height: compact ? HzSpace.s2 : 0),
+              ],
               if (!compact) ...[
                 const SizedBox(height: HzSpace.s8),
                 Row(

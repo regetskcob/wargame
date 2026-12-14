@@ -7,6 +7,15 @@ store texts for a release live in `store/ios/metadata/*/release_notes.txt`.
 The German version is [`CHANGELOG.de.md`](CHANGELOG.de.md); keep both in
 step, point for point.
 
+## Unreleased
+
+- The career opens as a sheet that pulls up to the ladder of all ranks,
+  with the experience each one takes and the vehicles and paints it opens;
+  the pilot card takes the round form of the cards beside it
+- The briefing keeps its text when the player takes over the stick or the
+  keys, instead of folding the card as if the next step had come
+- The vehicles behind the start page no longer drive over each other
+
 ## 1.11.0 (30) – 2026-12-14
 
 - Experience follows the level of the CPU tanks: a round against them

@@ -73,6 +73,9 @@ class _BackdropPainter extends CustomPainter {
   /// On a phone the plate takes nearly the whole width, so the only open
   /// ground is the strip between the name and the plate and the one below
   /// the plate: the rounds are flat and lie there, not under the plate.
+  /// The two under the name share one round, half a lap apart and at the
+  /// same pace: on rounds of their own in that thin strip they drove over
+  /// each other, as a tester saw.
   static const _narrow = <_Patrol>[
     (
       type: TankType.dachs,
@@ -85,10 +88,10 @@ class _BackdropPainter extends CustomPainter {
     (
       type: TankType.fuchs,
       color: 2,
-      center: Offset(0.42, 0.262),
-      reach: Size(0.2, 0.012),
-      laps: -3,
-      start: 0.8,
+      center: Offset(0.5, 0.262),
+      reach: Size(0.4, 0.028),
+      laps: 2,
+      start: 0.6,
     ),
     (
       type: TankType.keiler,
@@ -101,7 +104,8 @@ class _BackdropPainter extends CustomPainter {
   ];
 
   /// Wide, the plate stands in the middle and leaves both sides open: one
-  /// round on each side, one across the strip under the name.
+  /// round on each side, one across the strip under the name. That one
+  /// turns before the side rounds, so it never meets them at their top.
   static const _wide = <_Patrol>[
     (
       type: TankType.dachs,
@@ -123,7 +127,7 @@ class _BackdropPainter extends CustomPainter {
       type: TankType.fuchs,
       color: 2,
       center: Offset(0.5, 0.235),
-      reach: Size(0.42, 0.022),
+      reach: Size(0.3, 0.022),
       laps: 3,
       start: 0.8,
     ),
@@ -152,7 +156,7 @@ class _BackdropPainter extends CustomPainter {
         paint,
       );
     }
-    final tank = (size.shortestSide * 0.1).clamp(34.0, 58.0);
+    final tank = backdropTank(size);
     final patrols = size.width < 600 ? _narrow : _wide;
     // The worn track of each patrol, under the trees and the vehicles.
     for (final patrol in patrols) {
@@ -198,10 +202,7 @@ class _BackdropPainter extends CustomPainter {
       final angle = (clock.value * patrol.laps + patrol.start) * 2 * pi;
       final rx = patrol.reach.width * size.width;
       final ry = patrol.reach.height * size.height;
-      final at = Offset(
-        patrol.center.dx * size.width + cos(angle) * rx,
-        patrol.center.dy * size.height + sin(angle) * ry,
-      );
+      final at = _place(patrol, size, clock.value);
       // The way it drives: the tangent, turned around for the other way.
       final way = patrol.laps.sign.toDouble();
       final dx = -sin(angle) * rx * way;
@@ -226,3 +227,26 @@ class _BackdropPainter extends CustomPainter {
   @override
   bool shouldRepaint(_BackdropPainter old) => false;
 }
+
+/// Where [patrol] stands on a screen of [size] at [time] (0 to 1, one pass
+/// of the clock).
+Offset _place(_Patrol patrol, Size size, double time) {
+  final angle = (time * patrol.laps + patrol.start) * 2 * pi;
+  return Offset(
+    (patrol.center.dx + cos(angle) * patrol.reach.width) * size.width,
+    (patrol.center.dy + sin(angle) * patrol.reach.height) * size.height,
+  );
+}
+
+/// Where every patrol of the start page stands on a screen of [size] at
+/// [time], for the test that keeps them apart.
+@visibleForTesting
+List<Offset> backdropPlaces(Size size, double time) => [
+  for (final patrol
+      in size.width < 600 ? _BackdropPainter._narrow : _BackdropPainter._wide)
+    _place(patrol, size, time),
+];
+
+/// How big a vehicle of the start page is drawn on a screen of [size].
+@visibleForTesting
+double backdropTank(Size size) => (size.shortestSide * 0.1).clamp(34.0, 58.0);

@@ -14,8 +14,10 @@ import 'panel.dart';
 import '../../l10n/l10n.dart';
 
 /// Rank with the way to the next one and the rating in one line. The
-/// badges fold out on demand. A sunken box with the hairline, values in
-/// mono, so it reads as status and leaves the accent to the ways to play.
+/// badges fold out on demand. A sunken card with the hairline and the
+/// radius of the cards for the ways to play beside it, values in mono, so
+/// it reads as status and leaves the accent to the ways to play. Testers
+/// found the small square box out of place among the round cards.
 class PilotCard extends StatefulWidget {
   const PilotCard({required this.progress, this.owned, super.key});
 
@@ -54,13 +56,10 @@ class _PilotCardState extends State<PilotCard> {
         final commander =
             widget.owned?.value.contains(Product.commander) ?? false;
         return Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: HzSpace.s12,
-            vertical: HzSpace.s8,
-          ),
+          padding: const EdgeInsets.all(HzSpace.s16),
           decoration: ShapeDecoration(
             color: GameColors.sunken,
-            shape: GameShapes.chip(),
+            shape: GameShapes.card(),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -68,7 +67,7 @@ class _PilotCardState extends State<PilotCard> {
             children: [
               Row(
                 children: [
-                  RankBadge(level: rank.level, size: 28),
+                  RankBadge(level: rank.level, size: 40),
                   const SizedBox(width: HzSpace.s12),
                   Expanded(
                     child: Column(
@@ -83,7 +82,7 @@ class _PilotCardState extends State<PilotCard> {
                         LinearProgressIndicator(
                           value: rank.progress,
                           minHeight: HzSpace.s4,
-                          borderRadius: BorderRadius.zero,
+                          borderRadius: BorderRadius.circular(HzSpace.s4),
                           backgroundColor: GameColors.line,
                           color: GameColors.text,
                         ),

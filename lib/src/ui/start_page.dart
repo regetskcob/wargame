@@ -18,8 +18,8 @@ import 'account_page.dart';
 import 'launch_view.dart';
 import 'theme.dart';
 import 'widgets/leaderboard.dart';
+import 'widgets/career_sheet.dart';
 import 'widgets/nearby_rooms.dart';
-import 'widgets/pilot_card.dart';
 import 'widgets/room_list.dart';
 import 'widgets/rooms_busy_notice.dart';
 import 'widgets/server_notice.dart';
@@ -102,9 +102,10 @@ class StartPage extends StatelessWidget {
                 label: tr('Rang und Abzeichen', 'Rank and badges'),
                 badge: badges == 0 ? null : '$badges',
                 onTap: () => unawaited(
-                  _sheet(
+                  showCareerSheet(
                     context,
-                    PilotCard(progress: game.progress, owned: game.shop?.owned),
+                    progress: game.progress,
+                    owned: game.shop?.owned,
                   ),
                 ),
               ),
