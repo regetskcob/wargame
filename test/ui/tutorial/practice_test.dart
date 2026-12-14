@@ -110,4 +110,47 @@ void main() {
     }
     expect(practice.charges, 3);
   });
+
+  test('it carries on from where the demonstration stood', () {
+    final practice = TutorialPractice(
+      touch: true,
+      bounds: bounds,
+      start: const PracticeStart(
+        pos: Offset(300, 500),
+        heading: 1,
+        turret: 2,
+        enemies: [(Offset(700, 400), -pi / 2)],
+      ),
+    );
+    expect(practice.pos, const Offset(300, 500));
+    expect(practice.heading, 1);
+    expect(practice.turret, 2);
+    final shown = practice.targets.first;
+    expect(shown.at, const Offset(700, 400));
+    expect(shown.heading, -pi / 2);
+    // The one from the scene stands; the one added grows in.
+    expect(TutorialPractice.appearing(shown.shown), 1);
+    expect(TutorialPractice.appearing(practice.targets.last.shown), 0);
+  });
+
+  test('the ring keeps clear of the controls and away from the tank', () {
+    const controls = [
+      Rect.fromLTWH(0, 600, 300, 200),
+      Rect.fromLTWH(700, 520, 300, 280),
+    ];
+    final practice = TutorialPractice(
+      touch: true,
+      bounds: bounds,
+      goal: PracticeGoal.reach,
+      avoid: controls,
+    );
+    final ring = practice.ring!;
+    for (final area in controls) {
+      expect(area.inflate(practice.tankSize * 0.8).contains(ring), isFalse);
+    }
+    expect(
+      (ring - practice.pos).distance,
+      greaterThan(practice.tankSize * 2.5),
+    );
+  });
 }

@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wargame/src/ui/theme.dart';
+import 'package:wargame/src/ui/widgets/touch_controls.dart';
 import 'package:wargame/src/net/room.dart';
 import 'package:wargame/src/tv/tv_input.dart';
 import 'package:wargame/src/ui/tutorial/demo_painter.dart';
+import 'package:wargame/src/ui/tutorial/practice.dart';
 import 'package:wargame/src/ui/tutorial/tutorial_overlay.dart';
 import 'package:wargame/src/ui/tutorial/tutorial_steps.dart';
 import 'package:wargame/src/vision/vision_support.dart';
@@ -43,6 +45,7 @@ void main() {
       .widgetList<CustomPaint>(find.byType(CustomPaint))
       .map((p) => p.painter)
       .whereType<DemoPainter>()
+      .where((p) => !p.fingers)
       .single;
 
   Future<void> next(WidgetTester tester) async {
@@ -236,6 +239,69 @@ void main() {
     expect(painter(tester).practice, isNull);
   });
 
+  // Testers saw the tank jump, the sticks change and a ring pop up out of
+  // nowhere when their thumb landed: the training ground carries on from
+  // the demonstration, on the very controls it showed.
+  for (final (index, scene) in [(0, DemoScene.drive), (2, DemoScene.fire)]) {
+    testWidgets(
+      'taking over the ${scene.name} card keeps everything in place',
+      (tester) async {
+        const size = Size(430, 932);
+        await pump(tester, touch: true, size: size);
+        for (var i = 0; i < index; i++) {
+          await next(tester);
+        }
+        await tester.pump(const Duration(milliseconds: 700));
+        // The game's own controls already show the demonstration.
+        final controls = tester.widget<Opacity>(
+          find
+              .ancestor(
+                of: find.byType(TouchControls),
+                matching: find.byType(Opacity),
+              )
+              .first,
+        );
+        expect(controls.opacity, 1);
+        if (scene == DemoScene.drive) {
+          expect(
+            tester
+                .widget<TouchControls>(find.byType(TouchControls))
+                .pose!
+                .value,
+            isA<StickPose>().having((p) => p.drive, 'drive', isNotNull),
+          );
+        }
+        final demo = painter(tester);
+        final was = demo.handover(size);
+        final areas = demo.controlAreas(size);
+        final gesture = await tester.startGesture(const Offset(60, 880));
+        await tester.pump();
+        final practice = painter(tester).practice!;
+        expect((practice.pos - was.pos).distance, lessThan(1));
+        expect(practice.heading, was.heading);
+        expect(practice.turret, was.turret);
+        if (scene == DemoScene.drive) {
+          final ring = practice.ring!;
+          expect(practice.trail, isNotEmpty);
+          // Away from the tank and clear of every stick and button.
+          expect(
+            (ring - practice.pos).distance,
+            greaterThan(practice.tankSize * 1.5),
+          );
+          // Not on the aim assist's button, where testers found it.
+          expect(areas.any((area) => area.contains(ring)), isFalse);
+          // It grows in rather than popping up.
+          expect(TutorialPractice.appearing(practice.age), lessThan(0.2));
+        } else {
+          expect(practice.targets.first.at, was.enemies.first.$1);
+          expect(practice.targets.first.heading, was.enemies.first.$2);
+          expect(TutorialPractice.appearing(practice.targets.first.shown), 1);
+        }
+        await gesture.up();
+      },
+    );
+  }
+
   // In portrait the card keeps its text while practising; in landscape
   // there is no room for that, the text folds and the stage stays usable.
   testWidgets('a phone in landscape keeps room to practise under the card', (
@@ -264,7 +330,10 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
     }
     await tester.sendKeyUpEvent(LogicalKeyboardKey.keyW);
-    expect(practice.pos.dy, lessThan(start.dy));
+    // Ahead is where the demonstrated tank pointed when W took over.
+    final moved = practice.pos - start;
+    final ahead = TutorialPractice.dir(practice.heading);
+    expect(moved.dx * ahead.dx + moved.dy * ahead.dy, greaterThan(20));
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
     await tester.pump();
     expect(onCard('Fahren'), findsOneWidget);

@@ -80,13 +80,17 @@ class _TutorialOverlayState extends State<TutorialOverlay>
   TutorialPractice? _practice;
   var _input = TouchInput();
   final _special = ValueNotifier<(SpecialWeapon, int)?>(null);
+
+  /// The demonstration on the game's own touch controls.
+  final _pose = ValueNotifier<StickPose?>(null);
+  EdgeInsets _insets = EdgeInsets.zero;
   late final _ticker = createTicker(_tick);
   var _lastTick = Duration.zero;
 
-  late final _scene = AnimationController(
-    vsync: this,
-    duration: TutorialOverlay.scenePass,
-  )..repeat();
+  late final _scene =
+      AnimationController(vsync: this, duration: TutorialOverlay.scenePass)
+        ..addListener(_showPose)
+        ..repeat();
 
   late final _auto =
       AnimationController(vsync: this, duration: TutorialOverlay.tourCard)
@@ -102,6 +106,13 @@ class _TutorialOverlayState extends State<TutorialOverlay>
 
   /// Only the controls cards can be tried out.
   bool get _canPractice => _index < controlSteps(touch: _touch);
+
+  /// Whether the game's touch controls lie over the stage from the start
+  /// and act the scene out: the sticks, the assist and the special button
+  /// the player takes over are the ones the card showed, in the same place.
+  /// The defense scene keeps the stage for its build bar.
+  bool get _liveControls =>
+      _touch && _canPractice && _step.scene != DemoScene.defense;
 
   /// On a television the practice tank takes the remote or controller, as
   /// the touch sticks drive it on a phone.
@@ -144,6 +155,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
     _ticker.dispose();
     _practice?.dispose();
     _special.dispose();
+    _pose.dispose();
     _scene.dispose();
     _auto.dispose();
     _focus.dispose();
@@ -183,6 +195,9 @@ class _TutorialOverlayState extends State<TutorialOverlay>
       ..stop()
       ..reset();
     setState(() {
+      // It carries on from where the demonstration stood, so the tank,
+      // the enemies and the sticks stay put when the thumb lands.
+      final demo = _painter(_step);
       _practice = TutorialPractice(
         touch: _touch || onTv,
         bounds: _practiceBounds,
@@ -191,7 +206,10 @@ class _TutorialOverlayState extends State<TutorialOverlay>
             ? PracticeGoal.reach
             : PracticeGoal.hit,
         input: _input,
+        start: demo.handover(_stageSize),
+        avoid: _touch ? demo.controlAreas(_stageSize) : const [],
       );
+      _pose.value = null;
     });
     if (!_ticker.isActive) {
       _lastTick = Duration.zero;
@@ -204,8 +222,35 @@ class _TutorialOverlayState extends State<TutorialOverlay>
     _practice?.dispose();
     _practice = null;
     _special.value = null;
+    _pose.value = null;
     // Fresh sticks for the next card, nothing still held from this one.
     _input = TouchInput();
+  }
+
+  DemoPainter _painter(TutorialStep step, {bool fingers = false}) =>
+      DemoPainter(
+        scene: step.scene,
+        touch: _touch,
+        pad: onTv ? tvPadForTutorial : null,
+        clock: _scene,
+        top: _cardBottom,
+        practice: _practice,
+        invite: _canPractice && _practice == null,
+        insets: _insets,
+        liveControls: _liveControls && _practice == null,
+        fingers: fingers,
+      );
+
+  /// Moves the touch controls with the demonstration, frame by frame.
+  void _showPose() {
+    if (!_liveControls || _practice != null || _stageSize.isEmpty) {
+      return;
+    }
+    final demo = _painter(_step);
+    _pose.value = demo.stickPose(_stageSize);
+    _special.value = _step.scene == DemoScene.special
+        ? (SpecialWeapon.grenades, demo.specialCharges(_stageSize))
+        : null;
   }
 
   Rect get _practiceBounds =>
@@ -399,24 +444,12 @@ class _TutorialOverlayState extends State<TutorialOverlay>
   }
 
   Widget _stage(TutorialStep step) {
+    _insets = MediaQuery.paddingOf(context);
     return Stack(
       children: [
         Positioned.fill(
           child: _mouse(
-            RepaintBoundary(
-              child: CustomPaint(
-                painter: DemoPainter(
-                  scene: step.scene,
-                  touch: _touch,
-                  pad: onTv ? tvPadForTutorial : null,
-                  clock: _scene,
-                  top: _cardBottom,
-                  practice: _practice,
-                  invite: _canPractice && _practice == null,
-                  insets: MediaQuery.paddingOf(context),
-                ),
-              ),
-            ),
+            RepaintBoundary(child: CustomPaint(painter: _painter(step))),
           ),
         ),
         // The game's own sticks lie over the stage, unseen until a thumb
@@ -427,13 +460,21 @@ class _TutorialOverlayState extends State<TutorialOverlay>
             child: Listener(
               onPointerDown: (_) => _takeOver(),
               child: Opacity(
-                opacity: _practice == null ? 0 : 1,
+                opacity: _practice == null && !_liveControls ? 0 : 1,
                 child: TouchControls(
                   key: ValueKey(_index),
                   input: _input,
                   special: _special,
+                  pose: _pose,
                 ),
               ),
+            ),
+          ),
+        // The thumb of the demonstration, over the controls it works.
+        if (_liveControls && _practice == null)
+          Positioned.fill(
+            child: IgnorePointer(
+              child: CustomPaint(painter: _painter(step, fingers: true)),
             ),
           ),
         SafeArea(

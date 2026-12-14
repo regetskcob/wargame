@@ -80,6 +80,13 @@ another file holds them, the section says so.
     for the next step; only a phone in landscape folds it, to leave room
     for the ring) and shows the task and its progress; once done, NEXT lights up in amber and the
     card waits for the player instead of moving on.
+  - Taking over keeps everything in place: the training ground carries on
+    from the frame the demonstration was in (tank, turret, enemies and
+    track marks), and on touch the demonstration already plays on the
+    game's own sticks, assist and special button, so nothing changes look
+    when the thumb lands. The ring grows in with a flag, a ripple and a
+    dashed line from the tank, placed clear of the controls; new targets
+    rise in rather than pop up.
   - The sticks and buttons sit where and as large as the game draws them.
     On a television the remote's swipes never turn the card, and a click
     presses the button in focus (while practising it fires).

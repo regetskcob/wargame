@@ -32,6 +32,7 @@ class TouchControls extends StatelessWidget {
     required this.special,
     this.assist = true,
     this.onLook,
+    this.pose,
     super.key,
   });
 
@@ -47,21 +48,48 @@ class TouchControls extends StatelessWidget {
   /// turret points from the middle of the screen to the spot.
   final ValueChanged<Offset>? onLook;
 
+  /// The tutorial's demonstration on these very controls: while it plays,
+  /// the knobs, the assist and the special button move as a thumb would
+  /// move them. Drawn copies stood elsewhere and looked a little different,
+  /// so the controls jumped when the player took over.
+  final ValueListenable<StickPose?>? pose;
+
   /// Share of the stick radius past which the aim stick fires.
   static const fireRing = 0.62;
 
+  /// The room the controls keep from the screen's edges.
+  static const margin = EdgeInsets.symmetric(
+    horizontal: HzSpace.s12,
+    vertical: HzSpace.s8,
+  );
+
+  /// Diameter of a stick in a room of [room].
+  static double stickSize(Size room) =>
+      (min(room.width, room.height) * 0.36).clamp(112.0, 160.0);
+
+  /// How far a knob travels from its centre, for a stick of [size].
+  static double knobTravel(double size) => size / 2 - size * 0.17;
+
   @override
   Widget build(BuildContext context) {
+    final pose = this.pose;
+    if (pose == null) {
+      return _build(context, null);
+    }
+    return ValueListenableBuilder<StickPose?>(
+      valueListenable: pose,
+      builder: (context, value, _) => _build(context, value),
+    );
+  }
+
+  Widget _build(BuildContext context, StickPose? pose) {
     return SafeArea(
-      minimum: const EdgeInsets.symmetric(
-        horizontal: HzSpace.s12,
-        vertical: HzSpace.s8,
-      ),
+      minimum: margin,
       child: LayoutBuilder(
         builder: (context, constraints) {
           final width = constraints.maxWidth;
           final height = constraints.maxHeight;
-          final stick = (min(width, height) * 0.36).clamp(112.0, 160.0);
+          final stick = stickSize(constraints.biggest);
           // The top third stays free for the HUD, the middle for the view.
           // Upright phones have the height to spare and keep more of it.
           final upright = height > width;
@@ -94,6 +122,7 @@ class TouchControls extends StatelessWidget {
                   size: stick,
                   label: tr('Fahren', 'Drive'),
                   homeOnRight: false,
+                  pose: pose?.drive,
                   onChanged: (v) =>
                       input.drive = v.distance > 0.18 ? (v.dx, v.dy) : null,
                   onReleased: () => input.drive = null,
@@ -110,6 +139,7 @@ class TouchControls extends StatelessWidget {
                     label: tr('Zielen · Feuer', 'Aim · Fire'),
                     homeOnRight: true,
                     ring: fireRing,
+                    pose: pose?.aim,
                     onChanged: (v) {
                       input.aimHeld = true;
                       if (v.distance > 0.18) {
@@ -132,7 +162,7 @@ class TouchControls extends StatelessWidget {
                     top: buttonTop + _SpecialButton.size - _AssistToggle.height,
                     child: child!,
                   ),
-                  child: _AssistToggle(input: input),
+                  child: _AssistToggle(input: input, shown: pose?.assist),
                 ),
               Positioned(
                 right: 8,
@@ -144,6 +174,7 @@ class TouchControls extends StatelessWidget {
                       : _SpecialButton(
                           weapon: loadout.$1,
                           charges: loadout.$2,
+                          shown: pose?.special ?? false,
                           onHeld: (held) => input.special = held,
                         ),
                 ),
@@ -242,11 +273,14 @@ class _LookToFireState extends State<_LookToFire> {
 /// Switches the aim assist on and off. It starts on: on a phone the turret
 /// finding the enemy by itself leaves both thumbs for driving and dodging.
 class _AssistToggle extends StatefulWidget {
-  const _AssistToggle({required this.input});
+  const _AssistToggle({required this.input, this.shown});
 
   static const height = HzSize.touch;
 
   final TouchInput input;
+
+  /// The state the tutorial's demonstration shows, over the real one.
+  final bool? shown;
 
   @override
   State<_AssistToggle> createState() => _AssistToggleState();
@@ -274,7 +308,7 @@ class _AssistToggleState extends State<_AssistToggle> {
 
   @override
   Widget build(BuildContext context) {
-    final on = widget.input.assist;
+    final on = widget.shown ?? widget.input.assist;
     // On is a selection: the 2 px line in the accent on its tint, the word
     // AN/AUS says it as well.
     final color = on ? GameColors.accentText : GameColors.textMuted;
@@ -340,6 +374,7 @@ class _SpecialButton extends StatefulWidget {
     required this.weapon,
     required this.charges,
     required this.onHeld,
+    this.shown = false,
   });
 
   static const size = 68.0;
@@ -347,6 +382,9 @@ class _SpecialButton extends StatefulWidget {
   final SpecialWeapon weapon;
   final int charges;
   final ValueChanged<bool> onHeld;
+
+  /// Held in the tutorial's demonstration.
+  final bool shown;
 
   @override
   State<_SpecialButton> createState() => _SpecialButtonState();
@@ -387,6 +425,7 @@ class _SpecialButtonState extends State<_SpecialButton> {
 
   @override
   Widget build(BuildContext context) {
+    final down = _down || widget.shown;
     final color = widget.weapon.color;
     final mark = GameType.hudMark.copyWith(
       color: GameColors.text,
@@ -404,13 +443,13 @@ class _SpecialButtonState extends State<_SpecialButton> {
         // line lies over the face, so pressing never moves the label.
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(HzSoft.card),
-          color: (_down ? GameColors.accentTint : GameColors.sunken).withValues(
+          color: (down ? GameColors.accentTint : GameColors.sunken).withValues(
             alpha: 0.85,
           ),
         ),
         foregroundDecoration: BoxDecoration(
           borderRadius: BorderRadius.circular(HzSoft.card),
-          border: _down
+          border: down
               ? Border.all(
                   color: GameColors.accentText,
                   width: HzLine.selection,
@@ -449,6 +488,7 @@ class _FloatingStick extends StatefulWidget {
     required this.onChanged,
     required this.onReleased,
     this.ring,
+    this.pose,
   });
 
   final double size;
@@ -459,6 +499,10 @@ class _FloatingStick extends StatefulWidget {
 
   /// Radius share that is marked as a ring, for the fire threshold.
   final double? ring;
+
+  /// Where the tutorial's demonstration holds the knob while no thumb is
+  /// down, as a share of its travel.
+  final Offset? pose;
 
   @override
   State<_FloatingStick> createState() => _FloatingStickState();
@@ -475,7 +519,7 @@ class _FloatingStickState extends State<_FloatingStick> {
   /// it was lifted and put down once more.
   final _others = <int, Offset>{};
 
-  double get _radius => widget.size / 2 - widget.size * 0.17;
+  double get _radius => TouchControls.knobTravel(widget.size);
 
   void _down(PointerDownEvent e, Size zone) {
     if (!mounted) {
@@ -563,10 +607,13 @@ class _FloatingStickState extends State<_FloatingStick> {
         // The picture of the controls shows both thumbs at work, see
         // Env.shotSticks: driving ahead to the right, aiming up left past
         // the fire ring.
-        final posed = Env.shotSticks && _origin == null;
+        final demo = _origin == null ? widget.pose : null;
+        final posed = (Env.shotSticks || demo != null) && _origin == null;
         final active = _origin != null || posed;
         final centre = _origin ?? home;
-        final knob = posed
+        final knob = demo != null
+            ? demo * _radius
+            : posed
             ? Offset(widget.homeOnRight ? -0.55 : 0.35, -0.75) * _radius
             : _knob;
         return Listener(
@@ -741,4 +788,28 @@ class _StickFace extends StatelessWidget {
       ],
     );
   }
+}
+
+/// What the tutorial shows on the controls while it demonstrates: the knobs
+/// as shares of their travel (null rests), the assist's state (null is the
+/// real one) and whether the special button is held.
+@immutable
+class StickPose {
+  const StickPose({this.drive, this.aim, this.assist, this.special = false});
+
+  final Offset? drive;
+  final Offset? aim;
+  final bool? assist;
+  final bool special;
+
+  @override
+  bool operator ==(Object other) =>
+      other is StickPose &&
+      other.drive == drive &&
+      other.aim == aim &&
+      other.assist == assist &&
+      other.special == special;
+
+  @override
+  int get hashCode => Object.hash(drive, aim, assist, special);
 }

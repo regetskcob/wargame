@@ -8,6 +8,10 @@ von `main`. Die Store-Texte eines Release liegen in
 Fassung von [`CHANGELOG.md`](CHANGELOG.md) und wird mit ihr zusammen
 gepflegt.
 
+## Unreleased
+
+- Das Übernehmen in der Einweisung springt nicht mehr: Panzer, Gegner und Sticks bleiben, wo die Vorführung sie hatte, und der Zielkreis wächst ein, markiert mit Fahne und einer Linie vom Panzer.
+
 ## 1.11.1 (31) – 2026-12-14
 
 - Die Karriere öffnet als Blatt, das sich bis zur Leiter aller Ränge

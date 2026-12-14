@@ -7,14 +7,42 @@ import '../../game/touch_input.dart';
 
 /// An enemy tank standing still on the training ground, to be shot at.
 class PracticeTarget {
-  PracticeTarget(this.at);
+  PracticeTarget(this.at, {this.heading = pi / 2, this.shown = 0});
 
   Offset at;
+
+  /// Which way the hull points: the one the demonstration showed keeps its
+  /// own.
+  double heading;
+
+  /// Seconds since it (re)appeared, to fade it in rather than pop it up.
+  /// One taken over from the demonstration starts as fully there.
+  double shown;
 
   /// Seconds until it is back after a hit, 0 while it stands.
   double down = 0;
 
   bool get standing => down <= 0;
+}
+
+/// Where the demonstration stood when the player took over: their tank,
+/// the enemies and the track marks carry on from there.
+class PracticeStart {
+  const PracticeStart({
+    required this.pos,
+    this.heading = 0,
+    this.turret = 0,
+    this.enemies = const [],
+    this.trail = const [],
+  });
+
+  final Offset pos;
+  final double heading;
+  final double turret;
+
+  /// Enemy tanks of the scene and their hull angles.
+  final List<(Offset, double)> enemies;
+  final List<(Offset, double)> trail;
 }
 
 class PracticeShell {
@@ -65,18 +93,39 @@ class TutorialPractice extends ChangeNotifier {
     this.grenades = false,
     this.goal = PracticeGoal.hit,
     TouchInput? input,
+    PracticeStart? start,
+    this.avoid = const [],
   }) : input = input ?? TouchInput(),
        _bounds = bounds,
        pos = bounds.center {
+    if (start != null) {
+      pos = _clamp(start.pos);
+      heading = start.heading;
+      turret = start.turret;
+      trail.addAll(start.trail);
+    }
+    _nextSpot = 0;
     if (goal == PracticeGoal.reach) {
-      ring = _spot(0);
+      ring = _ringSpot();
     } else {
-      for (var i = 0; i < 2; i++) {
-        targets.add(PracticeTarget(_spot(i)));
+      for (final (at, hull) in start?.enemies ?? const <(Offset, double)>[]) {
+        targets.add(PracticeTarget(at, heading: hull, shown: _appear));
+      }
+      while (targets.length < 2) {
+        targets.add(PracticeTarget(_freeSpot()));
       }
     }
-    _nextSpot = 2;
   }
+
+  /// Seconds a new target or the ring takes to appear.
+  static const _appear = 0.45;
+
+  /// Where the touch controls lie: no ring or target is put under a thumb
+  /// or behind a button.
+  final List<Rect> avoid;
+
+  /// Seconds since the player took over.
+  double age = 0;
 
   /// The task of this card: the play test found the tutorial only acted
   /// the controls out, a task makes the player use them.
@@ -161,6 +210,9 @@ class TutorialPractice extends ChangeNotifier {
     (0.5, 0.18),
     (0.9, 0.55),
     (0.1, 0.55),
+    (0.25, 0.3),
+    (0.75, 0.3),
+    (0.5, 0.35),
   ];
 
   /// The same size as the demo scenes draw their tank in.
@@ -189,7 +241,8 @@ class TutorialPractice extends ChangeNotifier {
     );
   }
 
-  PracticeTarget? _nearest() {
+  /// The standing target the aim assist turns onto.
+  PracticeTarget? nearest() {
     PracticeTarget? best;
     for (final t in targets) {
       if (t.standing &&
@@ -203,6 +256,10 @@ class TutorialPractice extends ChangeNotifier {
   /// Moves everything on by [dt] seconds; [pressed] are the keys held now.
   void tick(double dt, {Set<LogicalKeyboardKey> pressed = const {}}) {
     dt = min(dt, 0.05);
+    age += dt;
+    for (final t in targets) {
+      t.shown += dt;
+    }
     keys = pressed;
     _drive(dt);
     final fire = _aim(dt);
@@ -271,7 +328,7 @@ class TutorialPractice extends ChangeNotifier {
     double? want;
     var fire = false;
     if (touch) {
-      final target = _nearest();
+      final target = nearest();
       if (input.aimHeld && input.aim != null) {
         want = input.aim;
         fire = input.aimFire;
@@ -363,7 +420,10 @@ class TutorialPractice extends ChangeNotifier {
       }
       t.down -= dt;
       if (t.standing) {
-        t.at = _freeSpot();
+        t
+          ..at = _freeSpot()
+          ..heading = pi / 2
+          ..shown = 0;
       }
     }
   }
@@ -376,15 +436,71 @@ class TutorialPractice extends ChangeNotifier {
     }
   }
 
-  /// The next place for a target that is clear of the tank and the others.
+  /// Below the task's pill under the card, with room to spare.
+  double get _topEdge => _bounds.top + ringRadius + 26;
+
+  static double _gap(Rect r, Offset p) {
+    final dx = max(0.0, max(r.left - p.dx, p.dx - r.right));
+    final dy = max(0.0, max(r.top - p.dy, p.dy - r.bottom));
+    return sqrt(dx * dx + dy * dy);
+  }
+
+  /// The place for the ring: a fair drive from the tank and as far off the
+  /// controls as the stage allows, below the task's pill. On a phone the
+  /// sticks and buttons fill much of the stage, so it searches a grid
+  /// rather than taking the next of a few fixed places.
+  Offset _ringSpot() {
+    final r = ringRadius;
+    final left = _bounds.left + r + 8;
+    final right = max(left, _bounds.right - r - 8);
+    final top = _topEdge;
+    final bottom = max(top, _bounds.bottom - r);
+    Offset? best;
+    var bestScore = double.negativeInfinity;
+    for (var i = 0; i <= 8; i++) {
+      for (var j = 0; j <= 5; j++) {
+        final at = Offset(
+          left + (right - left) * i / 8,
+          top + (bottom - top) * j / 5,
+        );
+        final drive = (at - pos).distance;
+        final gap = avoid.isEmpty
+            ? r * 2
+            : avoid.map((a) => _gap(a, at)).reduce(min).clamp(0.0, r * 2);
+        // Off the controls first, then a drive of two to four tank lengths.
+        final far = (drive / tankSize).clamp(0.0, 4.0);
+        final score = gap * 3 + (far < 2 ? far * r - r * 4 : far * r * 0.25);
+        if (score > bestScore) {
+          bestScore = score;
+          best = at;
+        }
+      }
+    }
+    return best ?? _spot(0);
+  }
+
+  /// How far in (0 to 1) something that appeared [seconds] ago is.
+  static double appearing(double seconds) =>
+      (seconds / _appear).clamp(0.0, 1.0);
+
+  /// The next place for a target that is clear of the tank, the others and
+  /// the controls.
   Offset _freeSpot() {
-    for (var i = 0; i < _spots.length; i++) {
-      final at = _spot(_nextSpot++);
-      final clear =
-          (at - pos).distance > tankSize * 2.5 &&
-          targets.every((t) => !t.standing || (t.at - at).distance > tankSize);
-      if (clear) {
-        return at;
+    final room = tankSize * 2.5;
+    // Below the task's pill under the card, and a ring's width off the
+    // controls.
+    final topEdge = _topEdge;
+    bool free(Offset at, double need) =>
+        at.dy > topEdge &&
+        (at - pos).distance > need &&
+        targets.every((t) => !t.standing || (t.at - at).distance > tankSize) &&
+        avoid.every((r) => _gap(r, at) > tankSize * 0.9);
+    for (final need in [room, tankSize * 1.5]) {
+      for (var i = 0; i < _spots.length; i++) {
+        final at = _spot(_nextSpot++);
+        if (free(at, need)) {
+          return at;
+        }
       }
     }
     return _spot(_nextSpot++);

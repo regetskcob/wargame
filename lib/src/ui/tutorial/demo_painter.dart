@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:ui' show PictureRecorder;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -33,6 +34,8 @@ class DemoPainter extends CustomPainter {
     this.practice,
     this.invite = false,
     this.insets = EdgeInsets.zero,
+    this.liveControls = false,
+    this.fingers = false,
   }) : super(repaint: Listenable.merge([clock, practice]));
 
   final DemoScene scene;
@@ -58,6 +61,17 @@ class DemoPainter extends CustomPainter {
   /// clear of: the sticks and buttons are drawn where the game puts them.
   final EdgeInsets insets;
 
+  /// Whether the game's own touch controls lie over the stage and show the
+  /// demonstration ([stickPose]): then only the thumb is drawn here.
+  final bool liveControls;
+
+  /// The layer over those controls: only the thumb working them and the
+  /// invitation, which would lie under the knobs otherwise.
+  final bool fingers;
+
+  /// Where the thumb goes while the scene itself is drawn elsewhere.
+  Canvas? _fingerCanvas;
+
   static const _hull = Color(0xFF6B7F3A);
 
   /// The ground of the drawn HUD plates over the training ground: sunken,
@@ -80,14 +94,16 @@ class DemoPainter extends CustomPainter {
 
   /// The room of the touch controls: the safe area with their margin.
   Rect get _controls => Rect.fromLTRB(
-    max(insets.left, 10),
-    max(insets.top, 8),
-    _w - max(insets.right, 10),
-    _h - max(insets.bottom, 8),
+    max(insets.left, TouchControls.margin.left),
+    max(insets.top, TouchControls.margin.top),
+    _w - max(insets.right, TouchControls.margin.right),
+    _h - max(insets.bottom, TouchControls.margin.bottom),
   );
 
-  double get _stickRadius =>
-      (min(_controls.width, _controls.height) * 0.36).clamp(112.0, 160.0) / 2;
+  double get _stickRadius => TouchControls.stickSize(_controls.size) / 2;
+
+  /// How far the knob moves from the stick's centre.
+  double get _travel => TouchControls.knobTravel(_stickRadius * 2);
   Offset get _leftStick => Offset(
     _controls.left + _stickRadius + 6,
     _controls.bottom - _stickRadius - 6,
@@ -128,15 +144,39 @@ class DemoPainter extends CustomPainter {
   /// The inventory slot at the left edge.
   Offset get _slot => Offset(34, top + (_h - top) * 0.3);
 
-  @override
-  void paint(Canvas canvas, Size size) {
+  void _at(Size size) {
     _size = size;
     _t = clock.value;
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    _at(size);
+    if (fingers) {
+      if (practice != null) {
+        return;
+      }
+      // The scene runs once more into nothing; only its thumb lands here.
+      final recorder = PictureRecorder();
+      _fingerCanvas = canvas;
+      _scene(Canvas(recorder));
+      _fingerCanvas = null;
+      recorder.endRecording().dispose();
+      _invitation(canvas);
+      return;
+    }
     _ground(canvas);
     if (practice case final practice?) {
       _practice(canvas, practice);
       return;
     }
+    _scene(canvas);
+    if (!liveControls) {
+      _invitation(canvas);
+    }
+  }
+
+  void _scene(Canvas canvas) {
     switch (scene) {
       case DemoScene.drive:
         _drive(canvas);
@@ -159,10 +199,15 @@ class DemoPainter extends CustomPainter {
       case DemoScene.tour:
         break;
     }
+  }
+
+  /// Asks the player to take over, right under the card: where the task
+  /// stands once they do, and clear of the sticks at the bottom.
+  void _invitation(Canvas canvas) {
     if (invite) {
       _pill(
         canvas,
-        Offset(_w / 2, _h - 22),
+        Offset(_w / 2, top + 10),
         pad == TvPadKind.remote
             ? tr(
                 'Probier es selbst: Daumen auf die Fernbedienung',
@@ -195,7 +240,103 @@ class DemoPainter extends CustomPainter {
       old.top != top ||
       old.practice != practice ||
       old.invite != invite ||
-      old.insets != insets;
+      old.insets != insets ||
+      old.liveControls != liveControls ||
+      old.fingers != fingers;
+
+  // ------------------------------------------------------------- handover
+
+  /// What the touch controls show of the scene right now, on a stage of
+  /// [size]; null where the scene leaves them alone.
+  StickPose? stickPose(Size size) {
+    _at(size);
+    return switch (scene) {
+      DemoScene.drive => StickPose(drive: _driveKnob),
+      DemoScene.aim => StickPose(aim: _dir(_aimAngle) * 0.45),
+      DemoScene.fire => StickPose(aim: _dir(_fireAim) * _fireReach),
+      DemoScene.assist => StickPose(assist: _assistOn),
+      DemoScene.special => StickPose(
+        special: _pulse(_specialShots, width: 0.06),
+      ),
+      DemoScene.inventory => const StickPose(),
+      _ => null,
+    };
+  }
+
+  /// Grenades left in the special scene, for the real button.
+  int specialCharges(Size size) {
+    _at(size);
+    return 3 - _specialShots.where((s) => _t > s).length;
+  }
+
+  /// Where everything stands in the scene right now, on a stage of [size]:
+  /// the player's tank takes over from there, so nothing jumps.
+  PracticeStart handover(Size size) {
+    _at(size);
+    switch (scene) {
+      case DemoScene.drive:
+        final (pos, vel) = _drivePath(_t);
+        final heading = _angleOf(vel);
+        return PracticeStart(
+          pos: pos,
+          heading: heading,
+          turret: heading,
+          trail: [
+            for (var i = 59; i > 0; i--)
+              if (_drivePath(_t - i * 0.006) case (final at, final v))
+                (at, _angleOf(v)),
+          ],
+        );
+      case DemoScene.aim:
+        return PracticeStart(pos: _center, turret: _aimAngle);
+      case DemoScene.fire:
+        return PracticeStart(
+          pos: _firePos,
+          turret: _fireAim,
+          enemies: [(_fireEnemy, -pi / 2)],
+        );
+      case DemoScene.assist:
+        return PracticeStart(
+          pos: _assistPos,
+          turret: _assistOn ? _angleOf(_assistEnemyAt(_t) - _assistPos) : 0,
+          enemies: [(_assistEnemyAt(_t), -pi / 2)],
+        );
+      case DemoScene.special:
+        return PracticeStart(
+          pos: _specialPos,
+          turret: _angleOf(_specialEnemy - _specialPos),
+          enemies: [(_specialEnemy, -pi / 2)],
+        );
+      case DemoScene.inventory:
+        return PracticeStart(
+          pos: _inventoryPos,
+          heading: pi / 2,
+          turret: pi / 2,
+        );
+      default:
+        return PracticeStart(pos: _center);
+    }
+  }
+
+  /// Where the touch controls lie on a stage of [size], sticks with their
+  /// labels and the buttons above the aim stick: the ring and the targets
+  /// of the training ground keep clear of them.
+  List<Rect> controlAreas(Size size) {
+    _at(size);
+    final r = _stickRadius;
+    Rect stick(Offset base) =>
+        Rect.fromLTRB(base.dx - r, base.dy - r - 30, base.dx + r, base.dy + r);
+    return [
+      stick(_leftStick),
+      stick(_rightStick),
+      Rect.fromLTRB(
+        _controls.right - 8 - 220,
+        _buttonTop,
+        _controls.right,
+        _buttonTop + _specialSize,
+      ),
+    ];
+  }
 
   // -------------------------------------------------------------- practice
 
@@ -219,15 +360,27 @@ class DemoPainter extends CustomPainter {
         canvas.restore();
       }
     }
+    if (p.ring case final ring?) {
+      _goal(canvas, p, ring);
+    }
     for (final target in p.targets.where((t) => t.standing)) {
+      // A new one rises out of the ground rather than popping up.
+      final grow = Curves.easeOutBack.transform(
+        TutorialPractice.appearing(target.shown),
+      );
+      canvas.save();
+      canvas.translate(target.at.dx, target.at.dy);
+      canvas.scale(max(0.01, grow));
+      canvas.translate(-target.at.dx, -target.at.dy);
       _tank(
         canvas,
         target.at,
-        pi / 2,
+        target.heading,
         _angleOf(p.pos - target.at),
         hull: _enemyHull,
         type: TankType.keiler,
       );
+      canvas.restore();
     }
     for (final lob in p.lobs) {
       final ground = Offset.lerp(lob.from, lob.to, lob.t)!;
@@ -240,6 +393,12 @@ class DemoPainter extends CustomPainter {
       );
     }
     _tank(canvas, p.pos, p.heading, p.turret, flash: p.flash);
+    // The assist's lock, as the card showed it, while the thumb rests.
+    if (p.touch && p.input.assist && !p.input.aimHeld) {
+      if (p.nearest() case final target?) {
+        _lock(canvas, target.at);
+      }
+    }
     for (final shell in p.shells) {
       canvas.drawLine(
         shell.at - shell.dir * 18,
@@ -260,21 +419,6 @@ class DemoPainter extends CustomPainter {
     }
     if (p.mouse case final mouse?) {
       _crosshair(canvas, mouse);
-    }
-    if (p.ring case final ring?) {
-      canvas.drawCircle(
-        ring,
-        p.ringRadius,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 3
-          ..color = GameColors.accentText,
-      );
-      canvas.drawCircle(
-        ring,
-        p.ringRadius,
-        Paint()..color = GameColors.accentText.withValues(alpha: 0.15),
-      );
     }
     _pill(
       canvas,
@@ -335,20 +479,78 @@ class DemoPainter extends CustomPainter {
     }
   }
 
+  /// The ring to drive into, under the tank: it grows in, a ripple runs
+  /// out of it, a flag marks it and a dashed line points the way there
+  /// for the first seconds. A bare circle appearing at once read as part
+  /// of the controls, not as a place to go.
+  void _goal(Canvas canvas, TutorialPractice p, Offset ring) {
+    final grow = Curves.easeOutBack.transform(
+      TutorialPractice.appearing(p.age),
+    );
+    final radius = p.ringRadius * grow;
+    final guide = 1 - ((p.age - 2.5) / 0.6).clamp(0.0, 1.0);
+    if (guide > 0 && grow > 0.5) {
+      final dir = (ring - p.pos) / max(1, (ring - p.pos).distance);
+      final from = p.pos + dir * p.tankSize * 0.7;
+      final to = ring - dir * radius;
+      if ((to - p.pos).distance > p.tankSize) {
+        _dashes(canvas, from, to, alpha: 0.7 * guide);
+      }
+    }
+    final wave = (p.age * 0.8) % 1;
+    canvas.drawCircle(
+      ring,
+      radius * (1 + 0.5 * wave),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2
+        ..color = GameColors.accentText.withValues(alpha: 0.6 * (1 - wave)),
+    );
+    canvas.drawCircle(
+      ring,
+      radius,
+      Paint()..color = GameColors.accentText.withValues(alpha: 0.18),
+    );
+    canvas.drawCircle(
+      ring,
+      radius,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3
+        ..color = GameColors.accentText,
+    );
+    _icon(
+      canvas,
+      ring,
+      HorizontSymbols.flag,
+      p.tankSize * 0.45 * grow,
+      GameColors.accentText,
+    );
+  }
+
   // ---------------------------------------------------------------- scenes
 
   /// A figure eight: the thumb points along the path, or W stays down while
   /// A and D follow the bends.
-  void _drive(Canvas canvas) {
+  /// Where the tank of the drive scene is at [t], and its velocity.
+  (Offset, Offset) _drivePath(double t) {
     final rx = min(_w * 0.24, 260.0);
     final ry = min((_h - top) * 0.2, 90.0);
-    (Offset, Offset) at(double t) {
-      final phi = 2 * pi * t;
-      return (
-        _center + Offset(rx * sin(phi), ry * sin(2 * phi)),
-        Offset(rx * cos(phi), 2 * ry * cos(2 * phi)),
-      );
-    }
+    final phi = 2 * pi * t;
+    return (
+      _center + Offset(rx * sin(phi), ry * sin(2 * phi)),
+      Offset(rx * cos(phi), 2 * ry * cos(2 * phi)),
+    );
+  }
+
+  /// The drive stick's knob: along the path, pushed all the way.
+  Offset get _driveKnob {
+    final (_, vel) = _drivePath(_t);
+    return vel / vel.distance;
+  }
+
+  void _drive(Canvas canvas) {
+    final at = _drivePath;
 
     // Two rows of track marks under the chains, placed and fading like the
     // game's (TankBase._leaveTrail), not a single trail down the middle.
@@ -387,8 +589,7 @@ class DemoPainter extends CustomPainter {
             : tr('Touchfläche · Fahren', 'Touch surface · Drive'),
       );
     } else if (touch) {
-      final dir = vel / vel.distance;
-      final knob = _leftStick + dir * _stickRadius * 0.75;
+      final knob = _leftStick + _driveKnob * _travel;
       _stick(canvas, _leftStick, knob, tr('Fahren', 'Drive'));
       _stick(
         canvas,
@@ -407,10 +608,12 @@ class DemoPainter extends CustomPainter {
     }
   }
 
+  double get _aimAngle => 1.15 * sin(2 * pi * _t);
+
   /// The tank stands, the turret sweeps after the right thumb or the mouse.
   void _aim(Canvas canvas) {
     final pos = _center;
-    final aim = 1.15 * sin(2 * pi * _t);
+    final aim = _aimAngle;
     final dir = _dir(aim);
     // Not up into the card.
     final reach = min(_tankSize * 3.2, pos.dy - top - 24);
@@ -431,7 +634,7 @@ class DemoPainter extends CustomPainter {
         tr('Die Zielhilfe zielt', 'The aim assist aims'),
       );
     } else if (touch) {
-      final knob = _rightStick + dir * _stickRadius * 0.45;
+      final knob = _rightStick + dir * _travel * 0.45;
       _stick(canvas, _leftStick, null, tr('Fahren', 'Drive'));
       _stick(
         canvas,
@@ -453,13 +656,26 @@ class DemoPainter extends CustomPainter {
     }
   }
 
+  Offset get _firePos => Offset(_w * 0.3, _center.dy + _tankSize * 0.4);
+  Offset get _fireEnemy => Offset(_w * 0.7, _center.dy - _tankSize * 0.4);
+  double get _fireAim => _angleOf(_fireEnemy - _firePos) * _ease(_seg(0, 0.25));
+
+  /// Out to the ring to aim, past it to fire, back to rest: how far the aim
+  /// knob is out, as a share of its travel.
+  double get _fireReach => _t < 0.25
+      ? 0.45 * _ease(_seg(0, 0.25))
+      : _t < 0.32
+      ? 0.45 + 0.45 * _ease(_seg(0.25, 0.32))
+      : _t < 0.7
+      ? 0.9
+      : 0.9 * (1 - _ease(_seg(0.7, 0.8)));
+
   /// Two shots onto an enemy tank.
   void _fire(Canvas canvas) {
-    final pos = Offset(_w * 0.3, _center.dy + _tankSize * 0.4);
-    final enemy = Offset(_w * 0.7, _center.dy - _tankSize * 0.4);
-    final target = _angleOf(enemy - pos);
+    final pos = _firePos;
+    final enemy = _fireEnemy;
     final settle = _ease(_seg(0, 0.25));
-    final aim = target * settle;
+    final aim = _fireAim;
     const shots = [0.35, 0.55];
     _duel(canvas, pos, enemy, aim, shots);
     if (pad != null) {
@@ -478,15 +694,8 @@ class DemoPainter extends CustomPainter {
             : tr('Auf die Touchfläche', 'On the touch surface'),
       );
     } else if (touch) {
-      // Out to the ring to aim, past it to fire, back to rest.
-      final reach = _t < 0.25
-          ? 0.45 * settle
-          : _t < 0.32
-          ? 0.45 + 0.45 * _ease(_seg(0.25, 0.32))
-          : _t < 0.7
-          ? 0.9
-          : 0.9 * (1 - _ease(_seg(0.7, 0.8)));
-      final knob = _rightStick + _dir(aim) * _stickRadius * reach;
+      final reach = _fireReach;
+      final knob = _rightStick + _dir(aim) * _travel * reach;
       _stick(canvas, _leftStick, null, tr('Fahren', 'Drive'));
       _stick(
         canvas,
@@ -516,18 +725,24 @@ class DemoPainter extends CustomPainter {
   }
 
   /// A tap on the assist button, then the turret finds the enemy by itself.
-  void _assist(Canvas canvas) {
-    final pos = Offset(_w * 0.32, _center.dy);
+  Offset get _assistPos => Offset(_w * 0.32, _center.dy);
+  bool get _assistOn => _t > 0.12;
+
+  Offset _assistEnemyAt(double t) {
     // It weaves up and down, but stays clear of the buttons above the aim
     // stick on a short stage.
     final swing = min(
       (_h - top) * 0.18,
       max(0.0, _buttonTop - 12 - _tankSize * 0.75 - _center.dy),
     );
-    Offset enemyAt(double t) =>
-        Offset(_w * 0.68, _center.dy + swing * sin(2 * pi * t));
+    return Offset(_w * 0.68, _center.dy + swing * sin(2 * pi * t));
+  }
+
+  void _assist(Canvas canvas) {
+    final pos = _assistPos;
+    final enemyAt = _assistEnemyAt;
     final enemy = enemyAt(_t);
-    final on = _t > 0.12;
+    final on = _assistOn;
     final aim = on ? _angleOf(enemy - pos) : 0.0;
     const shots = [0.35, 0.6, 0.85];
     _duel(canvas, pos, enemy, aim, shots, moving: enemyAt);
@@ -549,11 +764,15 @@ class DemoPainter extends CustomPainter {
   }
 
   /// Over a crate, into the inventory, and set off with a tap or key 1.
+  Offset get _inventoryPos => Offset.lerp(
+    Offset(_w * 0.3, _center.dy),
+    Offset(_w * 0.62, _center.dy),
+    _ease(_seg(0, 0.35)),
+  )!;
+
   void _inventory(Canvas canvas) {
-    final start = Offset(_w * 0.3, _center.dy);
-    final stop = Offset(_w * 0.62, _center.dy);
     final crate = Offset(_w * 0.56, _center.dy);
-    final pos = Offset.lerp(start, stop, _ease(_seg(0, 0.35)))!;
+    final pos = _inventoryPos;
     const type = PowerUpType.shield;
     final picked = _t > 0.31;
     final used = _t > 0.68;
@@ -619,12 +838,16 @@ class DemoPainter extends CustomPainter {
   }
 
   /// A grenade over a wall onto an enemy behind it.
+  Offset get _specialPos => Offset(_w * 0.3, _center.dy + _tankSize * 0.3);
+  Offset get _specialEnemy => Offset(_w * 0.72, _center.dy - _tankSize * 0.2);
+  static const _specialShots = [0.3, 0.62];
+
   void _special(Canvas canvas) {
-    final pos = Offset(_w * 0.3, _center.dy + _tankSize * 0.3);
-    final enemy = Offset(_w * 0.72, _center.dy - _tankSize * 0.2);
+    final pos = _specialPos;
+    final enemy = _specialEnemy;
     final wall = Offset(_w * 0.53, _center.dy);
     const weapon = PowerUpType.grenades;
-    const shots = [0.3, 0.62];
+    const shots = _specialShots;
     final aim = _angleOf(enemy - pos);
     var hit = 0.0;
     for (final shot in shots) {
@@ -1137,6 +1360,9 @@ class DemoPainter extends CustomPainter {
     bool ring = false,
     bool firing = false,
   }) {
+    if (liveControls) {
+      return;
+    }
     final r = _stickRadius;
     final idle = knob == null;
     canvas.drawCircle(
@@ -1230,6 +1456,11 @@ class DemoPainter extends CustomPainter {
     required bool fromLeft,
     double press = 0,
   }) {
+    // Over live controls the thumb is drawn on the layer above them.
+    if (liveControls && _fingerCanvas == null) {
+      return;
+    }
+    final paint = _fingerCanvas ?? canvas;
     final down = Offset(fromLeft ? -0.45 : 0.45, 1);
     final dir = down / down.distance;
     final length = _stickRadius * 1.3;
@@ -1237,9 +1468,9 @@ class DemoPainter extends CustomPainter {
       ..color = const Color(0x66F5E6D3)
       ..strokeWidth = 34
       ..strokeCap = StrokeCap.round;
-    canvas.drawLine(at + dir * 8, at + dir * length, body);
-    canvas.drawCircle(at, 17, Paint()..color = const Color(0xDDF5E6D3));
-    canvas.drawCircle(
+    paint.drawLine(at + dir * 8, at + dir * length, body);
+    paint.drawCircle(at, 17, Paint()..color = const Color(0xDDF5E6D3));
+    paint.drawCircle(
       at,
       17,
       Paint()
@@ -1248,7 +1479,7 @@ class DemoPainter extends CustomPainter {
         ..color = const Color(0xFF8A7A66),
     );
     if (press > 0 && press < 1) {
-      canvas.drawCircle(
+      paint.drawCircle(
         at,
         17 + 26 * press,
         Paint()
@@ -1298,6 +1529,11 @@ class DemoPainter extends CustomPainter {
     );
     final width = 48.0 + max(title.width, hint.width);
     final rect = _assistRect(width);
+    if (liveControls) {
+      title.dispose();
+      hint.dispose();
+      return rect;
+    }
     final plate = RRect.fromRectAndRadius(
       rect,
       const Radius.circular(HzRadius.r6),
@@ -1335,6 +1571,9 @@ class DemoPainter extends CustomPainter {
     int charges, {
     bool lit = false,
   }) {
+    if (liveControls) {
+      return;
+    }
     final at = _specialButton;
     const radius = _specialSize / 2;
     canvas.drawCircle(
@@ -1514,9 +1753,9 @@ class DemoPainter extends CustomPainter {
     }
   }
 
-  void _dashes(Canvas canvas, Offset from, Offset to) {
+  void _dashes(Canvas canvas, Offset from, Offset to, {double alpha = 0.4}) {
     final paint = Paint()
-      ..color = GameColors.accentText.withValues(alpha: 0.4)
+      ..color = GameColors.accentText.withValues(alpha: alpha)
       ..strokeWidth = 2;
     final length = (to - from).distance;
     final dir = (to - from) / length;
