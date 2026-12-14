@@ -1,0 +1,6 @@
+<de-DE>
+Beim Üben in der Einweisung springt nichts mehr: Panzer, Gegner und Sticks bleiben, wo die Vorführung sie hatte. Der Zielkreis wächst mit Fahne ein, eine Linie zeigt vom Panzer hin, und die Aufgabe steht direkt darüber.
+</de-DE>
+<en-US>
+Practising in the briefing no longer jumps: the tank, the enemies and the sticks stay where the demonstration had them. The ring grows in with a flag, a line points to it from the tank, and the task sits right above it.
+</en-US>

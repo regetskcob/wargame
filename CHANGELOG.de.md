@@ -8,7 +8,7 @@ von `main`. Die Store-Texte eines Release liegen in
 Fassung von [`CHANGELOG.md`](CHANGELOG.md) und wird mit ihr zusammen
 gepflegt.
 
-## Unreleased
+## 1.11.2 (32) – 2026-12-14
 
 - Das Übernehmen in der Einweisung springt nicht mehr: Panzer, Gegner und Sticks bleiben, wo die Vorführung sie hatte, und der Zielkreis wächst ein, markiert mit Fahne und einer Linie vom Panzer, die Aufgabe direkt darüber.
 

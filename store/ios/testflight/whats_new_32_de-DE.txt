@@ -1,0 +1,7 @@
+Noch ein kleiner Nachschlag, diesmal nur für die Einweisung.
+
+Wenn ihr beim Üben den Daumen auf den Stick legt, springt nichts mehr: Euer Panzer, die Gegner und die Sticks bleiben genau da, wo die Vorführung sie gerade hatte. Beim Fahren wächst der Zielkreis jetzt mit Fahne ein, eine Linie zeigt vom Panzer hin, und die Aufgabe steht direkt darüber. Spielt die ersten Karten gern einmal durch und sagt mir, ob es sich jetzt ruhig anfühlt.
+
+„Kauf“ weiterhin ruhig alles, in TestFlight wird nichts abgebucht. Feedback gerne per Screenshot direkt aus TestFlight oder an review@panzergefecht.de.
+
+Viel Spaß im Gefecht – Daniel
