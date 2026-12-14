@@ -12,6 +12,15 @@ description: Prepare a store release of Panzergefecht - version bump, local Test
   in German to `CHANGELOG.de.md`. Both files always carry the same versions,
   sections and points; every change to one goes into the other in the same
   commit.
+- **TestFlight "What to Test"**: `store/ios/testflight/whats_new_<build>_<de-DE|en-US>.txt`,
+  written like a short note to friends, as in build 30: open with what
+  testers may do freely ("„Kauf“ ruhig alles. In TestFlight wird nichts
+  abgebucht …" while purchases are in), then what is new and how to try it
+  (two devices, a second device for restore), then where feedback goes
+  (screenshot from TestFlight or review@panzergefecht.de), and end with a
+  sign-off from Daniel ("Viel Spaß im Gefecht – Daniel" / "Have fun out
+  there – Daniel"). Short paragraphs, "du", no bullet lists, no
+  "Behoben:"/"Bitte spielen:" headings.
 - **Store texts, icons, screenshots**: `store/ios` and `store/android`, each
   with a README of what goes where and which keys the uploads need.
 - **Builds only on this Mac, never in CI**: a macOS runner minute costs ten
