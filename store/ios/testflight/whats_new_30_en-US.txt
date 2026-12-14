@@ -2,6 +2,8 @@ Go ahead and "buy" everything. TestFlight never charges you, even when a price i
 
 When you wish for a sky as Commander and host, everyone in the room now sees who it came from. Best tried with two devices.
 
+You asked for it: experience now follows the level. Against CPU tanks a round counts ×0.75 on easy and ×1.5 on hard. Does that feel fair?
+
 Feedback is welcome any time, by screenshot straight from TestFlight or to review@panzergefecht.de.
 
 Have fun out there – Daniel

@@ -10,6 +10,9 @@ gepflegt.
 
 ## Unreleased
 
+- EP folgen der Stufe der CPU-Panzer: Eine Runde gegen sie zählt auf
+  Leicht ×0,75, auf Mittel ×1 und auf Schwer ×1,5; die Stufenwahl sagt
+  es dazu. Runden nur mit Menschen und die Verteidigung bleiben bei ×1
 - Nach der ersten gewonnenen Runde bietet der Ergebnisbildschirm einmal das
   Kommandeur-Paket an, mit Store-Preis, Kaufen, Wiederherstellen und
   „Später“; nie während des Spiels und nur, wo das Gerät kaufen kann

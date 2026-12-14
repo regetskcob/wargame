@@ -2,6 +2,8 @@
 
 Wünschst du dir als Kommandeur und Gastgeber einen Himmel, sehen jetzt alle im Raum, von wem er kommt. Am besten mit zwei Geräten ausprobieren.
 
+Ihr habt es vorgeschlagen: Die EP hängen jetzt an der Stufe. Gegen CPU-Panzer zählt eine Runde auf Leicht ×0,75, auf Schwer ×1,5. Fühlt sich das fair an?
+
 Feedback gerne jederzeit per Screenshot direkt aus TestFlight oder an review@panzergefecht.de.
 
 Viel Spaß im Gefecht – Daniel

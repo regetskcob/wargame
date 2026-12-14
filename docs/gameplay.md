@@ -738,7 +738,7 @@ and [`defense/defense_brain.dart`](../lib/src/game/defense/defense_brain.dart).
   vehicles and paints. There are ten badges.
 - **Experience per round**, computed by the `record_round` function
   (latest in
-  [`supabase/migrations/0022_wave_xp.sql`](../supabase/migrations/0022_wave_xp.sql)).
+  [`supabase/migrations/0026_level_xp.sql`](../supabase/migrations/0026_level_xp.sql)).
   Holding out counts, in a lost round too:
 
   | For | Experience |
@@ -753,6 +753,12 @@ and [`defense/defense_brain.dart`](../lib/src/game/defense/defense_brain.dart).
   Holding out to wave 20 brings 360 on top, falling in wave 20 still 165.
   Waves count only with a round ticket and at most one per 15 s of the
   round's time.
+
+  A round with CPU tanks multiplies the sum by their level: easy ×0.75,
+  normal ×1, hard ×1.5 (`BotLevel.xpFactor`, rounded). The server takes the
+  level from the CPU rating the client sends and applies it only when the
+  round ticket counted CPU tanks, so rounds of people only and defense
+  rounds keep ×1. The level choice says the factor.
 - **Elo rating.** The pilot is compared pairwise with every opponent: won
   against those who went down earlier, lost against those who outlasted
   them. So the second to last loses far less than the first one out.

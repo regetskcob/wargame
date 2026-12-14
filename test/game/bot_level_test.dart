@@ -10,6 +10,21 @@ import 'package:wargame/src/game/map_theme.dart';
 import 'package:wargame/src/game/weather.dart';
 
 void main() {
+  test('harder CPU tanks are worth more experience, as record_round '
+      'counts it from their rating', () {
+    // Mirrors the case in supabase/migrations/0026_level_xp.sql.
+    double serverFactor(int rating) => rating < 900
+        ? 0.75
+        : rating > 1100
+        ? 1.5
+        : 1;
+    for (final level in BotLevel.values) {
+      expect(level.xpFactor, serverFactor(level.rating), reason: '$level');
+    }
+    expect(BotLevel.easy.xpFactor, lessThan(BotLevel.normal.xpFactor));
+    expect(BotLevel.hard.xpFactor, greaterThan(BotLevel.normal.xpFactor));
+  });
+
   test('alone there are always some CPU tanks', () {
     final random = Random(1);
     for (var i = 0; i < 50; i++) {

@@ -190,9 +190,9 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
                   _hint(switch (level) {
                     BotLevel.easy => tr(
                       'Flaches Gelände, voller Tank und Munition ohne Ende. '
-                          'CPU-Panzer zielen ungenau.',
+                          'CPU-Panzer zielen ungenau. EP zählen ×0,75.',
                       'Flat terrain, a full tank and endless ammunition. '
-                          'CPU tanks aim poorly.',
+                          'CPU tanks aim poorly. XP count ×0.75.',
                     ),
                     BotLevel.normal => tr(
                       'Hügel bremsen bergauf. Munition und Treibstoff gehen '
@@ -204,9 +204,10 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
                     ),
                     BotLevel.hard => tr(
                       'Steile Hügel, knapper Nachschub und treffsichere '
-                          'CPU-Panzer. Dazu gibt es Luftschläge als Gem.',
+                          'CPU-Panzer. Dazu gibt es Luftschläge als Gem. '
+                          'EP zählen ×1,5.',
                       'Steep hills, scarce supplies and sharp-shooting CPU '
-                          'tanks. Air strikes come as gems.',
+                          'tanks. Air strikes come as gems. XP count ×1.5.',
                     ),
                   }),
                 ],

@@ -9,6 +9,9 @@ step, point for point.
 
 ## Unreleased
 
+- Experience follows the level of the CPU tanks: a round against them
+  counts ×0.75 on easy, ×1 on normal and ×1.5 on hard; the level choice
+  says so. Rounds of people only and defense keep ×1
 - After the first won round the end screen offers the Commander pack once,
   with the store price, buy, restore and "Later"; never during play and
   only where the device can buy

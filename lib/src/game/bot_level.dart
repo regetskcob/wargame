@@ -73,6 +73,17 @@ enum BotLevel {
     BotLevel.hard => 1200,
   };
 
+  /// What the experience of a round with CPU tanks of this level is
+  /// multiplied by. Testers found hard rounds earned no more than easy
+  /// ones. The server applies it (record_round, migration 0026) from
+  /// [rating], only when the round ticket counted CPU tanks; this copy is
+  /// for the hint in the level choice.
+  double get xpFactor => switch (this) {
+    BotLevel.easy => 0.75,
+    BotLevel.normal => 1,
+    BotLevel.hard => 1.5,
+  };
+
   /// How much closer a person seems than a CPU tank when a CPU tank picks
   /// its target: left to the nearest, the CPU tanks fought each other and
   /// doing nothing won; pulled too hard, all of them went for the player at
