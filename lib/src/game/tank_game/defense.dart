@@ -1500,6 +1500,9 @@ extension TankGameDefense on TankGame {
       outcome.value = won ? RoundOutcome.won : RoundOutcome.lost;
       AudioService.play(won ? 'win' : 'lose');
       Haptics.roundOver(won: won);
+      if (won) {
+        _offerCommander();
+      }
     }
     final fell = state?.fell ?? -1;
     // In a duel the base that fell goes up, whoever looks at it.

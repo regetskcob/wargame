@@ -7,6 +7,14 @@ store texts for a release live in `store/ios/metadata/*/release_notes.txt`.
 The German version is [`CHANGELOG.de.md`](CHANGELOG.de.md); keep both in
 step, point for point.
 
+## Unreleased
+
+- After the first won round the end screen offers the Commander pack once,
+  with the store price, buy, restore and "Later"; never during play and
+  only where the device can buy
+- When a Commander host wished the opening sky, everybody sees it in the
+  countdown: "★ Sky wished by <name> (Commander)"
+
 ## 1.10.2 (28) – 2026-12-11
 
 - The Commander pack can be bought: one pack with all six perks. A

@@ -76,6 +76,15 @@ class _CountdownOverlayState extends State<CountdownOverlay> {
                             ),
                           ),
                   ),
+                  ValueListenableBuilder<String?>(
+                    valueListenable: widget.game.skyCredit,
+                    builder: (context, name, _) => name == null
+                        ? const SizedBox()
+                        : Padding(
+                            padding: const EdgeInsets.only(top: HzSpace.s4),
+                            child: SkyCredit(name: name),
+                          ),
+                  ),
                   // The count in mono, as large as the screen allows; the
                   // call to fire in the expanded capitals of a headline.
                   Text(
@@ -113,6 +122,38 @@ class _CountdownOverlayState extends State<CountdownOverlay> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Who wished the sky of this round, with the commander's star. Only a
+/// credit: no price and no way to the shop, so it shows in every build,
+/// also where purchases are off (docs/purchases.md).
+class SkyCredit extends StatelessWidget {
+  const SkyCredit({required this.name, super.key});
+
+  final String name;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = GameType.kennung;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(
+          HorizontSymbols.starFill,
+          size: HzIconSize.inline,
+          color: style.color,
+        ),
+        const SizedBox(width: HzSpace.s4),
+        Text(
+          tr(
+            'Himmel gewünscht von $name (Kommandeur)',
+            'Sky wished by $name (Commander)',
+          ),
+          style: style,
+        ),
+      ],
     );
   }
 }

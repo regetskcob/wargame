@@ -11,6 +11,7 @@ import 'package:wargame/src/db/score_service.dart';
 import 'package:wargame/src/db/supabase_schema.g.dart';
 import 'package:wargame/src/game/tank_game.dart';
 import 'package:wargame/src/net/replay_store.dart';
+import 'package:wargame/src/store/commander_offer.dart';
 import 'package:wargame/src/store/product.dart';
 import 'package:wargame/src/store/shop.dart';
 import 'package:wargame/src/l10n/l10n.dart';
@@ -293,6 +294,7 @@ TankGame offlineGame({
   ScoreService? scores,
   Shop? shop,
   ReplayStore? replayStore,
+  OfferMemory? offerMemory,
 }) => TankGame(
   net: net ?? FakeNet(),
   // The game is the player its connection speaks for.
@@ -304,6 +306,7 @@ TankGame offlineGame({
   slots: slots ?? FakeSlots(),
   shop: shop,
   replayStore: replayStore,
+  offerMemory: offerMemory ?? MemoryOfferMemory(),
 );
 
 /// A game loaded and mounted as the app would, with every overlay, so the
@@ -313,12 +316,14 @@ Future<TankGame> loadedGame({
   RoomSlots? slots,
   Shop? shop,
   ReplayStore? replayStore,
+  OfferMemory? offerMemory,
 }) async {
   final game = offlineGame(
     net: net,
     slots: slots,
     shop: shop,
     replayStore: replayStore,
+    offerMemory: offerMemory,
   )..onGameResize(Vector2(1280, 720));
   for (final id in [
     OverlayIds.lobby,
@@ -351,4 +356,48 @@ class MemoryOwnedStore implements OwnedStore {
 
   @override
   Future<void> save(Set<Product> owned) async => this.owned = {...owned};
+}
+
+/// Whether the commander offer was shown, in memory.
+class MemoryOfferMemory implements OfferMemory {
+  MemoryOfferMemory({this.shown = false});
+
+  bool shown;
+
+  @override
+  Future<bool> load() async => shown;
+
+  @override
+  Future<void> save() async => shown = true;
+}
+
+/// A store that is there and sells everything at 4,99 €, and remembers
+/// what it was asked.
+class FakeStoreGateway implements StoreGateway {
+  final updates = StreamController<List<StorePurchase>>.broadcast();
+  final bought = <Product>[];
+  var restored = 0;
+
+  @override
+  String get store => 'app_store';
+
+  @override
+  Future<bool> available() async => true;
+
+  @override
+  Future<List<Offer>> offers(Set<Product> products) async => [
+    for (final product in products) Offer(product: product, price: '4,99 €'),
+  ];
+
+  @override
+  Future<void> buy(Product product) async => bought.add(product);
+
+  @override
+  Future<void> restore() async => restored++;
+
+  @override
+  Stream<List<StorePurchase>> get purchases => updates.stream;
+
+  @override
+  Future<void> finish(StorePurchase purchase) async {}
 }
