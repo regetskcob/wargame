@@ -75,7 +75,7 @@ class CommanderOfferCard extends StatelessWidget {
                           'Thank you! Everything is unlocked.',
                         )
                       : tr(
-                          'Starker Sieg! Als Kommandeur wählst du Wetter und '
+                          'Gut gekämpft! Als Kommandeur wählst du Wetter und '
                               'Tageszeit für den ganzen Raum, fährst exklusive '
                               'Tarnungen mit Feldzeichen und behältst deine '
                               'Gefechte im Archiv. Einmal zahlen, kein Abo, '
