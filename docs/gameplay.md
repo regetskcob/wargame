@@ -85,7 +85,8 @@ another file holds them, the section says so.
     track marks), and on touch the demonstration already plays on the
     game's own sticks, assist and special button, so nothing changes look
     when the thumb lands. The ring grows in with a flag, a ripple and a
-    dashed line from the tank, placed clear of the controls; new targets
+    dashed line from the tank, placed clear of the controls, with the task
+    pill right above it; new targets
     rise in rather than pop up.
   - The sticks and buttons sit where and as large as the game draws them.
     On a television the remote's swipes never turn the card, and a click

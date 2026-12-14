@@ -45,6 +45,8 @@ void main() {
     }
     expect(practice.done, isTrue);
     expect(practice.ring, isNull);
+    // The task's pill stays where the ring was.
+    expect(practice.ringAt, ring);
   });
 
   test('a shooting card is done after three hits', () {

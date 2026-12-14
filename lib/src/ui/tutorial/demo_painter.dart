@@ -422,7 +422,7 @@ class DemoPainter extends CustomPainter {
     }
     _pill(
       canvas,
-      Offset(_w / 2, top + 10),
+      _taskAt(p),
       [
         if (p.done)
           tr('Geschafft ✓', 'Done ✓')
@@ -477,6 +477,21 @@ class DemoPainter extends CustomPainter {
         ),
       );
     }
+  }
+
+  /// Where the task's pill stands: under the card, or right above the
+  /// ring it asks for (below it where the card leaves no room), since
+  /// up under the card it read as part of the card, not of the ring.
+  Offset _taskAt(TutorialPractice p) {
+    final goal = p.ringAt;
+    if (goal == null) {
+      return Offset(_w / 2, top + 10);
+    }
+    final above = goal.dy - p.ringRadius - 16;
+    return Offset(
+      goal.dx,
+      above >= top + 14 ? above : goal.dy + p.ringRadius + 16,
+    );
   }
 
   /// The ring to drive into, under the tank: it grows in, a ripple runs

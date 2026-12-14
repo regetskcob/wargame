@@ -10,7 +10,7 @@ gepflegt.
 
 ## Unreleased
 
-- Das Übernehmen in der Einweisung springt nicht mehr: Panzer, Gegner und Sticks bleiben, wo die Vorführung sie hatte, und der Zielkreis wächst ein, markiert mit Fahne und einer Linie vom Panzer.
+- Das Übernehmen in der Einweisung springt nicht mehr: Panzer, Gegner und Sticks bleiben, wo die Vorführung sie hatte, und der Zielkreis wächst ein, markiert mit Fahne und einer Linie vom Panzer, die Aufgabe direkt darüber.
 
 ## 1.11.1 (31) – 2026-12-14
 

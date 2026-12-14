@@ -9,7 +9,7 @@ step, point for point.
 
 ## Unreleased
 
-- Taking over in the tutorial no longer jumps: the tank, the enemies and the sticks stay where the demonstration had them, and the ring to drive into grows in, marked with a flag and a line from the tank.
+- Taking over in the tutorial no longer jumps: the tank, the enemies and the sticks stay where the demonstration had them, and the ring to drive into grows in, marked with a flag and a line from the tank, with the task right above it.
 
 ## 1.11.1 (31) – 2026-12-14
 

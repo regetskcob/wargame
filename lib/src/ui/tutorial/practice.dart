@@ -106,7 +106,7 @@ class TutorialPractice extends ChangeNotifier {
     }
     _nextSpot = 0;
     if (goal == PracticeGoal.reach) {
-      ring = _ringSpot();
+      ring = _ringAt = _ringSpot();
     } else {
       for (final (at, hull) in start?.enemies ?? const <(Offset, double)>[]) {
         targets.add(PracticeTarget(at, heading: hull, shown: _appear));
@@ -133,6 +133,11 @@ class TutorialPractice extends ChangeNotifier {
 
   /// Where to drive to, on a card with [PracticeGoal.reach].
   Offset? ring;
+
+  /// Where the ring was put, also once it is reached: the task's pill
+  /// stays next to it.
+  Offset? get ringAt => _ringAt;
+  Offset? _ringAt;
 
   /// Hits a card with [PracticeGoal.hit] asks for.
   static const hitsNeeded = 3;
@@ -436,8 +441,8 @@ class TutorialPractice extends ChangeNotifier {
     }
   }
 
-  /// Below the task's pill under the card, with room to spare.
-  double get _topEdge => _bounds.top + ringRadius + 26;
+  /// Low enough for the task's pill above the ring, under the card.
+  double get _topEdge => _bounds.top + ringRadius + 34;
 
   static double _gap(Rect r, Offset p) {
     final dx = max(0.0, max(r.left - p.dx, p.dx - r.right));
@@ -453,8 +458,9 @@ class TutorialPractice extends ChangeNotifier {
     final r = ringRadius;
     final left = _bounds.left + r + 8;
     final right = max(left, _bounds.right - r - 8);
-    final top = _topEdge;
-    final bottom = max(top, _bounds.bottom - r);
+    // A short stage gives up the pill's room first: the ring stays on it.
+    final bottom = max(_bounds.top + r, _bounds.bottom - r);
+    final top = min(_topEdge, bottom);
     Offset? best;
     var bestScore = double.negativeInfinity;
     for (var i = 0; i <= 8; i++) {
