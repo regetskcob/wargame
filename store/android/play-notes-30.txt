@@ -1,0 +1,6 @@
+<de-DE>
+Die EP hängen jetzt an der Stufe: Gegen CPU-Panzer zählt eine Runde auf Leicht ×0,75 und auf Schwer ×1,5. Nach der ersten gewonnenen Runde bietet das Spiel einmal das Kommandeur-Paket an. Wünscht sich ein Kommandeur als Gastgeber einen Himmel, sehen alle im Raum, von wem er kommt.
+</de-DE>
+<en-US>
+Experience now follows the level: against CPU tanks a round counts ×0.75 on easy and ×1.5 on hard. After the first won round the game offers the Commander pack once. When a Commander host wishes for a sky, everyone in the room sees who it came from.
+</en-US>

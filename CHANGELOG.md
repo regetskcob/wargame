@@ -7,7 +7,7 @@ store texts for a release live in `store/ios/metadata/*/release_notes.txt`.
 The German version is [`CHANGELOG.de.md`](CHANGELOG.de.md); keep both in
 step, point for point.
 
-## Unreleased
+## 1.11.0 (30) – 2026-12-14
 
 - Experience follows the level of the CPU tanks: a round against them
   counts ×0.75 on easy, ×1 on normal and ×1.5 on hard; the level choice

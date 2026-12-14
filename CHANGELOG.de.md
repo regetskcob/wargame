@@ -8,7 +8,7 @@ von `main`. Die Store-Texte eines Release liegen in
 Fassung von [`CHANGELOG.md`](CHANGELOG.md) und wird mit ihr zusammen
 gepflegt.
 
-## Unreleased
+## 1.11.0 (30) – 2026-12-14
 
 - EP folgen der Stufe der CPU-Panzer: Eine Runde gegen sie zählt auf
   Leicht ×0,75, auf Mittel ×1 und auf Schwer ×1,5; die Stufenwahl sagt
