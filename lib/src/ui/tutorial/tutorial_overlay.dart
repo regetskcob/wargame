@@ -101,6 +101,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
       AnimationController(vsync: this, duration: TutorialOverlay.tourCard)
         ..addStatusListener((status) {
           if (status == AnimationStatus.completed) {
+            _autoAt = DateTime.now();
             _next();
           }
         });
@@ -343,6 +344,22 @@ class _TutorialOverlayState extends State<TutorialOverlay>
   }
 
   void _next() => _go(_index + 1);
+
+  /// When the card last moved on by itself.
+  DateTime? _autoAt;
+
+  /// NEXT by hand. A tap that lands just as the card moved on by itself
+  /// was meant for the card before: in the simulator it skipped one, the
+  /// last time the final card with LET'S GO.
+  void _nextByHand() {
+    final auto = _autoAt;
+    if (auto != null &&
+        DateTime.now().difference(auto) < const Duration(milliseconds: 600)) {
+      return;
+    }
+    _next();
+  }
+
   void _back() => _go(_index - 1);
 
   void _togglePlay() {
@@ -644,7 +661,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
         ),
         const SizedBox(width: HzSpace.s4),
         FilledButton.icon(
-          onPressed: _next,
+          onPressed: _nextByHand,
           style: FilledButton.styleFrom(
             backgroundColor: waiting ? GameColors.surface : null,
             foregroundColor: waiting ? GameColors.text : null,

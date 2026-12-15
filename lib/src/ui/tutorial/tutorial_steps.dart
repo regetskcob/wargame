@@ -498,15 +498,17 @@ List<TutorialStep> get _tour => [
           '${GameConfig.defenseWaves} waves.',
     ),
     chips: [
+      // Named and drawn as the start page and the battle setup show them,
+      // so the chips can be found again there.
       TutorialChip(
         HorizontSymbols.person,
-        tr('Einzelspieler', 'Single player'),
+        tr('Gefecht allein', 'Battle alone'),
       ),
-      TutorialChip(HorizontSymbols.groups, tr('Mehrspieler', 'Multiplayer')),
       TutorialChip(
-        HorizontSymbols.compareArrows,
-        tr('Fahnenraub', 'Capture the flag'),
+        HorizontSymbols.groups,
+        tr('Gefecht mit anderen', 'Battle with others'),
       ),
+      TutorialChip(HorizontSymbols.flag, tr('Fahnenraub', 'Capture the flag')),
       TutorialChip(HorizontSymbols.shield, tr('Verteidigung', 'Defense')),
     ],
   ),

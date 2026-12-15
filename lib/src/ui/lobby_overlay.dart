@@ -129,12 +129,12 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
           valueListenable: game.mode,
           builder: (context, mode, _) => Text(switch (mode) {
             GameMode.solo => tr(
-              'Einzelspieler: Du gegen CPU-Panzer.',
-              'Single player: You against CPU tanks.',
+              'Allein: Du gegen CPU-Panzer.',
+              'Alone: You against CPU tanks.',
             ),
             GameMode.multi => tr(
-              'Mehrspieler: Der letzte Panzer im Feld gewinnt.',
-              'Multiplayer: The last tank in the field wins.',
+              'Mit anderen: Der letzte Panzer im Feld gewinnt.',
+              'With others: The last tank in the field wins.',
             ),
             GameMode.defense when game.duelNext.value => tr(
               'Duell: Rot gegen Blau, ein Stützpunkt an jedem Ende der '
