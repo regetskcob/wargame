@@ -1,0 +1,7 @@
+Diesmal ist Game Center dabei.
+
+Wer auf dem iPhone, iPad, Mac oder Apple TV bei Game Center angemeldet ist, sammelt die zehn Abzeichen jetzt auch als Erfolge, und Wertung, Erfahrung und gehaltene Wellen in der Verteidigung landen auf drei Bestenlisten. Ihr müsst nichts einschalten, das passiert einfach im Hintergrund. Spielt eine Runde mit Konto, schnappt euch ein Abzeichen und schaut danach in die Spiele-App: Sind Erfolg mit Bild und Bestenlisten da? Abzeichen, die ihr schon habt, sollten beim Start nachkommen. Als Gast gibt es nur die Abzeichen einer einzelnen Runde, keine Bestenlisten.
+
+„Kauf“ weiterhin ruhig alles, in TestFlight wird nichts abgebucht. Feedback gerne per Screenshot direkt aus TestFlight oder an review@panzergefecht.de.
+
+Viel Spaß im Gefecht – Daniel

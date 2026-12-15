@@ -1,0 +1,6 @@
+<de-DE>
+Auf Apple-Geräten spiegelt das Spiel Abzeichen und Bestenlisten jetzt nach Game Center. Auf Android ändert sich nichts Sichtbares; dieser Build hält die Versionen gleich.
+</de-DE>
+<en-US>
+On Apple devices the game now mirrors badges and leaderboards to Game Center. Nothing visible changes on Android; this build keeps the versions in step.
+</en-US>

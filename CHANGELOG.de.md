@@ -8,7 +8,7 @@ von `main`. Die Store-Texte eines Release liegen in
 Fassung von [`CHANGELOG.md`](CHANGELOG.md) und wird mit ihr zusammen
 gepflegt.
 
-## Unreleased
+## 1.11.3 (33) – 2026-12-15
 
 - Game Center auf iPhone, iPad, Mac und Apple TV: Die zehn Abzeichen werden Erfolge, Wertung, Erfahrung und gehaltene Wellen in der Verteidigung kommen auf drei Bestenlisten. Dorthin geht nur, was der Server gewertet hat; Gäste erhalten die Abzeichen, die eine einzelne Runde zeigt, ohne Bestenlisten.
 

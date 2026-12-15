@@ -1,0 +1,7 @@
+This time Game Center comes along.
+
+If you are signed in to Game Center on your iPhone, iPad, Mac or Apple TV, the ten badges now also count as achievements, and your rating, experience and the waves you held in defence go on three leaderboards. Nothing to switch on, it just happens in the background. Play a round with an account, grab a badge and then look in the Games app: are the achievement with its picture and the leaderboards there? Badges you already have should catch up when the game starts. As a guest you only get the badges of a single round, no leaderboards.
+
+Still feel free to "buy" anything, nothing is charged in TestFlight. Feedback any time as a screenshot straight from TestFlight or to review@panzergefecht.de.
+
+Have fun out there – Daniel
