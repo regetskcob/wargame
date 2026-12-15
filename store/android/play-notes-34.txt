@@ -1,0 +1,6 @@
+<de-DE>
+Die Kamera hält den Panzer im Blick, wenn ein Menü die Bildmitte verdeckt. Die Bauliste der Verteidigung bleibt stehen und nennt gesperrte Plätze, Treffer auf Soldaten und Hubschrauber zählen, und nach dem Verlassen geht es zurück in den Raum.
+</de-DE>
+<en-US>
+The camera keeps the tank in sight when a menu covers the middle of the screen. The defense build list stays still and names blocked spots, hits on soldiers and helicopters count, and after leaving you can go back into the room.
+</en-US>

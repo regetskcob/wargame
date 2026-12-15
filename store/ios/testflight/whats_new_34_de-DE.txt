@@ -1,0 +1,9 @@
+Diesmal geht es um den Feinschliff, vor allem in der Verteidigung.
+
+Wenn ein Menü oder der Countdown die Bildmitte verdeckt, schiebt die Kamera deinen Panzer jetzt in den freien Teil des Bildschirms, auch ganz am Rand der Karte. Die Bauliste bleibt beim Bauen stehen, und Geschütze, die an deinem Platz nicht gehen, sind ausgegraut und sagen dir, warum. Spiel am besten eine Verteidigung bis Welle 10, nimm nach Welle 8 die Verlängerung an und bau in den Pausen: Bleibt dein Panzer sichtbar, und landet jeder Tipp auf dem Geschütz, das du meinst?
+
+Auch sonst ist einiges glatter: Nach dem Verlassen einer Runde kommst du zurück in den Raum, die Trefferquote zählt Soldaten und Hubschrauber mit, und die Einführung überspringt keine Karte mehr.
+
+„Kauf“ weiterhin ruhig alles, in TestFlight wird nichts abgebucht. Feedback gerne per Screenshot direkt aus TestFlight oder an review@panzergefecht.de.
+
+Viel Spaß im Gefecht – Daniel

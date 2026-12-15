@@ -1,0 +1,9 @@
+This time it is all about polish, mostly in defense.
+
+When a menu or the countdown covers the middle of the screen, the camera now moves your tank into the free part of the screen, even right at the edge of the map. The build list stays still while you build, and guns that cannot go where you stand are greyed out and tell you why. Best play a defense to wave 10, take the extension after wave 8 and build in the breaks: does your tank stay in view, and does every tap land on the gun you meant?
+
+Other things got smoother too: after leaving a round you get back into the room, accuracy counts soldiers and helicopters, and the tutorial no longer skips a card.
+
+Still feel free to "buy" anything, nothing is charged in TestFlight. Feedback any time as a screenshot straight from TestFlight or to review@panzergefecht.de.
+
+Have fun out there – Daniel

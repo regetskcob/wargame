@@ -7,6 +7,17 @@ store texts for a release live in `store/ios/metadata/*/release_notes.txt`.
 The German version is [`CHANGELOG.de.md`](CHANGELOG.de.md); keep both in
 step, point for point.
 
+## 1.11.4 (34) – 2026-12-15
+
+- The camera keeps your tank in sight when a menu or card covers the middle of the screen: the defense panel, the countdown and the leave question, also at the edge of the field
+- The defense build list stays still: a new upgrade row no longer pushes the guns down, and the panel no longer shifts when a wave starts or the coins change
+- Guns that cannot stand where your tank is are greyed out with the reason, such as on the road or too close to a gun
+- Shells into soldiers and helicopters count as hits, so accuracy in defense shows more than 0 %
+- After leaving a round you can go back into the room; guests get a clear way back on the end screen, and a player who is out learns what they wait for
+- Gems that would do nothing stay in the inventory, a warning comes once when ammunition runs low, and every full crate says "inventory full"
+- The tutorial names the ways to play as the start page does, starts a round from its last card and no longer skips a card on a late tap
+- Game Center banners for badges already complete no longer show at every start
+
 ## 1.11.3 (33) – 2026-12-15
 
 - Game Center on iPhone, iPad, Mac and Apple TV: the ten badges become achievements, and the rating, the experience and the waves held in defense go on three leaderboards. Only what the server recorded goes there; guests earn the badges one round can tell, without boards.

@@ -8,6 +8,17 @@ von `main`. Die Store-Texte eines Release liegen in
 Fassung von [`CHANGELOG.md`](CHANGELOG.md) und wird mit ihr zusammen
 gepflegt.
 
+## 1.11.4 (34) – 2026-12-15
+
+- Die Kamera hält deinen Panzer im Blick, wenn ein Menü oder eine Karte die Bildmitte verdeckt: das Verteidigungs-Menü, der Countdown und die Frage zum Verlassen, auch am Rand des Feldes
+- Die Bauliste in der Verteidigung bleibt stehen: Eine neue Zeile zum Aufrüsten schiebt die Geschütze nicht mehr nach unten, und das Menü verrutscht nicht mehr, wenn eine Welle startet oder sich die Münzen ändern
+- Geschütze, die dort nicht stehen können, wo dein Panzer ist, sind ausgegraut und nennen den Grund, etwa auf der Straße oder zu nah am Geschütz
+- Treffer auf Soldaten und Hubschrauber zählen, die Trefferquote in der Verteidigung zeigt also mehr als 0 %
+- Nach dem Verlassen einer Runde geht es zurück in den Raum; Gäste finden auf dem Endbildschirm einen klaren Weg zurück, und wer ausgeschieden ist, erfährt, worauf er wartet
+- Gems, die nichts bewirken würden, bleiben im Inventar, die Warnung bei knapper Munition kommt einmal, und jede volle Kiste sagt „Inventar voll“
+- Die Einführung nennt die Spielweisen wie die Startseite, startet von ihrer letzten Karte eine Runde und überspringt bei einem späten Tipp keine Karte mehr
+- Game-Center-Banner für schon vollständige Abzeichen erscheinen nicht mehr bei jedem Start
+
 ## 1.11.3 (33) – 2026-12-15
 
 - Game Center auf iPhone, iPad, Mac und Apple TV: Die zehn Abzeichen werden Erfolge, Wertung, Erfahrung und gehaltene Wellen in der Verteidigung kommen auf drei Bestenlisten. Dorthin geht nur, was der Server gewertet hat; Gäste erhalten die Abzeichen, die eine einzelne Runde zeigt, ohne Bestenlisten.
