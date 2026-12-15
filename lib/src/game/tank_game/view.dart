@@ -138,17 +138,64 @@ extension TankGameView on TankGame {
         );
   }
 
-  /// With the build or upgrade panel open on an upright screen, the tank
-  /// sits lower: the panel hangs over the middle, right where the guns go
-  /// ("builds where your tank stands"), and hid the very spot. Only a
-  /// little: the notice of what was built stands just below, and by the
-  /// field's edge, where the camera stops, more drove the tank between
-  /// the sticks.
-  void liftView(bool up) {
-    final upright = size.y > size.x;
-    camera.viewfinder.anchor = up && upright
-        ? const Anchor(0.5, 0.58)
-        : Anchor.center;
+  /// [rect] (screen pixels) of a menu or card lies over the field, or
+  /// no longer does when null. See [CoverReport].
+  void setCover(Object key, Rect? rect) {
+    if (rect == null) {
+      _covers.remove(key);
+    } else {
+      _covers[key] = rect;
+    }
+  }
+
+  /// Where on the screen, from 0 at the top to 1 at the bottom, the camera
+  /// holds what it follows: the middle of the largest stretch of the middle
+  /// column that no menu or card covers. Menus over the middle hid the
+  /// tank: the build panel the very spot it builds on, the countdown the
+  /// tank at the start. On a touch screen the sticks keep the bottom.
+  double sightLine() {
+    final height = size.y;
+    if (height <= 0 || _covers.isEmpty) {
+      return 0.5;
+    }
+    final middle = size.x / 2;
+    final bottom = touchMode.value ? height - 220 : height;
+    final blocked = [
+      for (final rect in _covers.values)
+        if (rect.left < middle + 40 && rect.right > middle - 40)
+          (max(0.0, rect.top - 24), min(bottom, rect.bottom + 24)),
+    ]..sort((a, b) => a.$1.compareTo(b.$1));
+    if (blocked.isEmpty) {
+      return 0.5;
+    }
+    var best = (0.0, 0.0);
+    var from = 0.0;
+    for (final (top, end) in blocked) {
+      if (top - from > best.$2 - best.$1) {
+        best = (from, top);
+      }
+      from = max(from, end);
+    }
+    if (bottom - from > best.$2 - best.$1) {
+      best = (from, bottom);
+    }
+    // Nowhere free enough to matter: stay in the middle.
+    if (best.$2 - best.$1 < 80) {
+      return 0.5;
+    }
+    return ((best.$1 + best.$2) / 2 / height).clamp(0.2, 0.8);
+  }
+
+  /// Eases the camera towards [sightLine], so a menu opening moves the
+  /// field along instead of making it jump.
+  void _keepInSight(double dt) {
+    final target = sightLine();
+    final now = camera.viewfinder.anchor.y;
+    if ((target - now).abs() < 0.002) {
+      return;
+    }
+    final next = now + (target - now) * min(1.0, dt * 8);
+    camera.viewfinder.anchor = Anchor(0.5, next);
   }
 
   /// Zooms for the current round. In a defense round the camera also stays

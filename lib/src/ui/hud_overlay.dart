@@ -15,6 +15,7 @@ import '../game/upgrades.dart';
 import '../game/tank_game.dart';
 import '../game/game_config.dart';
 import 'theme.dart';
+import 'widgets/cover_report.dart';
 import 'widgets/ammo_gauge.dart';
 import 'widgets/enemy_indicators.dart';
 import 'widgets/health_bar.dart';
@@ -309,12 +310,15 @@ class _HudOverlayState extends State<HudOverlay> {
                 ),
         ),
         if (game.round?.defense ?? false)
-          _DefensePanel(
-            plateKey: _defenseKey,
+          CoverReport(
             game: game,
-            touch: touch,
-            counts: touch ? _waveCounts() : '',
-            waveLabel: touch ? _waveLabel(compact: true) : '',
+            child: _DefensePanel(
+              plateKey: _defenseKey,
+              game: game,
+              touch: touch,
+              counts: touch ? _waveCounts() : '',
+              waveLabel: touch ? _waveLabel(compact: true) : '',
+            ),
           )
         else if (onTv)
           _TvRoundMenu(game: game),
@@ -1179,10 +1183,7 @@ class _DefensePanelState extends State<_DefensePanel> {
                 ),
               ),
             ),
-            onPressed: () {
-              setState(() => _shop = open ? _Shop.closed : shop);
-              game.liftView(!open);
-            },
+            onPressed: () => setState(() => _shop = open ? _Shop.closed : shop),
             icon: Icon(
               open ? HorizontSymbols.close : icon,
               size: HzIconSize.inline,

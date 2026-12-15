@@ -6,6 +6,7 @@ import 'package:horizont/horizont.dart';
 import '../game/tank_game.dart';
 import '../l10n/l10n.dart';
 import 'theme.dart';
+import 'widgets/cover_report.dart';
 import 'widgets/panel.dart';
 
 class CountdownOverlay extends StatefulWidget {
@@ -49,74 +50,80 @@ class _CountdownOverlayState extends State<CountdownOverlay> {
           // On a plate rather than with shadows, so it reads on any ground.
           child: FittedBox(
             fit: BoxFit.scaleDown,
-            child: Panel(
-              padding: const EdgeInsets.symmetric(
-                horizontal: HzSpace.s32,
-                vertical: HzSpace.s16,
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  ValueListenableBuilder<String>(
-                    valueListenable: widget.game.mapName,
-                    builder: (context, name, _) => Text(
-                      tr('Gelände: $name', 'Terrain: $name'),
-                      style: GameType.title,
+            child: CoverReport(
+              game: widget.game,
+              child: Panel(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: HzSpace.s32,
+                  vertical: HzSpace.s16,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    ValueListenableBuilder<String>(
+                      valueListenable: widget.game.mapName,
+                      builder: (context, name, _) => Text(
+                        tr('Gelände: $name', 'Terrain: $name'),
+                        style: GameType.title,
+                      ),
                     ),
-                  ),
-                  ValueListenableBuilder<String?>(
-                    valueListenable: widget.game.conditionsLabel,
-                    builder: (context, label, _) => label == null
-                        ? const SizedBox()
-                        : Padding(
-                            padding: const EdgeInsets.only(top: HzSpace.s4),
-                            child: Text(
-                              tr('Wetter: $label', 'Weather: $label'),
-                              style: GameType.kennung,
-                            ),
-                          ),
-                  ),
-                  ValueListenableBuilder<String?>(
-                    valueListenable: widget.game.skyCredit,
-                    builder: (context, name, _) => name == null
-                        ? const SizedBox()
-                        : Padding(
-                            padding: const EdgeInsets.only(top: HzSpace.s4),
-                            child: SkyCredit(name: name),
-                          ),
-                  ),
-                  // The count in mono, as large as the screen allows; the
-                  // call to fire in the expanded capitals of a headline.
-                  Text(
-                    seconds > 0
-                        ? '$seconds'
-                        : tr('Feuer frei!', 'Fire at will!'),
-                    style: seconds > 0
-                        ? GameType.dataLarge.copyWith(fontSize: 96, height: 1.2)
-                        // Same line height as the number: the plate
-                        // keeps its height when the count runs out.
-                        : GameType.banner.copyWith(
-                            height: 96 * 1.2 / GameType.banner.fontSize!,
-                          ),
-                  ),
-                  ValueListenableBuilder<bool>(
-                    valueListenable: widget.game.touchMode,
-                    builder: (context, touch, _) => touch
-                        ? Padding(
-                            padding: const EdgeInsets.only(top: HzSpace.s12),
-                            child: Text(
-                              tr(
-                                'Links fahren  ·  Rechts den Turm zielen',
-                                'Left to drive  ·  Right to aim the turret',
-                              ),
-                              style: GameType.kennung.copyWith(
-                                color: GameColors.text,
+                    ValueListenableBuilder<String?>(
+                      valueListenable: widget.game.conditionsLabel,
+                      builder: (context, label, _) => label == null
+                          ? const SizedBox()
+                          : Padding(
+                              padding: const EdgeInsets.only(top: HzSpace.s4),
+                              child: Text(
+                                tr('Wetter: $label', 'Weather: $label'),
+                                style: GameType.kennung,
                               ),
                             ),
-                          )
-                        : const SizedBox(),
-                  ),
-                ],
+                    ),
+                    ValueListenableBuilder<String?>(
+                      valueListenable: widget.game.skyCredit,
+                      builder: (context, name, _) => name == null
+                          ? const SizedBox()
+                          : Padding(
+                              padding: const EdgeInsets.only(top: HzSpace.s4),
+                              child: SkyCredit(name: name),
+                            ),
+                    ),
+                    // The count in mono, as large as the screen allows; the
+                    // call to fire in the expanded capitals of a headline.
+                    Text(
+                      seconds > 0
+                          ? '$seconds'
+                          : tr('Feuer frei!', 'Fire at will!'),
+                      style: seconds > 0
+                          ? GameType.dataLarge.copyWith(
+                              fontSize: 96,
+                              height: 1.2,
+                            )
+                          // Same line height as the number: the plate
+                          // keeps its height when the count runs out.
+                          : GameType.banner.copyWith(
+                              height: 96 * 1.2 / GameType.banner.fontSize!,
+                            ),
+                    ),
+                    ValueListenableBuilder<bool>(
+                      valueListenable: widget.game.touchMode,
+                      builder: (context, touch, _) => touch
+                          ? Padding(
+                              padding: const EdgeInsets.only(top: HzSpace.s12),
+                              child: Text(
+                                tr(
+                                  'Links fahren  ·  Rechts den Turm zielen',
+                                  'Left to drive  ·  Right to aim the turret',
+                                ),
+                                style: GameType.kennung.copyWith(
+                                  color: GameColors.text,
+                                ),
+                              ),
+                            )
+                          : const SizedBox(),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

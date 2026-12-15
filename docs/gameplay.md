@@ -653,6 +653,14 @@ On a desktop the camera may run past the field's edge by the width of the
 mini map, so the base at the end of the road never hides under it, and
 the defense panel keeps clear of the mini map.
 
+Menus and cards that stand over the middle of the screen (the defense
+panel, the countdown, the leave question) tell the game where they are
+(`CoverReport`), and the camera eases the tank into the largest free
+stretch of the middle column, on touch screens above the sticks
+(`sightLine` in `tank_game/view.dart`). Opening the build panel on an
+upright phone moves the field down below it instead of hiding the spot the
+tank builds on.
+
 ## CPU tanks
 
 The CPU tank logic is in [`bot_brain.dart`](../lib/src/game/bot_brain.dart)

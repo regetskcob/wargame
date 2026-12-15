@@ -404,6 +404,10 @@ class TankGame extends FlameGame
   /// Why the room was closed, shown on the closed screen.
   final closedReason = ValueNotifier<String?>(null);
 
+  /// Menus and cards over the field, by who reported them, in screen
+  /// pixels; the camera keeps the tank out from under them.
+  final _covers = <Object, Rect>{};
+
   /// The closed screen came from leaving a round by choice: the room is
   /// still there and the way back into it is offered.
   final canRejoin = ValueNotifier<bool>(false);
@@ -857,6 +861,7 @@ class TankGame extends FlameGame
   @override
   void update(double dt) {
     super.update(dt);
+    _keepInSight(dt);
     _sendBotStates(dt);
     _shake = max(0, _shake - dt * 28);
     _weather?.update(dt);

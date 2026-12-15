@@ -5,6 +5,7 @@ import '../../game/tank_game.dart';
 import '../../l10n/l10n.dart';
 import '../../tv/tv_input.dart';
 import '../theme.dart';
+import 'cover_report.dart';
 import 'panel.dart';
 
 /// A small, dim exit in the corner of a running round. It only asks: one
@@ -83,78 +84,84 @@ class LeaveRoundPrompt extends StatelessWidget {
           child: MouseRegion(
             onEnter: (_) => game.pointerOnHud = true,
             onExit: (_) => game.pointerOnHud = false,
-            child: Panel(
-              padding: const EdgeInsets.fromLTRB(
-                HzSpace.s24,
-                HzSpace.s16,
-                HzSpace.s24,
-                HzSpace.s16,
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    tr('Runde verlassen?', 'Leave the round?'),
-                    textAlign: TextAlign.center,
-                    style: GameType.title,
-                  ),
-                  const SizedBox(height: HzSpace.s8),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 320),
-                    child: Text(
-                      note,
+            child: CoverReport(
+              game: game,
+              child: Panel(
+                padding: const EdgeInsets.fromLTRB(
+                  HzSpace.s24,
+                  HzSpace.s16,
+                  HzSpace.s24,
+                  HzSpace.s16,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      tr('Runde verlassen?', 'Leave the round?'),
                       textAlign: TextAlign.center,
-                      style: GameType.callout.copyWith(
-                        color: GameColors.textMuted,
+                      style: GameType.title,
+                    ),
+                    const SizedBox(height: HzSpace.s8),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 320),
+                      child: Text(
+                        note,
+                        textAlign: TextAlign.center,
+                        style: GameType.callout.copyWith(
+                          color: GameColors.textMuted,
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: HzSpace.s16),
-                  Wrap(
-                    spacing: HzSpace.s8,
-                    runSpacing: HzSpace.s8,
-                    alignment: WrapAlignment.center,
-                    children: [
-                      OutlinedButton(
-                        onPressed: () => game.leaveAsked.value = false,
-                        child: Text(
-                          keys
-                              ? tr('Weiterspielen (Esc)', 'Keep playing (Esc)')
-                              : tr('Weiterspielen', 'Keep playing'),
+                    const SizedBox(height: HzSpace.s16),
+                    Wrap(
+                      spacing: HzSpace.s8,
+                      runSpacing: HzSpace.s8,
+                      alignment: WrapAlignment.center,
+                      children: [
+                        OutlinedButton(
+                          onPressed: () => game.leaveAsked.value = false,
+                          child: Text(
+                            keys
+                                ? tr(
+                                    'Weiterspielen (Esc)',
+                                    'Keep playing (Esc)',
+                                  )
+                                : tr('Weiterspielen', 'Keep playing'),
+                          ),
                         ),
-                      ),
-                      if (won && host)
-                        FilledButton.icon(
+                        if (won && host)
+                          FilledButton.icon(
+                            onPressed: () {
+                              game.pointerOnHud = false;
+                              game.leaveAsked.value = false;
+                              game.withdrawDefense();
+                            },
+                            icon: const Icon(HorizontSymbols.flag),
+                            label: Text(tr('Runde beenden', 'Win · End')),
+                          ),
+                        (won && host ? OutlinedButton.new : FilledButton.new)(
+                          // Leaving is the irreversible action: critical,
+                          // unless ending a won defense is the one to take.
+                          style: won && host
+                              ? null
+                              : FilledButton.styleFrom(
+                                  backgroundColor: GameColors.critical,
+                                  foregroundColor: GameColors.onCritical,
+                                ),
                           onPressed: () {
                             game.pointerOnHud = false;
-                            game.leaveAsked.value = false;
-                            game.withdrawDefense();
+                            game.leaveRound();
                           },
-                          icon: const Icon(HorizontSymbols.flag),
-                          label: Text(tr('Runde beenden', 'Win · End')),
+                          child: Text(
+                            keys
+                                ? tr('Verlassen (Enter)', 'Leave (Enter)')
+                                : tr('Verlassen', 'Leave'),
+                          ),
                         ),
-                      (won && host ? OutlinedButton.new : FilledButton.new)(
-                        // Leaving is the irreversible action: critical,
-                        // unless ending a won defense is the one to take.
-                        style: won && host
-                            ? null
-                            : FilledButton.styleFrom(
-                                backgroundColor: GameColors.critical,
-                                foregroundColor: GameColors.onCritical,
-                              ),
-                        onPressed: () {
-                          game.pointerOnHud = false;
-                          game.leaveRound();
-                        },
-                        child: Text(
-                          keys
-                              ? tr('Verlassen (Enter)', 'Leave (Enter)')
-                              : tr('Verlassen', 'Leave'),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
