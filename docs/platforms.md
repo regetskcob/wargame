@@ -216,7 +216,7 @@ and has no tvOS registration). All three apps carry the entitlement
   recorded: the ten badges as achievements
   (`de.regetskcob.wargame.badge.<code>`), and three leaderboards: the
   current rating (`…rating`, most recent score), the experience (`…xp`) and
-  the most waves held in defence (`…waves`, at most 20 as the server
+  the most waves held in defense (`…waves`, at most 20 as the server
   counts). Loading the pilot sends what the account already holds, so
   earlier badges and other devices catch up.
 - **Guests** get the badges a single round can show (not veteran and

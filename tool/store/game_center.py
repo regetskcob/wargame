@@ -77,7 +77,7 @@ LEADERBOARDS = [
     ("xp", "BEST_SCORE", "Erfahrung", "EP", "EP", "Experience", "XP",
      "XP"),
     ("waves", "BEST_SCORE", "Verteidigung: Wellen gehalten", "Wellen",
-     "Welle", "Defence: waves held", "waves", "wave"),
+     "Welle", "Defense: waves held", "waves", "wave"),
 ]
 
 SIZE = 1024

@@ -9,7 +9,7 @@ step, point for point.
 
 ## 1.11.3 (33) – 2026-12-15
 
-- Game Center on iPhone, iPad, Mac and Apple TV: the ten badges become achievements, and the rating, the experience and the waves held in defence go on three leaderboards. Only what the server recorded goes there; guests earn the badges one round can tell, without boards.
+- Game Center on iPhone, iPad, Mac and Apple TV: the ten badges become achievements, and the rating, the experience and the waves held in defense go on three leaderboards. Only what the server recorded goes there; guests earn the badges one round can tell, without boards.
 
 ## 1.11.2 (32) – 2026-12-14
 

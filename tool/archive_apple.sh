@@ -68,9 +68,17 @@ else
 fi
 
 step "$platform archive $name ($number)"
+# With the App Store Connect key xcodebuild may renew the profile itself
+# (a new capability such as Game Center needs a new one); the Apple account
+# in Xcode was refused for that (December 2026, see wb_upload_apple).
+auth=()
+if [ -n "${ASC_KEY_ID:-}" ] && [ -n "${ASC_ISSUER_ID:-}" ]; then
+  auth=(-authenticationKeyPath "${ASC_KEY_PATH:-$HOME/.appstoreconnect/private_keys/AuthKey_$ASC_KEY_ID.p8}"
+    -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+fi
 (cd "$platform" && xcodebuild -workspace Runner.xcworkspace -scheme Runner \
   -configuration Release -destination "$destination" \
-  -archivePath "../$archive" -allowProvisioningUpdates -quiet archive)
+  -archivePath "../$archive" -allowProvisioningUpdates ${auth[@]+"${auth[@]}"} -quiet archive)
 
 step "checks"
 plist() { /usr/libexec/PlistBuddy -c "Print :$1" "$2"; }

@@ -213,7 +213,7 @@ Mostly **sim**; real devices in section 6. Severity in the last column
 | F8.2 | A signed-in round raises rating and XP once; the rank bar counts each rank from zero; unlocks move with the rank | #21 6 | auto: `progress_test`, `score_points_test`; owner after F8.1 | M |
 | F8.3 | The account is a page of its own, delete account at the very bottom, delete leaves nothing behind | #21 5 | auto: `account_page_test` (phone and tablet); `delete_account` in R2 | M |
 | F8.4 | A call sign change shows live on the other device; control characters and RTL overrides are cleaned | #12 1.3.0, A13 | auto: `call_sign_test` | m |
-| F8.5 | Game Center: a badge earned in a recorded round shows as an achievement with its picture, rating, experience and defence waves on their boards; a guest gets single-round badges only; nothing asks to sign in | Game Center | auto: `game_center_test`, `pilot_progress_test`; owner: TestFlight build on an iPhone signed in to Game Center (sandbox), Games app | m |
+| F8.5 | Game Center: a badge earned in a recorded round shows as an achievement with its picture, rating, experience and defense waves on their boards; a guest gets single-round badges only; nothing asks to sign in | Game Center | auto: `game_center_test`, `pilot_progress_test`; owner: TestFlight build on an iPhone signed in to Game Center (sandbox), Games app | m |
 
 ### 3.9 Words in two languages
 

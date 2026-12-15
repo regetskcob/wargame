@@ -45,14 +45,23 @@ class GameCenterPlugin: NSObject, FlutterPlugin {
         result(false)
         return
       }
-      let achievements = ids.map { id -> GKAchievement in
-        let achievement = GKAchievement(identifier: id)
-        achievement.percentComplete = 100
-        achievement.showsCompletionBanner = true
-        return achievement
-      }
-      GKAchievement.report(achievements) { error in
-        DispatchQueue.main.async { result(error == nil) }
+      // Reporting a badge Game Center already holds as complete would show
+      // its banner again: the game sends all owned badges at every start.
+      GKAchievement.loadAchievements { held, _ in
+        let done = Set((held ?? []).filter { $0.isCompleted }.map { $0.identifier })
+        let achievements = ids.filter { !done.contains($0) }.map { id -> GKAchievement in
+          let achievement = GKAchievement(identifier: id)
+          achievement.percentComplete = 100
+          achievement.showsCompletionBanner = true
+          return achievement
+        }
+        if achievements.isEmpty {
+          DispatchQueue.main.async { result(true) }
+          return
+        }
+        GKAchievement.report(achievements) { error in
+          DispatchQueue.main.async { result(error == nil) }
+        }
       }
     case "submit":
       guard GKLocalPlayer.local.isAuthenticated,
