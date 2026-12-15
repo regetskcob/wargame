@@ -1002,7 +1002,7 @@ class _DefensePanelState extends State<_DefensePanel> {
                 '${near.kind.label} Stufe ${near.level + 1} in Verlängerung',
                 '${near.kind.label} level ${near.level + 1} in extension',
               )
-            : '${near.kind.label} ${tr('Aufrüsten', 'Upgrade')}  '
+            : '${near.kind.label} ${tr('aufrüsten', 'upgrade')}  '
                   '${near.kind.upgradeCost(near.level)}',
         style: _small,
       ),
@@ -1093,7 +1093,7 @@ class _DefensePanelState extends State<_DefensePanel> {
           children: [
             _deskTab(tr('Geschütze', 'Guns'), _Shop.towers),
             _deskTab(tr('Aufrüstung', 'Upgrades'), _Shop.upgrades),
-            if (game.canCallWave) _callWave(),
+            if (game.callsWaves) _callWave(),
           ],
         ),
         const SizedBox(height: HzSpace.s8),
@@ -1144,7 +1144,7 @@ class _DefensePanelState extends State<_DefensePanel> {
   Widget _callWave() {
     return OutlinedButton.icon(
       style: _buttonStyle,
-      onPressed: game.callWaveNow,
+      onPressed: game.canCallWave ? game.callWaveNow : null,
       icon: const Icon(HorizontSymbols.fastForward, size: HzIconSize.inline),
       label: Text(
         touch || steeredByPad(game)
@@ -1179,7 +1179,10 @@ class _DefensePanelState extends State<_DefensePanel> {
                 ),
               ),
             ),
-            onPressed: () => setState(() => _shop = open ? _Shop.closed : shop),
+            onPressed: () {
+              setState(() => _shop = open ? _Shop.closed : shop);
+              game.liftView(!open);
+            },
             icon: Icon(
               open ? HorizontSymbols.close : icon,
               size: HzIconSize.inline,
@@ -1365,10 +1368,32 @@ class _DefensePanelState extends State<_DefensePanel> {
           crossAxisAlignment: WrapCrossAlignment.center,
           runSpacing: HzSpace.s4,
           children: [
-            Text(
-              '$credits',
-              semanticsLabel: tr('Münzen $credits', 'Coins $credits'),
-              style: GameType.data.copyWith(fontWeight: FontWeight.w600),
+            // As wide as four digits whatever the count: from 150 to 50
+            // coins the line got narrower, the wave button moved up into
+            // it and everything below jumped a line.
+            Stack(
+              alignment: Alignment.centerRight,
+              children: [
+                ExcludeSemantics(
+                  child: Visibility(
+                    visible: false,
+                    maintainSize: true,
+                    maintainAnimation: true,
+                    maintainState: true,
+                    child: Text(
+                      '0000',
+                      style: GameType.data.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ),
+                Text(
+                  '$credits',
+                  semanticsLabel: tr('Münzen $credits', 'Coins $credits'),
+                  style: GameType.data.copyWith(fontWeight: FontWeight.w600),
+                ),
+              ],
             ),
             const SizedBox(width: HzSpace.s2),
             Icon(
@@ -1384,7 +1409,10 @@ class _DefensePanelState extends State<_DefensePanel> {
             ),
             const SizedBox(width: HzSpace.s4),
             _tab(tr('Panzer', 'Tank'), HorizontSymbols.upgrade, _Shop.upgrades),
-            if (game.canCallWave) ...[
+            // Stays while a wave runs, only switched off: in the play test
+            // it vanished as the wave came, the lists below moved up a
+            // line, and a tap meant for the cannon built a flak.
+            if (game.callsWaves) ...[
               const SizedBox(width: HzSpace.s4),
               Tooltip(
                 message: tr('Welle jetzt', 'Wave now'),
@@ -1394,7 +1422,7 @@ class _DefensePanelState extends State<_DefensePanel> {
                   child: ExcludeSemantics(
                     child: OutlinedButton(
                       style: _iconStyle,
-                      onPressed: game.callWaveNow,
+                      onPressed: game.canCallWave ? game.callWaveNow : null,
                       child: const Icon(
                         HorizontSymbols.fastForward,
                         size: HzIconSize.row,

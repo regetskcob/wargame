@@ -524,6 +524,7 @@ extension TankGameRound on TankGame {
     _applyUpgrades(tank);
     world.add(tank);
     if (!overview.value) {
+      liftView(false);
       camera.follow(tank, snap: true);
     }
     if (Env.shots && Env.shotDrive) {

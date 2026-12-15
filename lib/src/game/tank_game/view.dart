@@ -138,6 +138,19 @@ extension TankGameView on TankGame {
         );
   }
 
+  /// With the build or upgrade panel open on an upright screen, the tank
+  /// sits lower: the panel hangs over the middle, right where the guns go
+  /// ("builds where your tank stands"), and hid the very spot. Only a
+  /// little: the notice of what was built stands just below, and by the
+  /// field's edge, where the camera stops, more drove the tank between
+  /// the sticks.
+  void liftView(bool up) {
+    final upright = size.y > size.x;
+    camera.viewfinder.anchor = up && upright
+        ? const Anchor(0.5, 0.58)
+        : Anchor.center;
+  }
+
   /// Zooms for the current round. In a defense round the camera also stays
   /// over the field, instead of showing the dark beyond the border when the
   /// player stands at the base near the edge.

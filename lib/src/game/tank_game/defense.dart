@@ -384,6 +384,13 @@ extension TankGameDefense on TankGame {
 
   /// Whether the host may let the next wave roll now: during a break, but
   /// not while the extension is up for decision.
+  /// Whether this player runs the waves and so may call one early; the
+  /// button for it stays in its place, see [canCallWave] for when it works.
+  bool get callsWaves =>
+      defense.value != null &&
+      round?.botHost == myId &&
+      defense.value!.result == DefenseResult.running;
+
   bool get canCallWave {
     final state = defense.value;
     return state != null &&
