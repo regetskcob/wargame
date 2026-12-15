@@ -404,6 +404,7 @@ class _GameAppState extends State<GameApp> {
                         builder: (context, _) => TutorialOverlay(
                           touch: game.touchMode.value,
                           onClose: game.closeTutorial,
+                          onFinish: game.finishTutorial,
                         ),
                       ),
                 },

@@ -250,22 +250,30 @@ class _RoundOverOverlayState extends State<RoundOverOverlay>
                     children: [
                       // The one primary action, in the accent; the others
                       // are outlined.
-                      FilledButton.icon(
-                        onPressed: host ? game.rematch : null,
-                        icon: const Icon(HorizontSymbols.replay),
-                        label: Text(
-                          host
-                              ? tr('Neues Spiel', 'New game')
-                              : tr('Warte auf Gastgeber', 'Waiting for host'),
+                      // A guest cannot start the next round; a greyed
+                      // "waiting for host" left one alone in the room with
+                      // no lit way on. The way back is the guest's own.
+                      if (host) ...[
+                        FilledButton.icon(
+                          onPressed: game.rematch,
+                          icon: const Icon(HorizontSymbols.replay),
+                          label: Text(tr('Neues Spiel', 'New game')),
                         ),
-                      ),
-                      OutlinedButton(
-                        onPressed: game.backToLobby,
-                        child: _LobbyLabel(
-                          lobbyAt: game.lobbyAt.value,
-                          withOthers: game.mode.value.withOthers,
+                        OutlinedButton(
+                          onPressed: game.backToLobby,
+                          child: _LobbyLabel(
+                            lobbyAt: game.lobbyAt.value,
+                            withOthers: game.mode.value.withOthers,
+                          ),
                         ),
-                      ),
+                      ] else
+                        FilledButton(
+                          onPressed: game.backToLobby,
+                          child: _LobbyLabel(
+                            lobbyAt: game.lobbyAt.value,
+                            withOthers: game.mode.value.withOthers,
+                          ),
+                        ),
                       OutlinedButton.icon(
                         onPressed: game.watchReplay,
                         icon: const Icon(HorizontSymbols.movie),

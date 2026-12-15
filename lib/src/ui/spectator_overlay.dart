@@ -77,7 +77,31 @@ class SpectatorOverlay extends StatelessWidget {
                   if (!game.replaying.value)
                     Align(
                       alignment: Alignment.bottomLeft,
-                      child: LeaveRoundButton(game: game),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // The banner fades after a moment; this says for
+                          // as long as it lasts what the player waits for.
+                          Panel(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: HzSpace.s12,
+                              vertical: HzSpace.s8,
+                            ),
+                            child: Text(
+                              tr(
+                                'Ausgeschieden · du schaust zu, bis die Runde endet',
+                                'Out · watching until the round ends',
+                              ),
+                              style: GameType.body.copyWith(
+                                color: GameColors.textMuted,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: HzSpace.s8),
+                          LeaveRoundButton(game: game),
+                        ],
+                      ),
                     ),
                 ],
               );

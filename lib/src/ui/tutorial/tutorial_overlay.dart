@@ -33,12 +33,17 @@ class TutorialOverlay extends StatefulWidget {
   const TutorialOverlay({
     required this.touch,
     required this.onClose,
+    this.onFinish,
     super.key,
   });
 
   /// Whether to explain the touch controls instead of keyboard and mouse.
   final bool touch;
   final VoidCallback onClose;
+
+  /// "Let's go" on the last card; [onClose] when not given. Skipping still
+  /// only closes.
+  final VoidCallback? onFinish;
 
   /// How long one pass of a demo scene takes.
   static const scenePass = Duration(milliseconds: 3600);
@@ -330,7 +335,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
       return;
     }
     if (index >= _steps.length) {
-      widget.onClose();
+      (widget.onFinish ?? widget.onClose)();
       return;
     }
     setState(() => _index = index);

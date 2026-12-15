@@ -404,6 +404,18 @@ class TankGame extends FlameGame
   /// Why the room was closed, shown on the closed screen.
   final closedReason = ValueNotifier<String?>(null);
 
+  /// The closed screen came from leaving a round by choice: the room is
+  /// still there and the way back into it is offered.
+  final canRejoin = ValueNotifier<bool>(false);
+
+  /// When the end screen came up; keys there wait a moment, see
+  /// [TankGameRound.handleEscape].
+  DateTime? roundOverAt;
+
+  /// The crate "inventory full" was last said for, so standing on it does
+  /// not repeat it every frame.
+  Object? _fullCrate;
+
   /// Defense round: the fixed map, how the base and the waves stand, the
   /// local player's money for guns and every gun on the field.
   DefenseMap? defenseMap;

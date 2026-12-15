@@ -118,6 +118,17 @@ extension TankGameLobby on TankGame {
     overlays.remove(OverlayIds.tutorial);
   }
 
+  /// "Let's go" at the end of the tutorial: it promises a round, so a host
+  /// in the waiting room with the mode already picked goes straight into
+  /// one. Anywhere else, or still choosing the mode, it only closes, and
+  /// the start button is the next thing in sight.
+  void finishTutorial() {
+    closeTutorial();
+    if (phase.value == GamePhase.lobby && !choosingMode.value && canStart) {
+      startRound();
+    }
+  }
+
   /// Signing in or out swaps the account: bring in its name, look and
   /// progress.
   void _onAccountChanged() {
@@ -739,6 +750,7 @@ extension TankGameLobby on TankGame {
     myTeam = 0;
     roster.value = const [];
     closedReason.value = reason;
+    canRejoin.value = false;
     _setPhase(GamePhase.closed);
   }
 
@@ -762,6 +774,21 @@ extension TankGameLobby on TankGame {
     accounts.dispose();
     await directory.dispose();
     await net.dispose();
+  }
+
+  /// Back into the room the player left mid-round, as a guest in its
+  /// waiting room until the others' round is over.
+  Future<void> rejoinRoom() async {
+    if (phase.value != GamePhase.closed || !canRejoin.value) {
+      return;
+    }
+    canRejoin.value = false;
+    leaveQueue();
+    closedReason.value = null;
+    _setHost(false);
+    _lastActivity = clock.now();
+    _setPhase(GamePhase.lobby);
+    await net.connect(_presencePayload());
   }
 
   /// Leaves the closed screen for the start page of a new room, hosted by

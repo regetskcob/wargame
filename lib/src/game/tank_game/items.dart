@@ -102,7 +102,10 @@ extension TankGameItems on TankGame {
       return;
     }
     if (mine && !inventory.canTake(slot.type)) {
-      if (notice.value == null) {
+      // Once per crate, even over another notice: waiting for a quiet
+      // moment left a player on a crate with no word why nothing happened.
+      if (_fullCrate != slot.id) {
+        _fullCrate = slot.id;
         showNotice(tr('Inventar voll', 'Inventory full'));
       }
       return;

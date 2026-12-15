@@ -1240,6 +1240,7 @@ extension TankGameRound on TankGame {
         world.add(fireworks);
       }
     }
+    roundOverAt = clock.now();
     _setPhase(GamePhase.roundOver);
     _leaveEndScreenLater(activeRound);
     // NEW GAME takes along whoever the host's roster shows on the end
@@ -1309,6 +1310,13 @@ extension TankGameRound on TankGame {
     _ => false,
   };
 
+  /// Whether the end screen has been up long enough to take keys.
+  bool get _endScreenSettled {
+    final since = roundOverAt;
+    return since == null ||
+        clock.now().difference(since) >= const Duration(seconds: 1);
+  }
+
   /// Escape and, while the leave question is open, Enter. True when the key
   /// was used up.
   bool handleEscape(LogicalKeyboardKey key) {
@@ -1318,6 +1326,11 @@ extension TankGameRound on TankGame {
         return true;
       }
       if (phase.value == GamePhase.roundOver) {
+        // Escape was just the leave question's key in the round: a press
+        // meant for that must not skip the results unread.
+        if (!_endScreenSettled) {
+          return true;
+        }
         backToLobby();
         return true;
       }
@@ -1338,6 +1351,7 @@ extension TankGameRound on TankGame {
     // that have no pointer to reach it; rematch() checks the host itself.
     if (phase.value == GamePhase.roundOver &&
         !replaying.value &&
+        _endScreenSettled &&
         (key == LogicalKeyboardKey.enter ||
             key == LogicalKeyboardKey.numpadEnter)) {
       rematch();
@@ -1363,6 +1377,7 @@ extension TankGameRound on TankGame {
     );
     if (others) {
       _enterClosed(tr('Du hast die Runde verlassen.', 'You left the round.'));
+      canRejoin.value = true;
       fireAndForget(net.dispose(), 'Leaving the room');
       return;
     }

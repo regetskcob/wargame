@@ -72,6 +72,9 @@ another file holds them, the section says so.
   - A card moves on by itself after at least 7.2 s (controls) or 5 s
     (tour), longer for a long text (`TutorialOverlay.cardTime`), because
     testers found cards leaving before they had read them.
+  - *Let's go* on the last card starts a round straight away when the
+    host opened it in the waiting room with the mode already picked;
+    elsewhere it closes, as *Skip* does.
   - On a controls card the player can take over at any time: touching the
     sticks, pressing a game key or clicking turns the scene into a
     training ground with their own tank and a task (drive into the ring,
@@ -735,15 +738,22 @@ and [`defense/defense_brain.dart`](../lib/src/game/defense/defense_brain.dart).
   question offers ending the round as a win instead.
 - Alone with CPU tanks the player goes straight back to the waiting room.
   With other people the player leaves the room too, and the others see the
-  tank go like a pilot who closed the tab.
-- On the end screen Escape goes back to the waiting room; in a replay it
+  tank go like a pilot who closed the tab. The closed screen then offers
+  *Back into the room*, which joins its waiting room again as a guest.
+- On the end screen Escape goes back to the waiting room and Enter starts
+  the host's new game, both only after the first second, so a press meant
+  for the leave question does not skip the results. In a replay Escape
   ends the replay.
+- A player out of a last tank standing round watches on, with a line
+  "Out · watching until the round ends" above the exit button.
 - The Apple TV keeps its Menu button from throwing anybody out of a round
   and shows no exit button.
 
 ## After the round
 
-- **End screen.** A rematch button and a replay of the last round. With
+- **End screen.** A rematch button and a replay of the last round. A
+  guest, who cannot start the next round, gets the way back to the
+  waiting room as the filled button instead. With
   other people the end screen goes back to the waiting room after 15 s and
   counts down on its button; alone it stays until the player picks. A lost
   battle with more than two tanks shows the place ("PLACE 3 OF 5").

@@ -56,10 +56,38 @@ class ClosedOverlay extends StatelessWidget {
                         : _QueueLine(spot: spot),
                   ),
                   const SizedBox(height: HzSpace.s24),
-                  FilledButton.icon(
-                    onPressed: game.backToStart,
-                    icon: const Icon(HorizontSymbols.home),
-                    label: Text(tr('Zur Startseite', 'To the start page')),
+                  ValueListenableBuilder<bool>(
+                    valueListenable: game.canRejoin,
+                    builder: (context, rejoin, _) => Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: HzSpace.s12,
+                      children: [
+                        if (rejoin)
+                          FilledButton.icon(
+                            onPressed: game.rejoinRoom,
+                            icon: const Icon(HorizontSymbols.replay),
+                            label: Text(
+                              tr('Zurück in den Raum', 'Back into the room'),
+                            ),
+                          ),
+                        if (rejoin)
+                          OutlinedButton.icon(
+                            onPressed: game.backToStart,
+                            icon: const Icon(HorizontSymbols.home),
+                            label: Text(
+                              tr('Zur Startseite', 'To the start page'),
+                            ),
+                          )
+                        else
+                          FilledButton.icon(
+                            onPressed: game.backToStart,
+                            icon: const Icon(HorizontSymbols.home),
+                            label: Text(
+                              tr('Zur Startseite', 'To the start page'),
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
                 ],
               ),
