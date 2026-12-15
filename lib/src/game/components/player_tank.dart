@@ -82,6 +82,7 @@ class PlayerTank extends TankBase
   /// Share of a full tank, 0 to 1.
   double fuel = 1;
   bool _warnedFuel = false;
+  bool _warnedAmmo = false;
   double rapidFireLeft = 0;
   double shieldLeft = 0;
 
@@ -559,8 +560,18 @@ class PlayerTank extends TankBase
 
   void setAmmo(int value) {
     ammo = value.clamp(0, magazine);
+    final low = ammo > 0 && ammo <= magazine * GameConfig.ammoLowShare;
+    if (!low) {
+      _warnedAmmo = false;
+    }
     if (!isBot) {
       gameRef.ammoNotifier.value = ammo;
+      // Like fuel: a word before the magazine runs dry, while a depot is
+      // still within reach.
+      if (low && !_warnedAmmo && !endlessAmmo) {
+        _warnedAmmo = true;
+        gameRef.showNotice(tr('Munition knapp', 'Ammo low'));
+      }
     }
   }
 

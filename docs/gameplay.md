@@ -168,8 +168,12 @@ with a flag each (`flag_match.dart`, `tank_game/flag.dart`).
 - The carrier drives 15 % slower and cannot use its special weapon. When
   it is destroyed, it drops the flag where it stood. A dropped flag goes
   home when a comrade touches it, or after 20 seconds by itself.
-- Destroyed tanks return to their base after 6 seconds. There is no
-  closing zone.
+- Destroyed tanks return to their base after 6 seconds, with full
+  armour, fuel and ammunition; the inventory stays. There is no closing
+  zone.
+- When the player who runs the CPU tanks leaves, they drop out and come
+  back at their base after the same 6 seconds, run by the next player in
+  line, so the sides do not stay short.
 - CPU tanks always fill both sides up to three each. Two in three go for
   the flags, one guards the base, and all of them chase whoever carries
   their own flag.
@@ -339,10 +343,13 @@ empty tank crawls at 30 % speed. Magazine sizes are in the
 [vehicle table](#vehicles).
 
 - **Gems.** A blue ammunition gem refills 60 % of the magazine, a jerrycan
-  65 % of the tank.
+  65 % of the tank. A gem that would do nothing (full magazine, full
+  tank, full armour for a repair kit) stays in the inventory. Below 20 %
+  of the magazine the HUD says "Ammo low" once, as it does for fuel.
 - **Fuel stations and ammunition depots** (`tank_game/supply.dart`) stand
   in single player, multiplayer and capture the flag. Defense has its base
-  for that: within 130 of it a magazine refills in 4 s.
+  for that: within 130 of it a magazine refills in 4 s, and so does the
+  fuel tank.
   - A tank that stands still on the pad fills up, a full tank or magazine
     in 6 s. Rolling over it only shows the hint to stop.
   - A free for all gets four neutral ones from the seed, fuel and

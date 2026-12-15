@@ -1017,11 +1017,20 @@ extension TankGameRound on TankGame {
       }
     }
     if (activeRound != null && activeRound.botHost == id) {
-      // Nobody simulates the bots any more.
-      activeRound.left.addAll(activeRound.bots.keys);
+      // Nobody simulates the bots any more. In capture the flag they come
+      // back with the next player in line, at their base after the usual
+      // wait, or the sides would stay short for the rest of the round.
+      final heir = activeRound.flag ? nextBotHost(activeRound) : null;
+      if (heir == null) {
+        activeRound.left.addAll(activeRound.bots.keys);
+      }
+      activeRound.botHost = heir ?? activeRound.botHost;
       for (final botId in activeRound.bots.keys) {
         if (activeRound.alive.contains(botId)) {
           _handleRemoteDeath(botId, explode: false);
+        }
+        if (heir == myId) {
+          _botRespawns[botId] = GameConfig.respawnSeconds;
         }
       }
     }
@@ -1323,6 +1332,15 @@ extension TankGameRound on TankGame {
         (key == LogicalKeyboardKey.enter ||
             key == LogicalKeyboardKey.numpadEnter)) {
       leaveRound();
+      return true;
+    }
+    // Enter on the results is the filled button, for keyboards and pads
+    // that have no pointer to reach it; rematch() checks the host itself.
+    if (phase.value == GamePhase.roundOver &&
+        !replaying.value &&
+        (key == LogicalKeyboardKey.enter ||
+            key == LogicalKeyboardKey.numpadEnter)) {
+      rematch();
       return true;
     }
     return false;

@@ -167,6 +167,18 @@ extension TankGameItems on TankGame {
         index >= inventory.value.length) {
       return;
     }
+    // A gem that would do nothing stays in the inventory: one picked up in
+    // a hurry is too dear to lose on a full magazine or tank.
+    final full = switch (inventory.value[index].type) {
+      PowerUpType.ammo => tank.endlessAmmo || tank.ammo >= tank.magazine,
+      PowerUpType.fuel => !tank.usesFuel || tank.fuel >= 1,
+      PowerUpType.repair => tank.hp >= tank.stats.maxHp,
+      _ => false,
+    };
+    if (full) {
+      showNotice(tr('Schon voll', 'Already full'));
+      return;
+    }
     final type = inventory.take(index);
     if (type == null) {
       return;
