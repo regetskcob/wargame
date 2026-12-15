@@ -57,6 +57,8 @@ and [the netcode](docs/netcode.md).
   capture the flag each side guards its own.
 - Ranks, an Elo rating, badges, a leaderboard by points for rounds, wins,
   kills, accuracy and rating, replays and a rematch button.
+- Game Center on Apple devices: the badges as achievements, rating,
+  experience and defence waves as leaderboards.
 - Keyboard and mouse, touch sticks with aim assist, game controllers, the
   Siri Remote, or a phone as a controller for the big screen.
 - An iOS widget with the pilots online.

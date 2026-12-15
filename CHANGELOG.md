@@ -7,6 +7,10 @@ store texts for a release live in `store/ios/metadata/*/release_notes.txt`.
 The German version is [`CHANGELOG.de.md`](CHANGELOG.de.md); keep both in
 step, point for point.
 
+## Unreleased
+
+- Game Center on iPhone, iPad, Mac and Apple TV: the ten badges become achievements, and the rating, the experience and the waves held in defence go on three leaderboards. Only what the server recorded goes there; guests earn the badges one round can tell, without boards.
+
 ## 1.11.2 (32) – 2026-12-14
 
 - Taking over in the tutorial no longer jumps: the tank, the enemies and the sticks stay where the demonstration had them, and the ring to drive into grows in, marked with a flag and a line from the tank, with the task right above it.

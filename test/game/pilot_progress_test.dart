@@ -1,5 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:wargame/src/app/game_center.dart';
+import 'package:wargame/src/db/profile_service.dart';
 import 'package:wargame/src/db/score_service.dart';
+import 'package:wargame/src/db/supabase_schema.g.dart';
 import 'package:wargame/src/game/components/tank_painter.dart';
 import 'package:wargame/src/game/pilot_progress.dart';
 import 'package:wargame/src/game/round_stats.dart';
@@ -41,6 +44,83 @@ class _TicketScores implements ScoreService {
     recordedWith.add(ticket);
     return null;
   }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+/// Keeps what would go to Game Center.
+class _Center extends GameCenter {
+  _Center() : super(supported: true);
+
+  final unlocked = <String>[];
+  final boards = <String, int>{};
+  int signIns = 0;
+
+  @override
+  Future<bool> signIn() async {
+    signIns++;
+    return true;
+  }
+
+  @override
+  Future<void> unlock(Iterable<String> codes) async => unlocked.addAll(codes);
+
+  @override
+  Future<void> submit(String board, int value) async => boards[board] = value;
+}
+
+/// An account whose rounds the server takes.
+class _AccountScores implements ScoreService {
+  _AccountScores({this.guest = false, this.recorded = true});
+
+  final bool guest;
+  final bool recorded;
+
+  @override
+  bool get isGuest => guest;
+
+  @override
+  Future<String?> startRound({int cpu = 0}) async => 'ticket';
+
+  @override
+  Future<RoundRecord?> recordRound({
+    required String name,
+    required RoundStats stats,
+    required bool won,
+    required int tankType,
+    List<String> beaten = const [],
+    List<String> beatenBy = const [],
+    int cpuBeaten = 0,
+    int cpuBeatenBy = 0,
+    int cpuRating = 1000,
+    String? ticket,
+    int waves = 0,
+    bool wavesBaseFell = false,
+  }) async => recorded
+      ? const RoundRecord(rating: 1016, ratingChange: 16, xp: 340, xpGained: 60)
+      : null;
+
+  @override
+  Future<List<TankScoresRow>> myTankScores() async => const [];
+
+  @override
+  Future<ScoresRow?> myScore() async => null;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _Profiles implements ProfileService {
+  _Profiles([this.owned = const {}]);
+
+  final Set<String> owned;
+
+  @override
+  Future<Set<String>> achievements() async => owned;
+
+  @override
+  Future<void> unlock(Iterable<String> codes) async {}
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
@@ -110,5 +190,99 @@ void main() {
     expect(params(14)['p_waves'], 14);
     expect(params(14)['p_waves_base_fell'], isTrue);
     expect(params(0).keys.where((k) => k.startsWith('p_waves')), isEmpty);
+  });
+
+  group('Game Center', () {
+    Future<void> win(PilotProgress progress, {int waves = 0}) =>
+        progress.recordRound(
+          name: 'Darwin',
+          stats: RoundStats()..kills = 1,
+          won: true,
+          tankType: TankType.hermelin,
+          hpLeft: 50,
+          soldiers: 0,
+          night: false,
+          beaten: const [],
+          beatenBy: const [],
+          waves: waves,
+        );
+
+    test(
+      'a recorded round mirrors experience, rating, waves and badges',
+      () async {
+        final center = _Center();
+        final progress = PilotProgress(
+          scores: _AccountScores(),
+          profiles: _Profiles(),
+          gameCenter: center,
+        );
+        await win(progress, waves: 27);
+        expect(center.boards, {
+          GameCenter.xp: 340,
+          GameCenter.rating: 1016,
+          // The server counts at most 20.
+          GameCenter.waves: 20,
+        });
+        expect(center.unlocked, containsAll(['first_kill', 'first_win']));
+      },
+    );
+
+    test('a refused round sends nothing', () async {
+      final center = _Center();
+      final progress = PilotProgress(
+        scores: _AccountScores(recorded: false),
+        profiles: _Profiles(),
+        gameCenter: center,
+      );
+      await win(progress);
+      expect(center.boards, isEmpty);
+      expect(center.unlocked, isEmpty);
+    });
+
+    test('loading brings Game Center up to the account', () async {
+      final center = _Center();
+      final progress = PilotProgress(
+        scores: _AccountScores(),
+        profiles: _Profiles({'veteran'}),
+        gameCenter: center,
+      );
+      await progress.load();
+      await Future<void>.delayed(Duration.zero);
+      expect(center.unlocked, ['veteran']);
+    });
+
+    test(
+      'guests earn badges in Game Center only, each once, no boards',
+      () async {
+        final center = _Center();
+        final progress = PilotProgress(
+          scores: _AccountScores(guest: true),
+          profiles: _Profiles(),
+          gameCenter: center,
+        );
+        await win(progress, waves: 9);
+        final first = [...center.unlocked];
+        expect(first, containsAll(['first_kill', 'first_win']));
+        // Neither the number of rounds nor the vehicles won with are known.
+        expect(first, isNot(contains('veteran')));
+        await win(progress, waves: 9);
+        expect(center.unlocked, first);
+        expect(center.boards, isEmpty);
+        expect(progress.badges.value, isEmpty);
+      },
+    );
+
+    test('the second player of a split screen stays out', () async {
+      final center = _Center();
+      final progress = PilotProgress(
+        scores: _AccountScores(),
+        profiles: _Profiles(),
+        gameCenter: center,
+        mirrored: () => false,
+      );
+      await win(progress);
+      expect(center.boards, isEmpty);
+      expect(center.unlocked, isEmpty);
+    });
   });
 }

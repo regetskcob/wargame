@@ -169,7 +169,11 @@ class TankGame extends FlameGame
   String? _accountId;
 
   /// Rank, rating and badges of the local pilot.
-  late final progress = PilotProgress(scores: scoreService, profiles: profiles);
+  late final progress = PilotProgress(
+    scores: scoreService,
+    profiles: profiles,
+    mirrored: () => !sharesScreen,
+  );
 
   final Shop? _givenShop;
   final ReplayStore? _givenReplays;

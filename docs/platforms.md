@@ -201,6 +201,38 @@ lock screen sizes.
 To try it, run the iOS app in the simulator, then add the widget from the
 home screen's edit mode.
 
+## Game Center
+
+On iPhone, iPad, Mac and Apple TV the game mirrors badges and standings to
+Game Center, so they show in Apple's Games app and to the player's friends.
+`lib/src/app/game_center.dart` talks to `GameCenterPlugin.swift` (the same
+file in `ios/`, `tvos/` and `macos/`, plain GameKit, no package: the usual
+plugin would pull the Play Games SDK into the Android and Wear OS builds
+and has no tvOS registration). All three apps carry the entitlement
+`com.apple.developer.game-center`.
+
+- **A mirror, not a second score.** Rating, experience and badges still come
+  from `record_round`; `PilotProgress` passes on only what the server
+  recorded: the ten badges as achievements
+  (`de.regetskcob.wargame.badge.<code>`), and three leaderboards: the
+  current rating (`…rating`, most recent score), the experience (`…xp`) and
+  the most waves held in defence (`…waves`, at most 20 as the server
+  counts). Loading the pilot sends what the account already holds, so
+  earlier badges and other devices catch up.
+- **Guests** get the badges a single round can show (not veteran and
+  all-rounder, which need the server's totals) as achievements only, no
+  leaderboards: Game Center scores come from the device and nothing there
+  would check them.
+- **Quiet.** No button and no sheet: a player signed in to Game Center on the
+  device is taken as they are, one who is not plays without it, and every
+  call fails quietly. The second player of a split screen stays out, since
+  they share the device's Game Center player.
+- **App Store Connect.** `python3 tool/store/game_center.py --upload` draws
+  the pictures (`store/ios/game-center/`) and creates or updates the
+  achievements and leaderboards with the API key of the uploads. TestFlight
+  builds see them at once (sandbox); for the App Store they must be added
+  to the version under review once.
+
 ## iMessage
 
 `ios/MessagesExtension` is a Messages extension in plain Swift and SwiftUI

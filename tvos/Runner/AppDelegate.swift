@@ -18,5 +18,8 @@ import UIKit
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "NearbyPlugin") {
       NearbyPlugin.register(with: registrar)
     }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "GameCenterPlugin") {
+      GameCenterPlugin.register(with: registrar)
+    }
   }
 }

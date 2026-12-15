@@ -1,7 +1,9 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 
+import '../app/game_center.dart';
 import '../db/profile_service.dart';
 import '../db/score_service.dart';
 import 'game_config.dart';
@@ -13,10 +15,40 @@ import 'round_stats.dart';
 /// brought. Loaded once at the start and brought up to date after every
 /// round.
 class PilotProgress {
-  PilotProgress({required this.scores, required this.profiles});
+  PilotProgress({
+    required this.scores,
+    required this.profiles,
+    GameCenter? gameCenter,
+    bool Function()? mirrored,
+  }) : gameCenter = gameCenter ?? GameCenter(),
+       _mirrored = mirrored ?? _always;
 
   final ScoreService scores;
   final ProfileService profiles;
+
+  /// Where badges and standings are mirrored on Apple devices.
+  final GameCenter gameCenter;
+
+  /// Whether this pilot is the device's own: the second player of a split
+  /// screen plays on the same Game Center player, so their rounds stay out.
+  final bool Function() _mirrored;
+  static bool _always() => true;
+
+  void _unlock(Iterable<String> codes) {
+    if (_mirrored()) {
+      unawaited(gameCenter.unlock(codes));
+    }
+  }
+
+  void _submit(String board, int value) {
+    if (_mirrored()) {
+      unawaited(gameCenter.submit(board, value));
+    }
+  }
+
+  /// Badges a guest earned in this session. Guests have none on the
+  /// server, so they only go to Game Center, once each.
+  final _guestBadges = <String>{};
 
   final rank = ValueNotifier<Rank>(Rank.of(0));
 
@@ -56,6 +88,19 @@ class PilotProgress {
       _rounds = score.rounds;
     }
     badges.value = await badgeLoad;
+    // Brings Game Center up to what the account holds, also for badges
+    // and experience from before it was mirrored or from another device.
+    if (!scores.isGuest) {
+      _unlock(badges.value);
+      _submit(GameCenter.xp, rank.value.xp);
+      if (rating.value case final rated?) {
+        _submit(GameCenter.rating, rated);
+      }
+    } else {
+      if (_mirrored()) {
+        unawaited(gameCenter.signIn());
+      }
+    }
   }
 
   void clearRound() {
@@ -90,8 +135,22 @@ class PilotProgress {
     bool wavesBaseFell = false,
   }) async {
     // Only accounts are ranked: no experience, rating or badges for guests.
+    // Their badges only go to Game Center, as far as one round tells them.
     if (scores.isGuest) {
       unranked.value = true;
+      final earned = Achievement.newlyEarned(
+        RoundContext(
+          stats: stats,
+          won: won,
+          hpLeft: hpLeft,
+          soldiers: soldiers,
+          night: night,
+          tankType: tankType,
+        ),
+        _guestBadges,
+      );
+      _guestBadges.addAll(earned.map((a) => a.code));
+      _unlock(earned.map((a) => a.code));
       return;
     }
     // Every ticket counts once: the next round takes a new one.
@@ -131,6 +190,13 @@ class PilotProgress {
     }
     rankedUp.value = rank.value.level > before;
     lastRecord.value = record;
+    _submit(GameCenter.xp, record.xp);
+    if (rating.value case final rated?) {
+      _submit(GameCenter.rating, rated);
+    }
+    // The server counts at most 20 waves (migration 0022), and the board
+    // shows what it counted.
+    _submit(GameCenter.waves, min(waves, 20));
     final tanksWithWins = <TankType>{
       if (won) tankType,
       for (final row in await scores.myTankScores())
@@ -156,5 +222,6 @@ class PilotProgress {
     badges.value = {...badges.value, for (final a in earned) a.code};
     newBadges.value = earned;
     unawaited(profiles.unlock(earned.map((a) => a.code)));
+    _unlock(earned.map((a) => a.code));
   }
 }
