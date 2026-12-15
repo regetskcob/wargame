@@ -190,6 +190,13 @@ extension TankGameView on TankGame {
   /// field along instead of making it jump.
   void _keepInSight(double dt) {
     final target = sightLine();
+    // The bounds hold the point the camera follows; with that point lower
+    // on the screen they must give way at the top, or a tank by the upper
+    // edge stayed under the menu the line should move it out of.
+    if ((target - _fittedSight).abs() > 0.01) {
+      _fittedSight = target;
+      _fitCamera();
+    }
     final now = camera.viewfinder.anchor.y;
     if ((target - now).abs() < 0.002) {
       return;
@@ -239,7 +246,16 @@ extension TankGameView on TankGame {
         ? (safeTop + TankGame._topHudReserve) / scale
         : 0.0;
     final bottom = touchMode.value ? 0.0 : TankGame._hudReserve / scale;
-    camera.setBounds(Rectangle.fromLTRB(-dx, -dy - top, dx, dy + bottom));
+    // Off the middle by the sight line ([sightLine]).
+    final lift = (_fittedSight - 0.5) * canvasSize.y / scale;
+    camera.setBounds(
+      Rectangle.fromLTRB(
+        -dx,
+        -dy - top - max(0.0, lift),
+        dx,
+        dy + bottom + max(0.0, -lift),
+      ),
+    );
   }
 
   /// Vision Pro: the spot the player looked at when pinching, in global

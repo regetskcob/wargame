@@ -337,6 +337,12 @@ class TankGame extends FlameGame
   final towerChoice = ValueNotifier<TowerKind>(TowerKind.cannon);
   final nearTower = ValueNotifier<Tower?>(null);
 
+  /// Why nothing can be built where the own tank stands: a gun, then a
+  /// trench (which may lie across the road); null where it can. The build
+  /// list showed every gun ready and the tap only then said "too close to
+  /// the nearest gun".
+  final buildSpot = ValueNotifier<(String?, String?)>((null, null));
+
   final random = Random();
   int _squadCounter = 0;
 
@@ -407,6 +413,9 @@ class TankGame extends FlameGame
   /// Menus and cards over the field, by who reported them, in screen
   /// pixels; the camera keeps the tank out from under them.
   final _covers = <Object, Rect>{};
+
+  /// The sight line the camera's bounds were last fitted for.
+  double _fittedSight = 0.5;
 
   /// The closed screen came from leaving a round by choice: the room is
   /// still there and the way back into it is offered.

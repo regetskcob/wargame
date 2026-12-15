@@ -132,6 +132,11 @@ class Bullet extends PositionComponent
       if (gameRef.runsShooter(ownerId)) {
         gameRef.runOver(other, ownerId);
       }
+      // Soldiers are most of what a defense round brings: without them the
+      // end screen read 0 % accuracy after six kills.
+      if (ownerId == gameRef.myId) {
+        gameRef.registerHit(0, bulletId: bulletId);
+      }
       removeFromParent();
     } else if (other is Tower) {
       // Enemy shells wear the guns down, the defenders shoot over them.

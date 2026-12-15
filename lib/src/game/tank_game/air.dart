@@ -189,6 +189,10 @@ extension TankGameAir on TankGame {
       ).toJson(),
     );
     showHit(plane.position, damage, mine: bullet.ownerId == myId);
+    if (bullet.ownerId == myId) {
+      // A shell into a helicopter is a hit too, not only one into a tank.
+      registerHit(damage, bulletId: bullet.bulletId);
+    }
     AudioService.play('hit', distance: _distanceToView(plane.position));
     if (plane.hp <= 0) {
       net.send(

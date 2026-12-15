@@ -23,4 +23,12 @@ void main() {
       ..hits = 5;
     expect(stats.accuracy, 1);
   });
+
+  test('a shell into a soldier counts as a hit without damage', () {
+    final stats = RoundStats()..fired('b1');
+    stats.hit(0, bulletId: 'b1');
+    expect(stats.hits, 1);
+    expect(stats.damage, 0);
+    expect(stats.accuracy, 1);
+  });
 }

@@ -469,7 +469,7 @@ class DefenseMap {
       return tr('Zu nah am Stützpunkt', 'Too close to the base');
     }
     if (towers.any((t) => t.distanceTo(point) < GameConfig.towerSpacing)) {
-      return tr('Zu nah am nächsten Geschütz', 'Too close to the nearest gun');
+      return tr('Zu nah am Geschütz', 'Too close to a gun');
     }
     return null;
   }

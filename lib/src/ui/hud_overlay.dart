@@ -1302,6 +1302,8 @@ class _DefensePanelState extends State<_DefensePanel> {
             () {
               final cost = game.buildCost(kind);
               final open = kind.unlockedIn(wave, extended: extended);
+              final (gunSpot, trenchSpot) = game.buildSpot.value;
+              final spot = kind.isGun ? gunSpot : trenchSpot;
               return _tile(
                 name: kind.label,
                 purpose: kind.use,
@@ -1313,8 +1315,8 @@ class _DefensePanelState extends State<_DefensePanel> {
                       )
                     : credits < cost
                     ? tr('Zu wenig Münzen', 'Not enough coins')
-                    : null,
-                onTap: open && credits >= cost
+                    : spot,
+                onTap: open && credits >= cost && spot == null
                     ? () => game.buildTower(kind)
                     : null,
               );
@@ -1435,13 +1437,20 @@ class _DefensePanelState extends State<_DefensePanel> {
             ],
           ],
         ),
-        if (near != null) ...[
+        // With the lists open the tower nearby comes below them: above,
+        // it pushed them a line down the moment a gun was built, and the
+        // next tap meant for one landed on another.
+        if (near != null && _shop == _Shop.closed) ...[
           const SizedBox(height: HzSpace.s4),
           _nearTower(near, credits),
         ],
         if (_shop != _Shop.closed) ...[
           const SizedBox(height: HzSpace.s4),
           _shop == _Shop.towers ? _towerTiles(credits) : _upgradeTiles(credits),
+          if (near != null) ...[
+            const SizedBox(height: HzSpace.s4),
+            _nearTower(near, credits),
+          ],
         ],
       ],
     );
@@ -1747,6 +1756,7 @@ class _DefensePanelState extends State<_DefensePanel> {
               game.credits,
               game.towerChoice,
               game.nearTower,
+              game.buildSpot,
               game.upgrades,
               game.defense,
             ]),

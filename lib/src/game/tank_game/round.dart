@@ -671,9 +671,17 @@ extension TankGameRound on TankGame {
     final map = myLaneMap;
     if (tank == null || map == null || phase.value != GamePhase.playing) {
       nearTower.value = null;
+      buildSpot.value = (null, null);
       return;
     }
     nearTower.value = _ownTowerAt(tank.position);
+    final spots = towers.values.map((t) => t.position);
+    // As buildTower asks it, so the list and the tap agree.
+    final buildMap = defenseMap ?? map;
+    buildSpot.value = (
+      buildMap.whyNotBuild(tank.position, spots),
+      buildMap.whyNotBuild(tank.position, spots, onRoad: true),
+    );
     final near =
         tank.position.distanceTo(map.base) <
         DefenseMap.baseRadius + GameConfig.resupplyReach;

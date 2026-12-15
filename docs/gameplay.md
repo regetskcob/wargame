@@ -659,7 +659,13 @@ panel, the countdown, the leave question) tell the game where they are
 stretch of the middle column, on touch screens above the sticks
 (`sightLine` in `tank_game/view.dart`). Opening the build panel on an
 upright phone moves the field down below it instead of hiding the spot the
-tank builds on.
+tank builds on. The camera's bounds give way by the same amount, so this
+holds by the field's edge too.
+
+In the build list a gun that cannot go where the tank stands says why on
+its own line (too close to a gun, the road, the river) instead of taking
+the tap first. With the list open, the upgrade for the gun nearby comes
+below it, so a gun just built pushes no line down under the finger.
 
 ## CPU tanks
 
