@@ -868,7 +868,10 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
   ///
   /// In the setup [back] is the step before: alone there is no room to
   /// close, so the left button leads back instead.
-  Widget _actions({VoidCallback? back}) {
+  /// [reserve] keeps the unseen replay row in a menu that sits in the
+  /// middle; the setup's bar is pinned to the lower edge, where the row
+  /// would only be an empty band above the home indicator.
+  Widget _actions({VoidCallback? back, bool reserve = true}) {
     final game = widget.game;
     return ValueListenableBuilder<List<LobbyPresence>>(
       valueListenable: game.roster,
@@ -943,7 +946,9 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
               // the menu sits in the middle and jumped up by half a row
               // when the first replay appeared.
               builder: (context, replay, _) =>
-                  live == null && replay == null && !_archive
+                  live == null && replay == null && !_archive && !reserve
+                  ? const SizedBox.shrink()
+                  : live == null && replay == null && !_archive
                   ? Visibility(
                       visible: false,
                       maintainSize: true,
@@ -1334,7 +1339,10 @@ class _LobbyOverlayState extends State<LobbyOverlay> {
         if (at == last) {
           // With others the left button closes the room, as ever; the
           // bar of steps leads back to the steps before.
-          return _actions(back: social ? null : () => go(at - 1));
+          return _actions(
+            back: social ? null : () => go(at - 1),
+            reserve: false,
+          );
         }
         return Row(
           children: [
