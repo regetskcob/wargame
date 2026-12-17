@@ -8,6 +8,12 @@ von `main`. Die Store-Texte eines Release liegen in
 Fassung von [`CHANGELOG.md`](CHANGELOG.md) und wird mit ihr zusammen
 gepflegt.
 
+## 1.11.4 (35) – 2026-12-17
+
+- Ein TestFlight-Build ohne Käufe, zum Testen
+- Die Einstellungen zeigen oben, ob dieses Gerät die Vollversion hat oder was sie kostet, mit Kaufen und Wiederherstellen direkt dort (nur wo Käufe an sind)
+- Der Raum-Schritt der Gefechtsauswahl lässt unter seinen Knöpfen keinen leeren Streifen mehr
+
 ## 1.11.4 (34) – 2026-12-15
 
 - Die Kamera hält deinen Panzer im Blick, wenn ein Menü oder eine Karte die Bildmitte verdeckt: das Verteidigungs-Menü, der Countdown und die Frage zum Verlassen, auch am Rand des Feldes

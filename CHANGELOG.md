@@ -7,6 +7,12 @@ store texts for a release live in `store/ios/metadata/*/release_notes.txt`.
 The German version is [`CHANGELOG.de.md`](CHANGELOG.de.md); keep both in
 step, point for point.
 
+## 1.11.4 (35) – 2026-12-17
+
+- A TestFlight build without purchases, for testing
+- The settings show at the top whether this device has the full version, or what it costs, with buy and restore right there (only where purchases are on)
+- The room step of the battle setup keeps no empty band below its buttons
+
 ## 1.11.4 (34) – 2026-12-15
 
 - The camera keeps your tank in sight when a menu or card covers the middle of the screen: the defense panel, the countdown and the leave question, also at the edge of the field

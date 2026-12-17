@@ -19,6 +19,7 @@ import '../tv/local_duo_panel.dart';
 import '../tv/tv_controllers.dart';
 import '../tv/tv_input.dart';
 import 'theme.dart';
+import 'widgets/commander_status_box.dart';
 import 'widgets/leaderboard.dart';
 import 'widgets/legal.dart';
 import 'widgets/tablet_scale.dart';
@@ -361,6 +362,9 @@ void showGameSettings(BuildContext context, TankGame game) {
         language: L10n.current.name,
         languages: [for (final l in AppLang.values) l.name],
         onLanguage: (code) => unawaited(L10n.set(AppLang.values.byName(code))),
+        before: [
+          if (game.shop case final shop?) CommanderStatusBox(shop: shop),
+        ],
         after: [
           ListTile(
             leading: const Icon(HorizontSymbols.school),
