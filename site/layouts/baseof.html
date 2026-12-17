@@ -60,14 +60,14 @@
     "place" (cond .IsHome (partial "store.html" "name") (printf "%s / %s" (partial "store.html" "name") .Title))
     "marks" "auto"
     "lang" $lang
-    "karte" (dict "home" "panzergefecht" "here" "panzergefecht" "url" "https://www.regetskcob.de/karte/")) }}
+    "link" (dict "url" ("" | relLangURL) "hint" (partial "store.html" "name"))) }}
 {{- end }}
 <div class="hz-feld">
 <main id="main">
 {{- if site.Params.maintenance }}{{ partial "maintenance.html" . }}{{ else }}{{ block "main" . }}{{ end }}{{ end }}
 </main>
 {{- if not $home }}
-{{ partial "horizont/feld/foot.html" (dict "links" $links "sender" (i18n "sender")) }}
+{{ partial "foot.html" (dict "links" $links "sender" (i18n "sender")) }}
 {{- /* The closing lines of the App Store description after the pledge and
        the disclaimer, then the copyright. */}}
 <div class="pz-note t-caption">
