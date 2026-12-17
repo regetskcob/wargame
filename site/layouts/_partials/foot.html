@@ -1,0 +1,9 @@
+{{- /* Foot of a Panzergefecht page: Horizont's feld/foot.html with Kalkar IT
+  Solutions as the sender (mark kalkar-it, link kalkar-it.de) instead of
+  regetskcob. Business pages never point at regetskcob.de. */ -}}
+<footer class="hz-feld-foot">
+  {{ partial "horizont/lockup.html" (dict "product" "kalkar-it" "label" (.sender | default "ein Produkt von Kalkar IT Solutions") "href" "https://kalkar-it.de/") }}
+  {{- with .links }}
+  <span class="hz-feld-links">{{ range . }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}</span>
+  {{- end }}
+</footer>
