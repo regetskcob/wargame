@@ -57,7 +57,7 @@ jobs:
           hugo version
           go version
         env:
-          HUGO_VERSION: 0.169.0
+          HUGO_VERSION: 0.172.4
       - run: dart pub get
       # The same checks as tool/release.sh verify --quick. Anything red stops the
       # deploy.
