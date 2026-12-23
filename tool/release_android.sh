@@ -1,7 +1,7 @@
 #!/bin/bash
 # Builds the signed App Bundle for Google Play on this machine, checks it and,
 # with --upload, sends it to a Play track (werkbank upload-play) with the
-# release notes store/android/play-notes-<build>.txt (werkbank notes).
+# release notes store/android/play-notes.txt (werkbank notes).
 # The Android counterpart of tool/archive_ios.sh: releases are built locally
 # only, CI just validates (docs/development.md "CI minutes").
 #
@@ -21,8 +21,8 @@
 # Needs android/key.properties (upload key, see android/key.properties.example)
 # and, for --upload, the service account key at
 # android/play-service-account.json or PLAY_JSON_KEY. The versionCode is the
-# build number from pubspec.yaml (plus 100000 for the watch), so raise it
-# before every upload.
+# number of commits (tool/werkbank/STANDARD.md, Version), plus 100000 for the
+# watch.
 
 set -euo pipefail
 
@@ -63,7 +63,7 @@ name=$(wb_version name)
 number=$(wb_version build)
 # shellcheck source=tool/release_env.sh
 . tool/release_env.sh
-build_args=("${release_defines[@]}")
+build_args=("${release_defines[@]}" "--build-number=$number")
 [ "$form_factor" = "wear" ] && build_args+=(--android-project-arg=wear=true)
 
 step() { printf '\n== %s\n' "$*"; }

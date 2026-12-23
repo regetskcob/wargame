@@ -128,7 +128,7 @@ Ausnahmen vom Standard:
   aus der werkbank nehmen.
 - **Hochladen** über die werkbank: Apple mit dem in Xcode angemeldeten Konto
   (`upload-apple`), Google Play mit dem Dienstkonto (`upload-play`, Texte aus
-  `store/android/play-notes-<build>.txt`); fastlane nur noch für den
+  `store/android/play-notes.txt`); fastlane nur noch für den
   Store-Eintrag (`android … --metadata`).
 - **Release** wie in allen Projekten: `tool/release.sh release --dry-run`, dann
   `release --upload` (Vorprüfung mit Changelog und Release-Texten, alle vier
