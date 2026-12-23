@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'game_config.dart';
 import 'tank_stats.dart';
+import 'upgrades.dart';
 
 /// Checks what other players broadcast against what their tank can actually
 /// do. The netcode trusts every peer with its own tank, so a modified client
@@ -19,18 +20,42 @@ class PlausibilityGuard {
 
   final _tanks = <String, _Track>{};
 
-  /// How often each player broke a rule this round.
+  /// In how many seconds of this round each player broke a rule. A second
+  /// counts once however many messages were off in it: after a dropout an
+  /// honest tank is behind for a few states in a row.
   final strikes = <String, int>{};
+  final _lastStrike = <String, DateTime>{};
+
+  /// From this many strikes on a round against that player is not rated.
+  /// Far more than lag brings: a dozen separate seconds of broken rules.
+  static const suspicionAt = 12;
+
+  /// Whether [id] broke the rules too often this round for its result to
+  /// count for the rating.
+  bool suspicious(String id) => (strikes[id] ?? 0) >= suspicionAt;
 
   /// How far a shell may start from where its tank was last seen, to cover
   /// the barrel length and a few packets of lag.
   static const shotReach = 160.0;
 
-  /// A tank that drove this much faster than its top speed is lying.
-  static const speedSlack = 1.6;
+  /// A tank that drove this much faster than its top speed is lying: a hill
+  /// adds up to 1.3 downhill, the rest is for lag.
+  static const openSpeedSlack = 1.6;
+
+  /// The same in a defense round, where engines are upgraded as well.
+  static final double defenseSpeedSlack =
+      openSpeedSlack * UpgradeKind.engine.factorAt(GameConfig.upgradeMaxLevel);
+
+  double speedSlack = openSpeedSlack;
 
   /// Distance any tank may jump on top of its speed, for packet jitter.
   static const jumpSlack = 60.0;
+
+  /// Seconds of driving a tank may have left over, for states that arrive in
+  /// a bunch after a hiccup. What is left is spent once and refills with
+  /// time: a jump allowed with every message added up to several times the
+  /// top speed.
+  static const travelSeconds = 2.0;
 
   /// A tank whose last known health was above this cannot have died.
   static const deathCeiling = 75.0;
@@ -42,11 +67,20 @@ class PlausibilityGuard {
   void reset() {
     _tanks.clear();
     strikes.clear();
+    _lastStrike.clear();
   }
 
   void forget(String id) => _tanks.remove(id);
 
-  void _strike(String id) => strikes[id] = (strikes[id] ?? 0) + 1;
+  void _strike(String id) {
+    final now = _clock();
+    final last = _lastStrike[id];
+    if (last != null && now.difference(last) < const Duration(seconds: 1)) {
+      return;
+    }
+    _lastStrike[id] = now;
+    strikes[id] = (strikes[id] ?? 0) + 1;
+  }
 
   _Track _track(String id) => _tanks.putIfAbsent(id, _Track.new);
 
@@ -99,9 +133,10 @@ class PlausibilityGuard {
     final last = track.at;
     if (last != null) {
       final seconds = now.difference(last).inMicroseconds / 1e6;
+      final speed = GameConfig.tankMaxSpeed * stats.speed * speedSlack;
       final reach =
-          GameConfig.tankMaxSpeed * stats.speed * speedSlack * seconds +
-          jumpSlack;
+          min(track.travel, jumpSlack + speed * travelSeconds) +
+          speed * max(0, seconds);
       final dx = x - track.x;
       final dy = y - track.y;
       final distance = sqrt(dx * dx + dy * dy);
@@ -110,6 +145,7 @@ class PlausibilityGuard {
         acceptedX = track.x + dx / distance * reach;
         acceptedY = track.y + dy / distance * reach;
       }
+      track.travel = max(0, reach - distance);
       final previous = track.hp;
       if (previous != null && acceptedHp > previous) {
         final gain = acceptedHp - previous;
@@ -213,6 +249,9 @@ class _Track {
   double y = 0;
   double? hp;
   DateTime? at;
+
+  /// Distance the tank may still cover at once.
+  double travel = PlausibilityGuard.jumpSlack;
   double healBudget = 0;
   DateTime? rapidUntil;
   DateTime? shotAt;

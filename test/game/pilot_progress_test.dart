@@ -72,8 +72,10 @@ class _Center extends GameCenter {
 
 /// An account whose rounds the server takes.
 class _AccountScores implements ScoreService {
-  _AccountScores({this.guest = false, this.recorded = true});
+  _AccountScores({this.guest = false, this.recorded = true, this.later});
 
+  /// What the account holds when asked after the round.
+  final ScoresRow? later;
   final bool guest;
   final bool recorded;
 
@@ -105,7 +107,7 @@ class _AccountScores implements ScoreService {
   Future<List<TankScoresRow>> myTankScores() async => const [];
 
   @override
-  Future<ScoresRow?> myScore() async => null;
+  Future<ScoresRow?> myScore() async => later;
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
@@ -190,6 +192,40 @@ void main() {
     expect(params(14)['p_waves'], 14);
     expect(params(14)['p_waves_base_fell'], isTrue);
     expect(params(0).keys.where((k) => k.startsWith('p_waves')), isEmpty);
+  });
+
+  testWidgets('a win the loser confirms later shows on the end screen', (
+    tester,
+  ) async {
+    final progress = PilotProgress(
+      scores: _AccountScores(
+        later: ScoresRow({'rating': 1028, 'xp': 350, 'rated_rounds': 1}),
+      ),
+      profiles: _Profiles(),
+    );
+    Future<void> beat() => progress.recordRound(
+      name: 'Darwin',
+      stats: RoundStats(),
+      won: true,
+      tankType: TankType.hermelin,
+      hpLeft: 50,
+      soldiers: 0,
+      night: false,
+      beaten: const ['somebody'],
+      beatenBy: const [],
+    );
+    await beat();
+    expect(progress.lastRecord.value?.ratingChange, 16);
+    await tester.pump(PilotProgress.confirmWait);
+    expect(progress.lastRecord.value?.ratingChange, 28);
+    expect(progress.lastRecord.value?.xpGained, 70);
+    expect(progress.rating.value, 1028);
+
+    // Not once the next round is under way.
+    await beat();
+    progress.clearRound();
+    await tester.pump(PilotProgress.confirmWait);
+    expect(progress.lastRecord.value, isNull);
   });
 
   group('Game Center', () {

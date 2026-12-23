@@ -87,6 +87,8 @@ maintenance-mail: Write to support
 changelog: Changelog
 changelog-kennung: Changelog
 changelogHeadline: What is new.
+changelogNext: Next beta
+changelogSoon: In the works
 changelogLead: What the latest versions of the apps brought, newest first. The game in the browser is always up to date.
 open-kennung: Open source
 open-title: Built in the open, to read along.

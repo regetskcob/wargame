@@ -805,7 +805,9 @@ and [`defense/defense_brain.dart`](../lib/src/game/defense/defense_brain.dart).
   clamp numbers, they are no anti-cheat.
 - **Elo rating.** The pilot is compared pairwise with every opponent: won
   against those who went down earlier, lost against those who outlasted
-  them. So the second to last loses far less than the first one out.
+  them. So the second to last loses far less than the first one out. A win
+  counts once the loser's game recorded the defeat as well; guests are no
+  rated opponents ([netcode](netcode.md#recording-rounds)).
 - **Leaderboard points**
   ([`db/score_points.dart`](../lib/src/db/score_points.dart)) weigh every
   total a pilot has, so more rounds, wins and kills always count: 10 per

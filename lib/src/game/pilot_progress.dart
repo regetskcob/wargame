@@ -194,6 +194,9 @@ class PilotProgress {
     if (rating.value case final rated?) {
       _submit(GameCenter.rating, rated);
     }
+    if (beaten.isNotEmpty) {
+      unawaited(_lateGain(record));
+    }
     // The server counts at most 20 waves (migration 0022), and the board
     // shows what it counted.
     _submit(GameCenter.waves, min(waves, 20));
@@ -223,5 +226,42 @@ class PilotProgress {
     newBadges.value = earned;
     unawaited(profiles.unlock(earned.map((a) => a.code)));
     _unlock(earned.map((a) => a.code));
+  }
+
+  /// How long the opponents' games get to confirm a win.
+  static const confirmWait = Duration(seconds: 4);
+
+  /// A win over people counts once their games recorded the defeat
+  /// (migration 0027), often a moment after this pilot's own round went in:
+  /// asks once more and adds what came on top of [record].
+  Future<void> _lateGain(RoundRecord record) async {
+    await Future<void>.delayed(confirmWait);
+    // The next round is under way, its end shows the totals.
+    if (!identical(lastRecord.value, record)) {
+      return;
+    }
+    final score = await scores.myScore();
+    if (score == null || !identical(lastRecord.value, record)) {
+      return;
+    }
+    final gained = score.xp - record.xp;
+    final change = score.rating - record.rating;
+    if (gained <= 0 && change <= 0) {
+      return;
+    }
+    final before = rank.value.level;
+    rank.value = Rank.of(score.xp);
+    rating.value = score.rating;
+    if (rank.value.level > before) {
+      rankedUp.value = true;
+    }
+    lastRecord.value = RoundRecord(
+      rating: score.rating,
+      ratingChange: record.ratingChange + change,
+      xp: score.xp,
+      xpGained: record.xpGained + gained,
+    );
+    _submit(GameCenter.xp, score.xp);
+    _submit(GameCenter.rating, score.rating);
   }
 }

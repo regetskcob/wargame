@@ -1,19 +1,30 @@
 {{ define "main" }}
 {{- /* The latest store versions, read from CHANGELOG.md or CHANGELOG.de.md
    at the root of the repository, so the page follows every release without
-   a copy. The intro of the file and the unreleased section stay out; the
-   build number in brackets is for us, not for players. */}}
+   a copy. The intro of the file stays out, what is not released yet leads
+   as the next beta; the build number in brackets is for us, not for players. */}}
 {{- $file := cond (eq site.Language.Lang "de") "changelog/CHANGELOG.de.md" "changelog/CHANGELOG.md" -}}
 {{- $parts := after 1 (split (resources.Get $file).Content "\n## ") -}}
 {{- $versions := slice -}}
+{{- $next := "" -}}
 {{- range $parts }}
   {{- $head := index (split . "\n") 0 -}}
   {{- if findRE `^\d+\.\d+` $head }}{{ $versions = $versions | append . }}{{ end -}}
+  {{- if findRE `^(Unreleased|Unveröffentlicht)\s*$` $head }}{{ $next = . }}{{ end -}}
 {{- end }}
 {{ partial "horizont/feld/hero.html" (dict
   "kennung" (printf "%s · %s" (partial "store.html" "name") (i18n "changelog"))
   "title" (i18n "changelogHeadline")
   "text" (i18n "changelogLead")) }}
+{{- with $next }}
+<section class="pz-page pz-changes" id="beta">
+  {{ partial "horizont/kennung.html" (dict "text" (i18n "changelogSoon") "tag" "p") }}
+  <div>
+    <h2>{{ i18n "changelogNext" }}</h2>
+    {{ delimit (after 1 (split . "\n")) "\n" | markdownify }}
+  </div>
+</section>
+{{- end }}
 {{- range first site.Params.changelogVersions $versions }}
   {{- $lines := split . "\n" -}}
   {{- $head := replaceRE ` \([^)]*\)` "" (index $lines 0) -}}

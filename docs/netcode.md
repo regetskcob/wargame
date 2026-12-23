@@ -135,11 +135,19 @@ client therefore checks what it receives in three layers.
 broadcast against what their tank can do:
 
 - Shots faster than the gun reloads, or far from the tank, are dropped.
-- Tanks faster than their top speed are held back.
+- Tanks faster than their top speed are held back. Distance is a budget that
+  refills with time and holds two seconds of driving, for states that arrive
+  in a bunch; it is not granted anew with every message. Defense rounds
+  allow for upgraded engines.
 - Health only rises after a repair crate.
 - A tank last heard above 75 health cannot die from one message, so the
   victim sends the `hit` that brought it down before its `death`.
 - Mines and barrages need a crate first.
+
+Every second in which a player breaks a rule is a strike. From twelve in a
+round (`PlausibilityGuard.suspicionAt`) this client leaves that player out
+of the opponents it records, so their win over this pilot stays unconfirmed
+(see [Recording rounds](#recording-rounds)).
 
 Every limit leaves room for lag. This is a plausibility check, not an
 anti-cheat.
@@ -484,6 +492,16 @@ and 0012; guests are not rated).
   migration 0017; extra waves of an extended defense round since migration
   0022) and moves the Elo rating against the opponents the player outlasted
   or fell before,
+- counts a win over a person only once the loser recorded the matching
+  defeat, within two minutes (migration 0027). Whoever records first leaves
+  a claim in `private.round_claims`, the second call settles it for both.
+  A defeat counts at once. Without the loser's word (they left, lost the
+  connection or say otherwise) the win brings no rating and no points for
+  outlasting them. The client asks for its score once more after four
+  seconds (`PilotProgress.confirmWait`) to show a late gain. Two pilots who
+  agree to lie still can,
+- takes only accounts as rated opponents, no guests, since guests record
+  nothing and could never confirm (migration 0027),
 - keeps the round in `round_results` for the wins per vehicle behind a
   badge,
 - only counts opponents whose game sent a heartbeat in the last five minutes

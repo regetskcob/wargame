@@ -8,6 +8,15 @@ von `main`. Die Store-Texte eines Release liegen in
 Fassung von [`CHANGELOG.md`](CHANGELOG.md) und wird mit ihr zusammen
 gepflegt.
 
+## Unveröffentlicht
+
+- Ein Sieg gegen andere zählt für die Wertung erst, wenn auch das Spiel des Unterlegenen die Niederlage meldet. Fehlt diese Bestätigung, etwa weil jemand vorher gegangen ist, bleibt deine Wertung, wie sie war; der Rest der Runde zählt wie bisher
+- Am Rundenende kann die Wertung deshalb einen Moment später steigen, sobald die Bestätigung da ist
+- Runden gegen Gäste bewegen die Wertung nicht mehr, weder nach oben noch nach unten
+- Die Geräte prüfen strenger, wie schnell die anderen Panzer unterwegs sind. Wer nur kurz hängt, hat genug Luft
+- Bricht ein Panzer in einer Runde immer wieder die Regeln, bestätigt dein Spiel seinen Sieg nicht
+- Einen Server, der jede Runde mitrechnet, gibt es weiterhin nicht: Schummeln wird schwerer, aber nicht unmöglich
+
 ## 1.11.4 (35) – 2026-12-17
 
 - Ein TestFlight-Build ohne Käufe, zum Testen

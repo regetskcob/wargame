@@ -7,6 +7,15 @@ store texts for a release live in `store/ios/metadata/*/release_notes.txt`.
 The German version is [`CHANGELOG.de.md`](CHANGELOG.de.md); keep both in
 step, point for point.
 
+## Unreleased
+
+- A win over other people counts for the rating only once the loser's game reports the defeat as well. Without that word, for example because somebody left early, your rating stays where it was; the rest of the round counts as before
+- At the end of a round the rating may therefore rise a moment later, as soon as the confirmation is in
+- Rounds against guests no longer move the rating, neither up nor down
+- The devices check more strictly how fast the other tanks move. A short hiccup in the connection still has room
+- When a tank keeps breaking the rules in a round, your game does not confirm its win
+- There is still no server that plays every round along: cheating gets harder, not impossible
+
 ## 1.11.4 (35) – 2026-12-17
 
 - A TestFlight build without purchases, for testing

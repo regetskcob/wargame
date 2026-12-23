@@ -193,7 +193,7 @@ widgets and covered pages included, so no widget needs to listen to
 ## Database
 
 Supabase is the only backend. The schema is a numbered series of
-migrations, `supabase/migrations/NNNN_name.sql` (`0001` to `0022` today).
+migrations, `supabase/migrations/NNNN_name.sql` (`0001` to `0027` today).
 `supabase start` applies them to the local stack, and `supabase db reset`
 applies them again from scratch. Rules for a new migration:
 

@@ -95,4 +95,56 @@ void main() {
     // A hit never heals.
     expect(guard.checkHit('a', 'b', hp: 140), lessThan(110));
   });
+
+  test('many messages do not add up to more than the top speed', () {
+    guard.checkState('a', x: 0, y: 0, hp: 140);
+    var x = 0.0;
+    for (var i = 0; i < 400; i++) {
+      wait(0.025);
+      x = guard.checkState('a', x: x + 55, y: 0, hp: 140).x;
+    }
+    // Ten seconds of driving with the slack and the one jump on top.
+    final fair = GameConfig.tankMaxSpeed * keiler.speed * guard.speedSlack * 10;
+    expect(x, lessThanOrEqualTo(fair + PlausibilityGuard.jumpSlack + 1));
+  });
+
+  test('states held up for two seconds and handed on at once pass', () {
+    guard.checkState('a', x: 0, y: 0, hp: 140);
+    wait(2);
+    final step = GameConfig.tankMaxSpeed * keiler.speed * 0.1;
+    for (var i = 1; i <= 20; i++) {
+      expect(guard.checkState('a', x: step * i, y: 0, hp: 140).x, step * i);
+    }
+    expect(guard.strikes, isEmpty);
+  });
+
+  test('a full engine downhill passes in a defense round', () {
+    guard.speedSlack = PlausibilityGuard.defenseSpeedSlack;
+    guard.checkState('a', x: 0, y: 0, hp: 140);
+    guard.worldReach = 100000;
+    final step = GameConfig.tankMaxSpeed * keiler.speed * 1.3 * 1.4 * 0.1;
+    for (var i = 1; i <= 100; i++) {
+      wait(0.1);
+      guard.checkState('a', x: step * i, y: 0, hp: 140);
+    }
+    expect(guard.strikes, isEmpty);
+  });
+
+  test('strikes count once a second and make a player suspicious', () {
+    guard.checkState('a', x: 0, y: 0, hp: 60);
+    // One bad second, however many messages.
+    for (var i = 0; i < 9; i++) {
+      wait(0.1);
+      guard.checkState('a', x: 0, y: 0, hp: 140);
+    }
+    expect(guard.strikes['a'], 1);
+    expect(guard.suspicious('a'), isFalse);
+    for (var i = 0; i < PlausibilityGuard.suspicionAt; i++) {
+      wait(1);
+      guard.checkState('a', x: 0, y: 0, hp: 140);
+    }
+    expect(guard.suspicious('a'), isTrue);
+    guard.reset();
+    expect(guard.suspicious('a'), isFalse);
+  });
 }

@@ -1208,8 +1208,11 @@ extension TankGameRound on TankGame {
     if (activeRound.participants.contains(myId)) {
       final placements = activeRound.placementsOf(myId);
       final cpu = activeRound.cpuPlacementsOf(myId);
+      // A tank that kept breaking the rules is no rated opponent: without
+      // this pilot's word its win does not count (migration 0027).
       List<String> accounts(List<String> ids) => [
-        for (final id in ids) ?_uids[id],
+        for (final id in ids)
+          if (!guard.suspicious(id)) ?_uids[id],
       ];
       unawaited(
         progress.recordRound(
@@ -1499,7 +1502,9 @@ extension TankGameRound on TankGame {
     upgrades.value = const {};
     nearTower.value = null;
     soldierField = null;
-    guard.worldReach = GameConfig.worldRadius;
+    guard
+      ..worldReach = GameConfig.worldRadius
+      ..speedSlack = PlausibilityGuard.openSpeedSlack;
     _blasts.clear();
     specialNotifier.value = null;
     _gone.clear();

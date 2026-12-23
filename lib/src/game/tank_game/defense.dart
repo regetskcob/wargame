@@ -24,7 +24,9 @@ extension TankGameDefense on TankGame {
     credits.value = Env.shots ? 2000 : GameConfig.startCredits;
     _towerCounter = 0;
     _enemyGunCounter = 0;
-    guard.worldReach = DefenseMap.bounds.bottomRight.distance;
+    guard
+      ..worldReach = DefenseMap.bounds.bottomRight.distance
+      ..speedSlack = PlausibilityGuard.defenseSpeedSlack;
     _powerUpSlots = PowerUpSlot.scheduleDefense(
       activeRound.seed,
       map,

@@ -182,8 +182,9 @@ no backend at all the game still starts and single player works offline.
   and on a real headset.
 - Replays for defense rounds, and replays to share through Supabase Storage.
 - Round results checked on the server through an Edge Function instead of
-  trusting what each client reports. Until then numbers are clamped and
-  bounded by the time of a server ticket taken at the round's start.
+  trusting what each client reports. Until then a win over a person needs
+  the loser's word, and numbers are clamped and bounded by the time of a
+  server ticket taken at the round's start.
 - More tests (about 81 % of the loaded lines are covered, CI holds a floor
   of 75 %): the defense rules as a pure function with an injected clock,
   `record_round` and the policies with pgTAP in CI, golden tests for HUD,
