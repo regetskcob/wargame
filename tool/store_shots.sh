@@ -10,7 +10,7 @@
 #   tool/release.sh graphics <raw dir>         (tool/store/compose.py)
 #
 # Writes <raw dir>/<de-DE|en-US>/<name>.png with the names compose.py reads,
-# and copies the Apple Watch frames from store/ios/watch/, which the watch
+# and copies the Apple Watch frames from store/watchos/screenshots/, which the watch
 # app does not take itself.
 # $defines splits on purpose; the build folders hold one app each.
 # shellcheck disable=SC2086,SC2012
@@ -180,5 +180,5 @@ esac
 
 for lang in de-DE en-US; do
   mkdir -p "$raw/$lang"
-  cp "store/ios/watch/$lang/watch-03-gefecht.png" "$raw/$lang/w_battle.png"
+  cp "store/watchos/screenshots/$lang/watch_03_gefecht.png" "$raw/$lang/w_battle.png"
 done

@@ -81,13 +81,13 @@
   {{- $n1 := $n.Resize "700x webp" }}{{ $n2 := $n.Resize "1400x webp" }}
   <div class="pz-devices" data-lightbox-group data-lightbox-title="{{ i18n "picturesTitle" }}">
     {{- $shots := slice
-      (dict "kind" "iphone" "file" "iphone-04-modi" "alt" (i18n "shot-04-modi"))
-      (dict "kind" "iphone" "file" "iphone-03-fahrzeuge" "alt" (i18n "shot-03-fahrzeuge"))
-      (dict "kind" "iphone" "file" "iphone-01-gefecht" "alt" (i18n "shot-01-gefecht"))
-      (dict "kind" "iphone" "file" "iphone-02-verteidigung" "alt" (i18n "shot-02-verteidigung"))
-      (dict "kind" "mac" "file" "mac-02-verteidigung" "alt" (i18n "shot-mac"))
-      (dict "kind" "ipad" "file" "ipad-03-warteraum" "alt" (i18n "shot-ipad"))
-      (dict "kind" "watch" "file" "watch-03-gefecht" "alt" (i18n "shot-watch")) }}
+      (dict "kind" "iphone" "file" "iphone69_04_modi" "alt" (i18n "shot-04-modi"))
+      (dict "kind" "iphone" "file" "iphone69_03_fahrzeuge" "alt" (i18n "shot-03-fahrzeuge"))
+      (dict "kind" "iphone" "file" "iphone69_01_gefecht" "alt" (i18n "shot-01-gefecht"))
+      (dict "kind" "iphone" "file" "iphone69_02_verteidigung" "alt" (i18n "shot-02-verteidigung"))
+      (dict "kind" "mac" "file" "mac_02_verteidigung" "alt" (i18n "shot-mac"))
+      (dict "kind" "ipad" "file" "ipad13_03_warteraum" "alt" (i18n "shot-ipad"))
+      (dict "kind" "watch" "file" "watch_03_gefecht" "alt" (i18n "shot-watch")) }}
     {{- range $i, $s := $shots }}
       {{- $large := partial "shot-image.html" $s }}
       {{- if eq $i 0 }}

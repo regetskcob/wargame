@@ -467,7 +467,7 @@ and check the page in both languages, from 360 × 640 to a wide screen
 
 **Texts and pictures come from the App Store listing.** Name, subtitle,
 promotional text and description come from `store/ios/metadata/<lang>/`,
-the shots from `store/ios/screenshots/`, `mac/`, `tv/` and `watch/`
+the shots from `store/<ios|macos|tvos|watchos>/screenshots/`
 (mounts in `site/hugo.toml`). The store images carry a caption and a drawn
 device, so `site/layouts/_partials/shot-image.html` cuts the bare screen out
 of them for the lightbox (the rectangles in `site/data/screens.yaml`

@@ -1,0 +1,11 @@
+Panzergefecht is a fast tank duel seen from above: drive with the left thumb, aim and fire with the right. Play alone against CPU tanks or with friends in one room, on iPhone, iPad, Mac, Apple TV and Apple Watch.
+
+What to try:
+• Single player on easy, then on normal or hard
+• Invite friends by room code, link or QR code
+• Defence and capture the flag as a team
+• A game controller, or the iPhone as a controller
+
+Good to know: You can play as a guest right away. With an account, rank and badges stay with you on every device.
+
+Send feedback as a screenshot right from TestFlight or to review@panzergefecht.de.

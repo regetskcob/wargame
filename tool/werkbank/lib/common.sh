@@ -29,6 +29,9 @@ wb_enter_repo() {
   cd "$root" || die "cannot enter $root"
 }
 
+# A native Apple app: XcodeGen's project.yml, no pubspec.yaml.
+wb_is_native() { [ -f project.yml ] && [ ! -f pubspec.yaml ]; }
+
 # Defaults, then tool/werkbank.conf of the project. Everything in the conf is
 # optional; see STANDARD.md, "werkbank.conf".
 wb_load_conf() {
@@ -44,6 +47,7 @@ wb_load_conf() {
   WB_STORE_LANGS="de-DE en-US"
   WB_PLAY_PACKAGE=""
   WB_ASC_BUNDLE=""
+  WB_TF_GROUPS=""
   WB_PLAY_KEY=""
   WB_PLAY_TRACK="internal"
   WB_PLAY_STATUS="completed"
@@ -59,7 +63,9 @@ wb_load_conf() {
     # shellcheck disable=SC1091
     . tool/werkbank.conf
   fi
-  [ -n "$WB_APP" ] || WB_APP=$(sed -n 's/^name: *//p' pubspec.yaml 2>/dev/null | head -1)
+  # Without pubspec.yaml the name comes from below (pipefail would end the script here).
+  if [ -z "$WB_APP" ] && [ -f pubspec.yaml ]; then WB_APP=$(sed -n 's/^name: *//p' pubspec.yaml | head -1); fi
+  if [ -z "$WB_APP" ] && wb_is_native; then WB_APP=$(sed -n 's/^name: *//p' project.yml | head -1); fi
   [ -n "$WB_APP" ] || WB_APP=$(basename "$PWD")
   [ -n "$WB_SYMBOLS_DIR" ] || WB_SYMBOLS_DIR="$HOME/keys/symbols/$WB_APP"
   [ -n "$WB_PLAY_KEY" ] || WB_PLAY_KEY="$HOME/keys/$WB_APP-play.json"
@@ -92,7 +98,14 @@ WB_TOP_BASE='\.claude|\.github|\.gitignore|\.gitattributes|\.metadata|\.vscode|\
 WB_MEDIA_BASE='(android|ios|macos|linux|windows|tvos|watchos|web|assets|store)/|site/(static|assets)/|docs/(images|pdf)/|(test|integration_test)/(.*/)?goldens/'
 WB_MEDIA_EXT='png|jpe?g|gif|webp|heic|psd|pdf|mp4|mov|stl|step|3mf|zip|xz|aab|apk|ipa'
 
+# Only for native Apple apps (STANDARD.md, "Native Apps").
+WB_TOP_NATIVE='Apps|Config|[A-Za-z]+Kit|Sources|Tests|UITests|project\.yml|Package\.(swift|resolved)'
+WB_MEDIA_NATIVE='(Apps|[A-Za-z]+Kit|Sources|Tests)/'
+
 wb_layout() {
+  if wb_is_native; then
+    local WB_TOP_BASE="$WB_TOP_BASE|$WB_TOP_NATIVE" WB_MEDIA_BASE="$WB_MEDIA_BASE|$WB_MEDIA_NATIVE"
+  fi
   local top_re="^(${WB_TOP_BASE}${WB_TOP_EXTRA:+|$WB_TOP_EXTRA})$"
   local media_re="^(${WB_MEDIA_BASE}${WB_MEDIA_EXTRA:+|$WB_MEDIA_EXTRA})"
   local files top media
@@ -118,6 +131,18 @@ wb_verify() {
   [ "${1:-}" = --quick ] && quick=true
   say "Layout"
   wb_layout
+  if wb_is_native; then
+    # Tests and builds differ per app and live in its tool/check.sh.
+    [ -x tool/check.sh ] || die "tool/check.sh missing or not executable (STANDARD.md, Native Apps)"
+    say "Checks (tool/check.sh)"
+    tool/check.sh
+    if wb_has_hook verify_quick_extra; then verify_quick_extra; fi
+    if ! $quick && wb_has_hook verify_extra; then verify_extra; fi
+    if ! $quick; then wb_site_check; fi
+    say "All green"
+    if ! $quick || [ "$WB_CI_VERIFY" = quick ]; then wb_stamp_verified; fi
+    return 0
+  fi
   say "Dependencies"
   flutter pub get >/dev/null
   if [ -f l10n.yaml ]; then
@@ -236,7 +261,7 @@ wb_push() {
 # (stamp "review"); push-tag refuses a tag whose commit was not reviewed, unless
 # only release files changed since (version, changelogs, store texts:
 # WB_REVIEW_RELEASE_FILES, a regex on paths) or WB_NO_REVIEW=1.
-WB_REVIEW_RELEASE_FILES_DEFAULT='^(pubspec\.yaml|(.*/)?CHANGELOG[^/]*\.md|(.*/)?config\.yaml|store/.*)$'
+WB_REVIEW_RELEASE_FILES_DEFAULT='^(pubspec\.yaml|project\.yml|(.*/)?CHANGELOG[^/]*\.md|(.*/)?config\.yaml|store/.*)$'
 
 # The range a release review covers: last tag before HEAD..HEAD (all of HEAD
 # when there is no tag yet).
@@ -281,8 +306,15 @@ wb_push_tag() {
 
 wb_version() {
   local v
-  v=$(sed -n 's/^version: *//p' pubspec.yaml | head -1)
-  [ -n "$v" ] || die "no version in pubspec.yaml"
+  if wb_is_native; then
+    # The first of each is the app's; further targets may override them.
+    v=$(sed -n 's/^ *MARKETING_VERSION: *"\{0,1\}\([0-9.]*\).*/\1/p' project.yml | head -1)
+    [ -n "$v" ] || die "no MARKETING_VERSION in project.yml"
+    v="$v+$(sed -n 's/^ *CURRENT_PROJECT_VERSION: *"\{0,1\}\([0-9]*\).*/\1/p' project.yml | head -1)"
+  else
+    v=$(sed -n 's/^version: *//p' pubspec.yaml | head -1)
+    [ -n "$v" ] || die "no version in pubspec.yaml"
+  fi
   case "${1:-}" in
     name) echo "${v%%+*}" ;;
     build) [[ "$v" == *+* ]] && echo "${v##*+}" || echo "" ;;
@@ -387,9 +419,74 @@ wb_android() {
   say "Signed bundle: $out"
 }
 
+# Runs a command, shows its output and keeps it in file $1. Call it in a
+# condition: with set -e the failing pipe would end the script otherwise.
+wb_logged() {
+  local log=$1
+  shift
+  "$@" 2>&1 | tee "$log"
+  return "${PIPESTATUS[0]}"
+}
+
+# Whether the output in file $1 says that automatic signing failed: no Apple
+# account in Xcode (or its session expired), or an API key that may not sign
+# in the cloud.
+wb_signing_failed() {
+  grep -qE 'No Accounts|No Account for Team|Failed to Use Accounts|Unable to log in with account|session has expired|Cloud signing permission error|No signing certificate|No profiles for|requires a provisioning profile' "$1"
+}
+
+# Exports archive $1 into folder $2 signed by hand, without an Apple account:
+# certificate and profiles that are already on this Mac (apple_export.py). No
+# -allowProvisioningUpdates, so nothing changes in the Apple account. Prints
+# the platform for altool.
+wb_export_manual() {
+  local archive=$1 out=$2 work type
+  work=$(mktemp -d)
+  if ! type=$(python3 "$WB_LIB/apple_export.py" --archive "$archive" --out "$work/ExportOptions.plist"); then
+    rm -rf "$work"
+    die "cannot sign $(basename "$archive") by hand – what is missing is above; nothing was uploaded, the archive is still there"
+  fi
+  if ! xcodebuild -exportArchive -archivePath "$archive" -exportOptionsPlist "$work/ExportOptions.plist" \
+    -exportPath "$out" >&2; then
+    rm -rf "$work"
+    die "export of $(basename "$archive") with manual signing failed – nothing was uploaded, the archive is still there"
+  fi
+  rm -rf "$work"
+  echo "$type"
+}
+
+# The archive flutter build ipa could not make: Flutter only writes its
+# settings (defines, version, obfuscation), xcodebuild archives with the API
+# key instead of the account in Xcode. Arguments: those of the Flutter build.
+wb_ios_archive_with_key() {
+  local key flavor="" arg prev=""
+  key=$(wb_asc_key) || die "Xcode has no usable Apple account – sign in (Xcode → Settings → Accounts) or set up the API key (STANDARD.md, Schlüssel)"
+  for arg in "$@"; do
+    case "$arg" in --flavor=*) flavor=${arg#--flavor=} ;; esac
+    [ "$prev" = --flavor ] && flavor=$arg
+    prev=$arg
+  done
+  flutter build ios --release --config-only "$@" || die "flutter build ios --config-only failed"
+  xcodebuild -workspace ios/Runner.xcworkspace -scheme "${flavor:-Runner}" -configuration "Release${flavor:+-$flavor}" \
+    -destination 'generic/platform=iOS' -archivePath build/ios/archive/Runner.xcarchive -quiet \
+    -allowProvisioningUpdates -authenticationKeyPath "$key" -authenticationKeyID "$ASC_KEY_ID" \
+    -authenticationKeyIssuerID "$ASC_ISSUER_ID" archive || die "xcodebuild archive with the API key failed"
+}
+
+# Uploads file $1 (IPA or pkg) for platform $2 (ios, macos, appletvos,
+# visionos) with the API key.
+wb_altool_upload() {
+  local key
+  key=$(wb_asc_key) || exit 1
+  API_PRIVATE_KEYS_DIR=$(dirname "$key") \
+    xcrun altool --upload-app --type "$2" -f "$1" --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
+}
+
 # IPA. --upload sends it to App Store Connect with an API key: ASC_KEY_ID,
 # ASC_ISSUER_ID and the key file ASC_KEY_PATH (default
-# ~/.appstoreconnect/private_keys/AuthKey_<ASC_KEY_ID>.p8).
+# ~/.appstoreconnect/private_keys/AuthKey_<ASC_KEY_ID>.p8). Where Xcode has no
+# Apple account, it archives with that key and signs the export by hand
+# (STANDARD.md, "Ohne Apple-Konto in Xcode").
 wb_ios() {
   local upload=false
   if [ "${1:-}" = --upload ]; then upload=true; shift; fi
@@ -402,8 +499,31 @@ wb_ios() {
   fi
   wb_notes_reminder
   say "IPA $(wb_version)"
-  rm -rf build/ios/ipa
-  flutter build ipa --release ${args[@]+"${args[@]}"} "$@"
+  # The archive too: after a failed build an old one must not pass for the new.
+  rm -rf build/ios/ipa build/ios/archive
+  local log built=true by_hand=false
+  log=$(mktemp)
+  # flutter build ipa succeeds without an IPA when only the export fails.
+  wb_logged "$log" flutter build ipa --release ${args[@]+"${args[@]}"} "$@" || built=false
+  if ! $built || [ -z "$(find build/ios/ipa -maxdepth 1 -name '*.ipa' 2>/dev/null)" ]; then
+    # Own export options (ad hoc, enterprise) are not replaced by App Store ones.
+    case " ${args[*]-} $* " in
+      *" --export-"*) ;;
+      *) if wb_signing_failed "$log"; then by_hand=true; fi ;;
+    esac
+  fi
+  rm -f "$log"
+  if $by_hand; then
+    warn "Xcode could not sign with an Apple account – signing by hand (STANDARD.md, \"Ohne Apple-Konto in Xcode\")"
+    if ! $built || [ ! -d build/ios/archive/Runner.xcarchive ]; then
+      rm -rf build/ios/archive
+      wb_ios_archive_with_key ${args[@]+"${args[@]}"} "$@"
+    fi
+    rm -rf build/ios/ipa
+    wb_export_manual build/ios/archive/Runner.xcarchive build/ios/ipa >/dev/null || exit 1
+  elif ! $built; then
+    die "flutter build ipa failed"
+  fi
   local ipa
   ipa=$(find build/ios/ipa -maxdepth 1 -name '*.ipa' | head -1)
   [ -n "$ipa" ] || die "no IPA in build/ios/ipa"
@@ -416,8 +536,8 @@ wb_ios() {
   wb_resolved_guard
   if $upload; then
     say "Uploading to App Store Connect"
-    API_PRIVATE_KEYS_DIR=$(dirname "$(wb_asc_key)") \
-      xcrun altool --upload-app --type ios -f "$out" --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
+    wb_altool_upload "$out" ios
+    wb_testflight_release
   else
     say "Not uploaded – werkbank ios --upload, Transporter, or Xcode (build/ios/archive/Runner.xcarchive → Distribute App)"
   fi
@@ -486,7 +606,7 @@ wb_store_notes() {
       printf 'ENTWURF – kürzen und für Tester formulieren, dann diese Zeile löschen.\n\n%s\n' "$(lang_changes "$lang")" >"$file"
       say "Draft: $file"
     done
-    if [ ! -f "$play" ]; then
+    if ! wb_is_native && [ ! -f "$play" ]; then
       mkdir -p "$(dirname "$play")"
       for lang in $WB_STORE_LANGS; do
         printf '<%s>\nENTWURF – auf 500 Zeichen kürzen\n%s\n</%s>\n' "$lang" "$(lang_changes "$lang")" "$lang"
@@ -507,7 +627,9 @@ wb_store_notes() {
       missing=1
     fi
   done
-  if [ ! -f "$play" ]; then
+  if wb_is_native; then
+    : # Apple only, no Play notes
+  elif [ ! -f "$play" ]; then
     warn "missing: $play"
     missing=1
   elif grep -q 'ENTWURF' "$play"; then
@@ -519,6 +641,7 @@ wb_store_notes() {
   fi
   [ "$missing" = 0 ] || die "release texts of build $build incomplete (werkbank notes --draft creates drafts)"
   say "Release texts of build $build complete"
+  if wb_is_native; then return 0; fi
   cat "$play"
   if [ -z "${WB_NO_CLIPBOARD:-}" ] && command -v pbcopy >/dev/null; then
     pbcopy <"$play"
@@ -541,7 +664,9 @@ wb_notes_reminder() {
 # Xcode. The key comes first: xcodebuild refused the Xcode account with
 # "App Store Connect access for <team> is required" while the same account
 # worked in the Organizer and the browser (December 2026). One retry: uploads
-# break off now and then ("The network connection was lost").
+# break off now and then ("The network connection was lost"). When automatic
+# signing fails (no account, and the key may not sign in the cloud), the
+# archive is signed by hand and sent with altool instead.
 wb_upload_apple() {
   local archive=${1:?path to the .xcarchive} team work
   local auth=()
@@ -552,7 +677,8 @@ wb_upload_apple() {
       -authenticationKeyIssuerID "$ASC_ISSUER_ID")
   fi
   [ -d "$archive" ] || die "$archive missing"
-  team=$(/usr/libexec/PlistBuddy -c 'Print :ApplicationProperties:Team' "$archive/Info.plist" 2>/dev/null || true)
+  team=$(python3 -c 'import plistlib, sys; print(plistlib.load(open(sys.argv[1], "rb"))["ApplicationProperties"]["Team"])' \
+    "$archive/Info.plist" 2>/dev/null || true)
   [ -n "$team" ] || die "no team in $archive/Info.plist – archive with signing"
   work=$(mktemp -d)
   cat >"$work/ExportOptions.plist" <<PLIST
@@ -570,16 +696,38 @@ wb_upload_apple() {
 </plist>
 PLIST
   say "Uploading $(basename "$archive") to App Store Connect (team $team, $([ ${#auth[@]} -gt 0 ] && echo "API key $ASC_KEY_ID" || echo "Xcode account"))"
-  local try
+  local try by_hand=false
   for try in 1 2; do
-    if xcodebuild -exportArchive -archivePath "$archive" -exportOptionsPlist "$work/ExportOptions.plist" \
+    if wb_logged "$work/log" xcodebuild -exportArchive -archivePath "$archive" -exportOptionsPlist "$work/ExportOptions.plist" \
       -exportPath "$work/export" -allowProvisioningUpdates ${auth[@]+"${auth[@]}"}; then
       rm -rf "$work"
       say "Uploaded – TestFlight shows it after processing; the text: store/ios/testflight/"
       return 0
     fi
+    if wb_signing_failed "$work/log"; then
+      by_hand=true
+      break
+    fi
     [ "$try" = 1 ] && warn "upload failed, trying once more"
   done
+  if $by_hand; then
+    warn "Xcode could not sign automatically – signing by hand (STANDARD.md, \"Ohne Apple-Konto in Xcode\")"
+    # Before the export: altool takes only the key, not the account in Xcode.
+    (wb_asc_key >/dev/null) || { rm -rf "$work"; exit 1; }
+    local type file
+    rm -rf "$work/export"
+    type=$(wb_export_manual "$archive" "$work/export") || { rm -rf "$work"; exit 1; }
+    file=$(find "$work/export" -maxdepth 1 \( -name '*.ipa' -o -name '*.pkg' \) | head -1)
+    [ -n "$file" ] || { rm -rf "$work"; die "the export contains neither IPA nor pkg"; }
+    for try in 1 2; do
+      if wb_altool_upload "$file" "$type"; then
+        rm -rf "$work"
+        say "Uploaded – TestFlight shows it after processing; the text: store/ios/testflight/"
+        return 0
+      fi
+      [ "$try" = 1 ] && warn "upload failed, trying once more"
+    done
+  fi
   rm -rf "$work"
   die "upload failed twice – the archive is still there for the Organizer"
 }
@@ -604,6 +752,23 @@ wb_upload_play() {
     --track "$track" --status "$WB_PLAY_STATUS" --notes "$notes" --langs "$WB_STORE_LANGS" ${WB_DRY_RUN:+--dry-run}
 }
 
+# After an upload: waits until Apple has processed the build, then sets its
+# "What to test" and hands it to every group in WB_TF_GROUPS (external ones
+# go to Apple's beta review). Without WB_TF_GROUPS or WB_ASC_BUNDLE it only
+# says what is left to do.
+wb_testflight_release() {
+  local build g args=()
+  build=$(wb_version)
+  build=${build##*+}
+  if [ -z "$WB_ASC_BUNDLE" ] || [ -z "$WB_TF_GROUPS" ]; then
+    say "TestFlight: set WB_ASC_BUNDLE and WB_TF_GROUPS, or run werkbank asc $build --group <name>"
+    return 0
+  fi
+  for g in $WB_TF_GROUPS; do args+=(--group "$g"); done
+  say "TestFlight: build $build to ${WB_TF_GROUPS}"
+  wb_asc "$build" --wait "${WB_TF_WAIT:-30}" "${args[@]}"
+}
+
 # Brings App Store Connect in line with store/ios/ (STANDARD.md "App Store Connect"):
 # app and version texts, review contact, TestFlight texts and, with a build
 # number, that build's "What to test" and its internal group. Arguments:
@@ -615,9 +780,12 @@ wb_asc() {
   while [ $# -gt 0 ]; do
     case "$1" in
       --group) args+=(--group "${2:?group name}"); shift 2 ;;
+      --wait) args+=(--wait "${2:?minutes}"); shift 2 ;;
+      --pull) args+=(--pull); shift ;;
       *) args+=(--build "$1"); shift ;;
     esac
   done
+  if [[ " ${args[*]-} " == *" --pull "* ]]; then mkdir -p store/ios; fi
   [ -d store/ios ] || die "store/ios/ missing (STANDARD.md, store/)"
   ASC_KEY_PATH=$(wb_asc_key) python3 "$WB_LIB/asc.py" --bundle "$WB_ASC_BUNDLE" --store store/ios \
     --langs "$WB_STORE_LANGS" ${args[@]+"${args[@]}"} ${WB_DRY_RUN:+--dry-run}
@@ -796,6 +964,7 @@ wb_changelog() {
 wb_product_version() {
   local p=${1:?product} var file v
   var="WB_VERSION_FILE_$p"
+  if [ -z "${!var:-}" ] && wb_is_native; then wb_version; return; fi
   file=${!var:-pubspec.yaml}
   [ -f "$file" ] || die "version file $file of $p missing"
   v=$(sed -nE 's/^[[:space:]]*"?version"?:[[:space:]]*"?([^",[:space:]]+)"?.*/\1/p' "$file" | head -1)
@@ -852,7 +1021,7 @@ wb_release_build() {
         ;;
       ios)
         wb_ios
-        if $upload; then wb_upload_apple build/ios/archive/Runner.xcarchive; fi
+        if $upload; then wb_upload_apple build/ios/archive/Runner.xcarchive && wb_testflight_release; fi
         ;;
       *) die "no werkbank build for $platform – define build_$platform in tool/werkbank.conf" ;;
     esac
@@ -1171,4 +1340,39 @@ wb_doctor() {
   say "app $WB_APP, version $(wb_version 2>/dev/null || echo '?'), symbols to $WB_SYMBOLS_DIR"
   [ -f tool/werkbank/VERSION ] && say "werkbank $(cat tool/werkbank/VERSION)"
   return 0
+}
+
+# App-Flow: runs integration_test/app_flow.dart (see lib/app_flow.dart) on a simulator,
+# never on a real device (the flow may clear the app's data), and builds the tree page.
+wb_app_flow() {
+  local device="" page_only="" extra=()
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --) shift; extra=("$@"); break ;;
+      --device) device=${2:?simulator}; shift 2 ;;
+      --page-only) page_only=1; shift ;;
+      *) die "unknown option $1" ;;
+    esac
+  done
+  local here out=build/app_flow
+  here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+  if [ -z "$page_only" ]; then
+    [ -f integration_test/app_flow.dart ] || die "no integration_test/app_flow.dart (see tool/werkbank/lib/app_flow.dart)"
+    if [ -z "$device" ]; then
+      device=$(xcrun simctl list devices booted -j | python3 -c '
+import json, sys
+for rt, devs in json.load(sys.stdin)["devices"].items():
+    for d in devs:
+        if "iOS" in rt and d["state"] == "Booted":
+            print(d["udid"]); sys.exit()')
+      [ -n "$device" ] || die "no booted iOS simulator (werkbank sim …, or --device)"
+    fi
+    xcrun simctl list devices -j | grep -q "\"$device\"" || die "$device is not a simulator: app-flow runs on simulators only"
+    rm -rf "$out"
+    mkdir -p "$out"
+    say "App-Flow on $device"
+    flutter drive --driver="$here/app_flow_driver.dart" --target=integration_test/app_flow.dart -d "$device" ${extra[@]+"${extra[@]}"} | tee "$out/log.txt" | grep -E "APPFLOW|passed|failed|Error" || true
+    [ -f "$out/flow.json" ] || die "the flow reported no screens, see $out/log.txt"
+  fi
+  python3 "$here/app_flow_page.py" "$out" "$WB_APP"
 }

@@ -34,9 +34,14 @@
 #   werkbank asc [build] [--group <name>]
 #                                      App Store Connect texts from store/ios/ (API key); with a
 #                                      build its "What to test", with --group its internal group
+#   werkbank asc --pull                the other way: file texts and screenshots of the version
+#                                      in preparation under store/ (existing files stay)
 #   werkbank devicetest [--device <id>] [test …]
 #                                      integration tests on every connected device in turn,
 #                                      report in build/devicetest/<time>/report.md
+#   werkbank app-flow [--device <simulator>] [--page-only] [-- <flutter args>]
+#                                      every screen of integration_test/app_flow.dart as a
+#                                      picture, tree page in build/app_flow/index.html
 #   werkbank release [--dry-run] [--upload] [--only <product>]
 #                                      the release, same phases everywhere: preflight, build
 #                                      (and upload), tag, GitHub release, sites, report
@@ -88,6 +93,7 @@ case "$cmd" in
   upload-play) wb_upload_play "$@" ;;
   asc) wb_asc "$@" ;;
   devicetest) wb_devicetest "$@" ;;
+  app-flow) wb_app_flow "$@" ;;
   release) wb_release "$@" ;;
   site-deploy) wb_site_deploy "$@" ;;
   resolved) wb_resolved_guard && say "Package.resolved unchanged" ;;
@@ -96,5 +102,5 @@ case "$cmd" in
   reviewed) wb_stamp review ;;
   review-range) wb_review_range ;;
   doctor) wb_doctor ;;
-  *) sed -n '2,55p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 2 ;;
+  *) sed -n '2,57p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 2 ;;
 esac

@@ -47,13 +47,13 @@ enableRobotsTXT = false
     source = '../store/ios/header'
     target = 'assets/store/header'
   [[module.mounts]]
-    source = '../store/ios/mac'
+    source = '../store/macos/screenshots'
     target = 'assets/store/mac'
   [[module.mounts]]
-    source = '../store/ios/tv'
+    source = '../store/tvos/screenshots'
     target = 'assets/store/tv'
   [[module.mounts]]
-    source = '../store/ios/watch'
+    source = '../store/watchos/screenshots'
     target = 'assets/store/watch'
   [[module.mounts]]
     source = '../assets/images'
