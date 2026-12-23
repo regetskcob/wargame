@@ -8,7 +8,7 @@ von `main`. Die Store-Texte eines Release liegen in
 Fassung von [`CHANGELOG.md`](CHANGELOG.md) und wird mit ihr zusammen
 gepflegt.
 
-## Unveröffentlicht
+## 1.11.5 (36) – 2026-12-23
 
 - Ein Sieg gegen andere zählt für die Wertung erst, wenn auch das Spiel des Unterlegenen die Niederlage meldet. Fehlt diese Bestätigung, etwa weil jemand vorher gegangen ist, bleibt deine Wertung, wie sie war; der Rest der Runde zählt wie bisher
 - Am Rundenende kann die Wertung deshalb einen Moment später steigen, sobald die Bestätigung da ist

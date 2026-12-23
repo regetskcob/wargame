@@ -7,7 +7,7 @@ store texts for a release live in `store/ios/metadata/*/release_notes.txt`.
 The German version is [`CHANGELOG.de.md`](CHANGELOG.de.md); keep both in
 step, point for point.
 
-## Unreleased
+## 1.11.5 (36) – 2026-12-23
 
 - A win over other people counts for the rating only once the loser's game reports the defeat as well. Without that word, for example because somebody left early, your rating stays where it was; the rest of the round counts as before
 - At the end of a round the rating may therefore rise a moment later, as soon as the confirmation is in

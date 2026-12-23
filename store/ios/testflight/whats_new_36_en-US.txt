@@ -1,0 +1,11 @@
+This time it is all about fair wins.
+
+A win over other people now counts for the rating only once the loser's game reports the defeat too. So your rating may rise a moment later at the end of a round, and rounds against guests no longer move it at all. Best play a few rounds with two devices against each other, both with an account: do both show the same winner, and does the rating arrive?
+
+Then hit "New game" right away, even after a very short round. Everybody in the room should be along again. And a winner who catches a stray shell afterwards stays the winner.
+
+The server also carries many more rooms at the same time now, so bring some friends.
+
+This build comes without purchases, the full version is simply unlocked. Feedback any time as a screenshot straight from TestFlight or to review@panzergefecht.de.
+
+Have fun out there – Daniel
