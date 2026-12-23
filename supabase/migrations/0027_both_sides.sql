@@ -222,11 +222,18 @@ begin
   v_claimed := cardinality(v_beaten);
 
   -- See "Both sides" at the top: a win counts once the loser said so.
+  -- Stale claims go here, those another call is clearing are left to it, so
+  -- calls of different rooms never wait for each other.
   delete from private.round_claims c
-  where c.created_at < now() - interval '2 minutes';
+  where (c.player_id, c.opponent_id) in (
+    select o.player_id, o.opponent_id from private.round_claims o
+    where o.created_at < now() - interval '2 minutes'
+    for update skip locked
+  );
   with taken as (
     delete from private.round_claims c
     where c.opponent_id = me and not c.won and c.player_id = any(v_beaten)
+      and c.created_at > now() - interval '2 minutes'
     returning c.player_id
   )
   select coalesce(array_agg(t.player_id), '{}') into v_confirmed from taken t;
@@ -323,6 +330,7 @@ begin
   for v_claim in
     delete from private.round_claims c
     where c.opponent_id = me and c.won and c.player_id = any(v_beaten_by)
+      and c.created_at > now() - interval '2 minutes'
     returning c.player_id, c.gain, c.xp, c.result_id
   loop
     v_beaten_by := array_remove(v_beaten_by, v_claim.player_id);
