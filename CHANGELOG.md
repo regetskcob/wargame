@@ -15,6 +15,7 @@ step, point for point.
 - The devices check more strictly how fast the other tanks move. A short hiccup in the connection still has room
 - When a tank keeps breaking the rules in a round, your game does not confirm its win
 - There is still no server that plays every round along: cheating gets harder, not impossible
+- A winner hit by a shell that was still in the air stays the winner: the end screen no longer turns to defeat
 
 ## 1.11.4 (35) – 2026-12-17
 

@@ -111,6 +111,29 @@ void main() {
     expect(host.replaying.value, isFalse);
   });
 
+  test('a winner hit by a late shell stays the winner', () async {
+    final (host, guest) = await _room();
+    await _start(host, guest, GameMode.multi);
+    await _play([host, guest], seconds: 1);
+    guest.myTank!.hp = 1;
+    await _play([host, guest], seconds: 1);
+    guest.onLocalDeath(host.myId);
+    await _play([host, guest], seconds: 0.2);
+    expect(host.phase.value, GamePhase.roundOver);
+    expect(host.outcome.value, RoundOutcome.won);
+
+    // The shell the guest fired before it fell arrives now.
+    var ends = 0;
+    host.phase.addListener(() => ends++);
+    host.onLocalDeath(guest.myId);
+    await _play([host, guest], seconds: 0.2);
+    expect(ends, 0);
+    expect(host.phase.value, GamePhase.roundOver);
+    expect(host.outcome.value, RoundOutcome.won);
+    expect(host.round?.winnerId, host.myId);
+    expect(host.winnerName.value, host.myName);
+  });
+
   test('a heavy tank killed by one shell dies for the other too', () async {
     final (host, guest) = await _room();
     // Two Keiler, the guest's as the roster says.

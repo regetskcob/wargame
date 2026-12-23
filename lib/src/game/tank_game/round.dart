@@ -861,6 +861,12 @@ extension TankGameRound on TankGame {
     tank.removeFromParent();
     myTank = null;
     aliveCount.value = round?.alive.length ?? 0;
+    // The round is decided and recorded already. Going on to spectate ended
+    // it a second time, without a winner: the end screen turned to defeat.
+    if (phase.value == GamePhase.roundOver) {
+      camera.stop();
+      return;
+    }
     _setPhase(GamePhase.spectating);
     _spectateByIndex(0);
     unawaited(pushPresence());

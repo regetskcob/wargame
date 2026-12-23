@@ -16,6 +16,7 @@ gepflegt.
 - Die Geräte prüfen strenger, wie schnell die anderen Panzer unterwegs sind. Wer nur kurz hängt, hat genug Luft
 - Bricht ein Panzer in einer Runde immer wieder die Regeln, bestätigt dein Spiel seinen Sieg nicht
 - Einen Server, der jede Runde mitrechnet, gibt es weiterhin nicht: Schummeln wird schwerer, aber nicht unmöglich
+- Wer gewonnen hat und danach noch von einer fliegenden Granate getroffen wird, bleibt Sieger: Der Endbildschirm springt nicht mehr auf Niederlage
 
 ## 1.11.4 (35) – 2026-12-17
 
