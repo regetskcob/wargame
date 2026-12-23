@@ -9,6 +9,15 @@ extension TankGameRound on TankGame {
     mapName.value = theme.name;
   }
 
+  /// Whether [member] is still shown in a round that is over here. Realtime
+  /// takes few presence updates (`PresenceThrottle`), so after a round of a
+  /// few seconds "round over" waits, and the next round left the guest out.
+  bool _behind(LobbyPresence member) {
+    final ended = _endedRound;
+    final at = member.startedAt;
+    return ended != null && at != null && at <= ended;
+  }
+
   /// Starts a round. A duel on the Apple TV hands both of its games the
   /// same [seed] and [startedAt], so both play the same map and waves at
   /// the same time.
@@ -28,7 +37,8 @@ extension TankGameRound on TankGame {
       if (!solo)
         for (final member in roster.value)
           if (member.phase == GamePhase.lobby.name ||
-              member.phase == GamePhase.roundOver.name)
+              member.phase == GamePhase.roundOver.name ||
+              _behind(member))
             member.id,
     }.toList();
     final random = Random();
@@ -1537,6 +1547,9 @@ extension TankGameRound on TankGame {
         !replaying.value &&
         (round?.participants.contains(myId) ?? false)) {
       rememberRoundPlayed();
+    }
+    if (next == GamePhase.roundOver && !replaying.value) {
+      _endedRound = round?.startedAt;
     }
     phase.value = next;
     overlays

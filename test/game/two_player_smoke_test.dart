@@ -188,6 +188,29 @@ void main() {
     },
   );
 
+  test('NEW GAME takes a guest whose presence lags behind along', () async {
+    final (host, guest) = await _room();
+    await _start(host, guest, GameMode.multi);
+    await _play([host, guest], seconds: 1);
+    // The last presence that still fitted Realtime's limit: in the round.
+    final behind = (guest.net as LoopbackNet).presence!;
+    expect(behind.phase, isNot(GamePhase.roundOver.name));
+    void roster() => host.net.onRosterChanged?.call([
+      (host.net as LoopbackNet).presence!,
+      behind,
+    ]);
+    guest.myTank!.hp = 1;
+    await _play([host, guest], seconds: 1);
+    guest.onLocalDeath(host.myId);
+    await _play([host, guest], seconds: 1);
+    expect(host.phase.value, GamePhase.roundOver);
+    roster();
+    host.rematch();
+    await _play([host, guest], seconds: 1);
+    expect(host.round?.participants, contains(guest.myId));
+    expect(guest.round?.seed, host.round?.seed);
+  });
+
   test('a team battle with CPU tanks on both sides runs', () async {
     final (host, guest) = await _room();
     host

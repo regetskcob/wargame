@@ -211,6 +211,9 @@ class TankGame extends FlameGame
   final supporterPaint = ValueNotifier<int?>(null);
   static const _paintKey = 'supporter_paint';
 
+  /// When the last round that ended here started, see `_behind`.
+  int? _endedRound;
+
   /// Account ids of the players in the current round, for the rating.
   final _uids = <String, String>{};
 

@@ -17,6 +17,7 @@ gepflegt.
 - Bricht ein Panzer in einer Runde immer wieder die Regeln, bestätigt dein Spiel seinen Sieg nicht
 - Einen Server, der jede Runde mitrechnet, gibt es weiterhin nicht: Schummeln wird schwerer, aber nicht unmöglich
 - Wer gewonnen hat und danach noch von einer fliegenden Granate getroffen wird, bleibt Sieger: Der Endbildschirm springt nicht mehr auf Niederlage
+- Nach einer sehr kurzen Runde nimmt „Neues Spiel“ wieder alle im Raum mit; bisher konnte jemand in der Lobby stehen bleiben
 
 ## 1.11.4 (35) – 2026-12-17
 

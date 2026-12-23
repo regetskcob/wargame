@@ -16,6 +16,7 @@ step, point for point.
 - When a tank keeps breaking the rules in a round, your game does not confirm its win
 - There is still no server that plays every round along: cheating gets harder, not impossible
 - A winner hit by a shell that was still in the air stays the winner: the end screen no longer turns to defeat
+- After a very short round NEW GAME takes everybody in the room along again; somebody could be left in the waiting room before
 
 ## 1.11.4 (35) – 2026-12-17
 

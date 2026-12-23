@@ -257,6 +257,11 @@ channel's topic, not to one channel object: a rejoin opens a new channel,
 and its first track once came on top of the updates just before the drop,
 which closed the channel with `ClientPresenceRateLimitReached`.
 
+So a presence can lag behind: after a round of a few seconds "round over"
+still waits. The next round therefore also takes along everybody whose
+presence names a round that is over for the host (`_behind` in
+[`round.dart`](../lib/src/game/tank_game/round.dart)).
+
 ### Content level
 
 A round is its seed, and older clients read the map out of it as `seed % 4`
