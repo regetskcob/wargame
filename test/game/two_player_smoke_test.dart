@@ -11,6 +11,7 @@ import 'package:wargame/src/game/game_phase.dart';
 import 'package:wargame/src/game/tank_game.dart';
 import 'package:wargame/src/net/net_events.dart';
 import 'package:wargame/src/net/payloads/lobby_presence.dart';
+import 'package:wargame/src/net/payloads/round_start_payload.dart';
 import 'package:wargame/src/net/payloads/soldier_payload.dart';
 
 import '../helpers/fakes.dart';
@@ -209,6 +210,49 @@ void main() {
     await _play([host, guest], seconds: 1);
     expect(host.round?.participants, contains(guest.myId));
     expect(guest.round?.seed, host.round?.seed);
+  });
+
+  test('a guest that missed the last death follows NEW GAME', () async {
+    final (host, guest) = await _room();
+    await _start(host, guest, GameMode.multi);
+    await _play([host, guest], seconds: 1);
+    final old = guest.round!;
+    // The host's death never reaches the guest.
+    final hostNet = host.net as LoopbackNet;
+    final wire = hostNet.peer;
+    hostNet.peer = null;
+    host.onLocalDeath(guest.myId);
+    hostNet.peer = wire;
+    expect(host.phase.value, GamePhase.roundOver);
+    expect(guest.phase.value, GamePhase.playing);
+
+    host.net.onRosterChanged?.call([
+      hostNet.presence!,
+      (guest.net as LoopbackNet).presence!,
+    ]);
+    host.rematch();
+    await _play([host, guest], seconds: 1);
+    expect(host.round?.participants, contains(guest.myId));
+    expect(guest.round?.seed, host.round?.seed);
+    expect(guest.round?.startedAt, host.round?.startedAt);
+    // The old round ended first, as won.
+    expect(old.winnerId, guest.myId);
+  });
+
+  test('a round start without the opponent pulls nobody out', () async {
+    final (host, guest) = await _room();
+    await _start(host, guest, GameMode.multi);
+    await _play([host, guest], seconds: 1);
+    final running = guest.round;
+    guest.net.onRoundStart?.call(
+      RoundStartPayload(
+        seed: 5,
+        startedAt: clock.now().millisecondsSinceEpoch + 3000,
+        participants: [guest.myId, 'eve'],
+      ),
+    );
+    expect(guest.round, same(running));
+    expect(guest.phase.value, GamePhase.playing);
   });
 
   test('a team battle with CPU tanks on both sides runs', () async {

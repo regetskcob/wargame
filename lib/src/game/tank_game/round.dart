@@ -300,6 +300,48 @@ extension TankGameRound on TankGame {
         phase.value == GamePhase.spectating;
     if (beforeStart && activeRound != null && _outranks(payload, activeRound)) {
       _applyRoundStart(payload);
+      return;
+    }
+    if (activeRound != null && _overForOthers(payload, activeRound)) {
+      _finishLeftBehind(activeRound);
+      _applyRoundStart(payload);
+    }
+  }
+
+  /// Whether [next] proves that [current] is over for everybody still in
+  /// it but this game. A lost death message leaves a guest alone in the
+  /// old round until the silence is noticed; the host takes it along
+  /// ([_behind]), and a guest that did not listen stood in the new round
+  /// as an empty tank.
+  bool _overForOthers(RoundStartPayload next, RoundState current) {
+    final running =
+        phase.value == GamePhase.playing || phase.value == GamePhase.spectating;
+    if (!running ||
+        // Two hosts starting at once are settled by [_outranks].
+        clock.now().millisecondsSinceEpoch < current.startedAt ||
+        next.startedAt <= current.startedAt ||
+        !next.participants.contains(myId)) {
+      return false;
+    }
+    final host = current.botHost;
+    final others = {
+      for (final id in current.alive)
+        if (!current.isBot(id)) id else ?host,
+    }..remove(myId);
+    return others.isNotEmpty && others.every(next.participants.contains);
+  }
+
+  /// Ends [current] the way the silence would have ended it a moment later,
+  /// so the last one standing still gets the win.
+  void _finishLeftBehind(RoundState current) {
+    if (current.respawns) {
+      return;
+    }
+    for (final id in remoteTanks.keys.toList()) {
+      if (phase.value == GamePhase.roundOver) {
+        return;
+      }
+      _handleRemoteDeath(id, explode: false);
     }
   }
 
