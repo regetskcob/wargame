@@ -1,0 +1,6 @@
+<de-DE>
+Ein Sieg gegen andere zählt für die Wertung erst, wenn auch das Spiel des Unterlegenen die Niederlage meldet. Wer gewonnen hat, bleibt Sieger, auch wenn danach noch eine Granate trifft. „Neues Spiel“ nimmt wieder alle im Raum mit, und viel mehr Räume können gleichzeitig spielen.
+</de-DE>
+<en-US>
+A win over other people counts for the rating only once the loser's game reports the defeat as well. A winner stays the winner, even when a late shell still hits. NEW GAME takes everybody in the room along again, and many more rooms can play at the same time.
+</en-US>
