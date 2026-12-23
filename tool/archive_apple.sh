@@ -40,7 +40,7 @@ name=$(wb_version name)
 number=$(wb_version build)
 # shellcheck source=tool/release_env.sh
 . tool/release_env.sh
-defines=("${release_defines[@]}")
+defines=("${release_defines[@]}" "--build-number=$number")
 
 step() { printf '\n== %s\n' "$*"; }
 fail() { printf 'error: %s\n' "$*" >&2; exit 1; }

@@ -45,12 +45,12 @@ URLs and texts under `metadata/`. More in
 | Licence agreement (EULA), by hand and only instead of Apple's standard EULA | `license.txt` |
 | TestFlight: description, what to test | `metadata/<lang>/testflight.txt` |
 | App icon 1024 × 1024, no alpha | `icon/AppIcon-1024.png` |
-| iPhone 6.9" (1320 × 2868) | `screenshots/<lang>/iphone-*.png` |
-| iPhone 6.3" (1206 × 2622), the required "iPhone with Dynamic Island" slot | `screenshots/<lang>/iphone63-*.png` |
-| iPad 13" (2752 × 2064) | `screenshots/<lang>/ipad-*.png` |
-| Apple Watch Ultra 4 (422 × 514), upload by hand | `watch/<lang>/watch-*.png` |
-| Mac (2880 × 1800), upload by hand | `mac/<lang>/mac-*.png` |
-| Apple TV (3840 × 2160), upload by hand | `tv/<lang>/tv-*.png` |
+| iPhone 6.9" (1320 × 2868) | `screenshots/<lang>/iphone69_*.png` |
+| iPhone 6.3" (1206 × 2622), the required "iPhone with Dynamic Island" slot | `screenshots/<lang>/iphone63_*.png` |
+| iPad 13" (2752 × 2064) | `screenshots/<lang>/ipad13_*.png` |
+| Apple Watch Ultra 4 (422 × 514), upload by hand | `../watchos/screenshots/<lang>/watch_*.png` |
+| Mac (2880 × 1800), upload by hand | `../macos/screenshots/<lang>/mac_*.png` |
+| Apple TV (3840 × 2160), upload by hand | `../tvos/screenshots/<lang>/tv_*.png` |
 | Header, tab "Header" (5244 × 2950 and 3840 × 1646), upload by hand | `header/<lang>/header-*.png`: iPhone in front of the iPad, Mac, Apple TV, watch |
 | Header, tab "Search results" (same sizes), upload by hand | `header/<lang>/search-*.png`: iPhone, iPad and watch side by side |
 
@@ -111,9 +111,9 @@ locked) and `-SHOT_LAYOUT <n>` (defense map: 4 = Flussufer,
 5 = Haarnadel). The script creates the simulators ("Store iPhone 6.9",
 "Store iPad 13", "Store Apple TV") when they are missing; it expects
 flutter-tvos in `~/flutter/flutter-tvos`. The watch app does not take its
-own picture; its frame for the headers comes from `watch/`.
+own picture; its frame for the headers comes from `../watchos/screenshots/`.
 
-**Watch pictures** (`watch/<lang>/watch-0*.png`, 422 × 514) come from the
+**Watch pictures** (`../watchos/screenshots/<lang>/watch_0*.png`, 422 × 514) come from the
 simulator "Apple Watch Ultra 4 (49mm)" and a build made with
 `flutter-watchos build watchos --simulator --dart-define=SHOTS=true`, with
 the scenes `menu`, `lobby`, `battle` and `defense`. The watch takes no

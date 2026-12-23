@@ -6,9 +6,9 @@ Reads the raw simulator screenshots named in SHOTS from <raw dir>/de-DE and
 <raw dir>/en-US and writes the finished images for each language to
 store/ios/screenshots/<lang>/ for the App Store and to
 store/android/metadata/<lang>/images/ for Google Play, plus the Play
-feature graphic, the Mac and Apple TV shots (store/ios/mac|tv/<lang>/) and
+feature graphic, the Mac and Apple TV shots (store/macos|tvos/screenshots/<lang>/) and
 the App Store header artwork (store/ios/header/<lang>/). The raw shots come
-from tool/store_shots.sh. The Apple Watch shots in store/ios/watch/<lang>/
+from tool/store_shots.sh. The Apple Watch shots in store/watchos/screenshots/<lang>/
 go up as the simulator took them (422 x 514) and are kept as they are; the
 header takes its watch from there. Needs Pillow.
 """
@@ -45,34 +45,34 @@ AMBER = (255, 179, 0)
 IPHONE = (1320, 2868)
 IPAD = (2752, 2064)
 IOS_SHOTS = [
-    ("iphone-01-gefecht", "i_battle", IPHONE, {
+    ("iphone69_01_gefecht", "i_battle", IPHONE, {
         "de-DE": ("Panzergefecht", "Links fahren, rechts zielen, der Letzte gewinnt"),
         "en-US": ("Tank battle", "Drive left, aim right, last tank wins"),
     }),
-    ("iphone-02-verteidigung", "i_defense", IPHONE, {
+    ("iphone69_02_verteidigung", "i_defense", IPHONE, {
         "de-DE": ("Verteidigung", "Geschütze bauen, 8 Wellen halten"),
         "en-US": ("Defense", "Build guns, hold off 8 waves"),
     }),
-    ("iphone-03-fahrzeuge", "i_lobby", IPHONE, {
+    ("iphone69_03_fahrzeuge", "i_lobby", IPHONE, {
         "de-DE": ("9 Fahrzeuge", "Mit jedem Rang ein neues freigespielt"),
         "en-US": ("9 vehicles", "A new one with every rank"),
     }),
-    ("iphone-04-modi", "i_menu", IPHONE, {
+    ("iphone69_04_modi", "i_menu", IPHONE, {
         "de-DE": ("Vier Spielarten", "Allein, gegeneinander, im Trupp, Fahnenraub"),
         "en-US": ("4 ways to play", "Solo, versus, as a squad, capture the flag"),
     }),
-    ("ipad-01-gefecht", "p_battle", IPAD, {
+    ("ipad13_01_gefecht", "p_battle", IPAD, {
         "de-DE": ("Panzergefecht",
                   "Gegen CPU-Panzer oder andere, in Stadt, Wüste und Winter"),
         "en-US": ("Tank battle",
                   "Against CPU tanks or others, in town, desert and snow"),
     }),
-    ("ipad-02-verteidigung", "p_defense", IPAD, {
+    ("ipad13_02_verteidigung", "p_defense", IPAD, {
         "de-DE": ("Verteidigung",
                   "Kameraden, Geschütze und ein Stützpunkt, der wächst"),
         "en-US": ("Defense", "Comrades, guns and a base that grows"),
     }),
-    ("ipad-03-warteraum", "p_room", IPAD, {
+    ("ipad13_03_warteraum", "p_room", IPAD, {
         "de-DE": ("Dein Einsatz",
                   "Freunde per Code oder QR-Code einladen, Fahrzeug wählen"),
         "en-US": ("Your mission",
@@ -86,16 +86,16 @@ IOS_SHOTS = [
 MAC = (2880, 1800)
 TV = (3840, 2160)
 MAC_SHOTS = [
-    ("mac-01-gefecht", "m_battle", MAC, {
+    ("mac_01_gefecht", "m_battle", MAC, {
         "de-DE": ("Panzergefecht",
                   "Tastatur, Maus oder Controller, im Vollbild"),
         "en-US": ("Tank battle", "Keyboard, mouse or controller, full screen"),
     }),
-    ("mac-02-verteidigung", "m_defense", MAC, {
+    ("mac_02_verteidigung", "m_defense", MAC, {
         "de-DE": ("Verteidigung", "Geschütze bauen, 8 Wellen halten"),
         "en-US": ("Defense", "Build guns, hold off 8 waves"),
     }),
-    ("mac-03-warteraum", "m_room", MAC, {
+    ("mac_03_warteraum", "m_room", MAC, {
         "de-DE": ("Dein Einsatz",
                   "Freunde per Code oder QR-Code einladen, Fahrzeug wählen"),
         "en-US": ("Your mission",
@@ -103,11 +103,11 @@ MAC_SHOTS = [
     }),
 ]
 TV_SHOTS = [
-    ("tv-01-gefecht", "tv_battle", TV, {
+    ("tv_01_gefecht", "tv_battle", TV, {
         "de-DE": ("Panzergefecht", "Auf dem großen Bildschirm, mit Controller"),
         "en-US": ("Tank battle", "On the big screen, with a controller"),
     }),
-    ("tv-02-verteidigung", "tv_defense", TV, {
+    ("tv_02_verteidigung", "tv_defense", TV, {
         "de-DE": ("Verteidigung", "Den Stützpunkt halten, mit Kameraden und Geschützen"),
         "en-US": ("Defense", "Hold the base with comrades and guns"),
     }),
@@ -115,7 +115,7 @@ TV_SHOTS = [
 
 
 def store_dir(kind, lang):
-    return ROOT / "store" / "ios" / kind / lang
+    return ROOT / "store" / f"{kind}os" / "screenshots" / lang
 
 
 # Google Play wants no side longer than twice the other, which rules out the
@@ -144,7 +144,7 @@ PLAY_SHOTS = [
 # does not take the 6.9" shots there.
 IPHONE_63 = (1206, 2622)
 IOS_63_SHOTS = [
-    (name.replace("iphone-", "iphone63-"), raw, IPHONE_63, text)
+    (name.replace("iphone69_", "iphone63_"), raw, IPHONE_63, text)
     for name, raw, size, text in IOS_SHOTS
     if size == IPHONE
 ]

@@ -10,7 +10,7 @@ living room (the TV, an iPhone at its edge, a phone as its controller in
 front of its foot) and pocket and wrist (Android phone, Wear OS, Apple
 Watch). Devices on the back line of the table stand a little smaller and
 darker than those in front. Reads the raw shots of tool/store_shots.sh and
-the Apple Watch shots in store/ios/watch/, writes
+the Apple Watch shots in store/watchos/screenshots/, writes
 site/assets/header/<lang>/devices.png and, with fewer devices for phones,
 devices-narrow.png. Needs Pillow.
 
@@ -35,7 +35,7 @@ def shot(raw_dir, lang, name):
 
 
 def watch_shot(lang, name):
-    return Image.open(ROOT / "store" / "ios" / "watch" / lang /
+    return Image.open(ROOT / "store" / "watchos" / "screenshots" / lang /
                       f"{name}.png").convert("RGB")
 
 
@@ -98,7 +98,7 @@ def pictures(raw_dir, lang):
         "ipad": device(shot(raw_dir, lang, "p_defense"), h, "tablet"),
         "tv": device(shot(raw_dir, lang, "tv_defense"), h, "tv"),
         "wear": strapless_bottom(device(round_face(watch_shot(
-            lang, "watch-04-verteidigung")), h, "wear")),
+            lang, "watch_04_verteidigung")), h, "wear")),
         "android": device(shot(raw_dir, lang, "i_defense"), h, "android"),
         "iphone": device(shot(raw_dir, lang, "i_battle"), h, "phone"),
         "browser": device(browser(shot(raw_dir, lang, "m_battle")), h, "laptop"),

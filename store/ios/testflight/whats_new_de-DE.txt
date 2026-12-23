@@ -1,0 +1,15 @@
+Neu in diesem Build:
+• Faire Siege: Ein Sieg gegen andere zählt für die Wertung erst, wenn auch das Spiel des Verlierers die Niederlage meldet. Runden gegen Gäste bewegen sie nicht mehr.
+• Nach „Neues Spiel“ sind auch nach sehr kurzen Runden wieder alle im Raum dabei.
+• Wer gewonnen hat und danach noch eine Granate abbekommt, bleibt Sieger.
+• Auf den Server passen viel mehr Räume gleichzeitig.
+
+Bitte ausprobieren:
+• Zwei Geräte mit Konto gegeneinander: Zeigen beide denselben Sieger, und kommt die Wertung an?
+• Gleich danach „Neues Spiel“, auch nach einer ganz kurzen Runde.
+
+Gut zu wissen: Die Wertung kann am Rundenende einen Moment später steigen. Dieser Build kommt ohne Käufe, die Vollversion ist frei.
+
+Feedback gerne per Screenshot direkt aus TestFlight oder an review@panzergefecht.de.
+
+Viel Spaß beim Testen – Daniel

@@ -1,0 +1,11 @@
+Panzergefecht ist ein schnelles Panzerduell von oben: links fahren, rechts zielen und feuern. Allein gegen CPU-Panzer oder mit Freunden im selben Raum, auf iPhone, iPad, Mac, Apple TV und Apple Watch.
+
+Zum Testen:
+• Einzelspieler auf Leicht, danach auf Normal oder Schwer
+• Freunde per Raumcode, Link oder QR-Code einladen
+• Verteidigung und Fahnenraub im Team
+• Game-Controller oder das iPhone als Controller
+
+Gut zu wissen: Ihr könnt sofort als Gast spielen. Mit Konto bleiben Rang und Abzeichen auf jedem Gerät erhalten.
+
+Feedback gerne per Screenshot direkt aus TestFlight oder an review@panzergefecht.de.
