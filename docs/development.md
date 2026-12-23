@@ -31,7 +31,7 @@ and for running a fork under your own name [forking.md](forking.md).
 | [Supabase CLI](https://supabase.com/docs/guides/local-development) 2.x and Docker | a local backend and the tests tagged `supabase` |
 | Xcode | iOS, macOS, Apple TV and Apple Watch builds |
 | Android SDK and Java 17 | Android and Wear OS builds |
-| [Hugo](https://gohugo.io) extended (CI uses 0.169.0) and Go | the landing page in `site/` |
+| [Hugo](https://gohugo.io) extended (CI uses 0.172.4) and Go | the landing page in `site/` |
 | Python 3 with Pillow | the store image tools in `tool/store/` |
 | [flutter-tvos](https://github.com/fluttertv/flutter-tvos), [flutter-watchos](https://github.com/flutterwatch/flutter-watchos) | only Apple TV and Apple Watch builds, see [platforms.md](platforms.md) |
 
