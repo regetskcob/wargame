@@ -239,6 +239,30 @@ void main() {
     expect(old.winnerId, guest.myId);
   });
 
+  test('a team round left behind goes to the side heard last', () async {
+    final (host, guest) = await _room();
+    final now = clock.now().millisecondsSinceEpoch;
+    RoundStartPayload start(int startedAt) => RoundStartPayload(
+      seed: 5,
+      startedAt: startedAt,
+      participants: [host.myId, guest.myId, 'mate'],
+      teams: {host.myId: 2, guest.myId: 1, 'mate': 1},
+    );
+    guest.net.onRoundStart?.call(start(now - 1));
+    guest.update(0);
+    expect(guest.phase.value, GamePhase.playing);
+    final old = guest.round!;
+    guest.onLocalDeath(host.myId);
+    expect(guest.phase.value, GamePhase.spectating);
+    // The teammate fell silent before the opponent did.
+    guest.remoteTanks['mate']!.lastSeen = clock.now().subtract(
+      const Duration(seconds: 2),
+    );
+    guest.net.onRoundStart?.call(start(now + 3000));
+    expect(old.winnerTeam, 2);
+    expect(guest.round?.startedAt, now + 3000);
+  });
+
   test('a round start without the opponent pulls nobody out', () async {
     final (host, guest) = await _room();
     await _start(host, guest, GameMode.multi);

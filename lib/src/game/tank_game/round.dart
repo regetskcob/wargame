@@ -332,12 +332,15 @@ extension TankGameRound on TankGame {
   }
 
   /// Ends [current] the way the silence would have ended it a moment later,
-  /// so the last one standing still gets the win.
+  /// so the last one standing still gets the win. Who fell silent first
+  /// goes first: in a team battle the order decides which side has won.
   void _finishLeftBehind(RoundState current) {
     if (current.respawns) {
       return;
     }
-    for (final id in remoteTanks.keys.toList()) {
+    final silent = remoteTanks.entries.toList()
+      ..sort((a, b) => a.value.lastSeen.compareTo(b.value.lastSeen));
+    for (final MapEntry(key: id) in silent) {
       if (phase.value == GamePhase.roundOver) {
         return;
       }
