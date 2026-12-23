@@ -47,7 +47,7 @@ same room. The build flags live in [`lib/src/app/env.dart`](../lib/src/app/env.d
 | `ACCOUNTS` | `false` | Sign-in by e-mail (and OAuth) to keep a guest account |
 | `PURCHASES` | unset | `true` sells the Commander pack, `false` gives every perk for free, unset has neither ([purchases.md](purchases.md)) |
 | `MAX_PILOTS` | `4` | Pilots a room holds |
-| `REALTIME_BUDGET` | `400` | Realtime messages a second the whole project may use |
+| `REALTIME_BUDGET` | `2000` | Realtime messages a second the whole project may use |
 | `WEB_URL` | `https://panzergefecht.de/play/` | Where room links point |
 
 **Always pass the two Supabase defines.** Without them, or with a value that

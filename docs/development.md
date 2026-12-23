@@ -327,7 +327,7 @@ signing are in [forking.md](forking.md)):
    add the repository variables (Settings, Secrets and variables, Actions,
    Variables) `SUPABASE_URL`, `SUPABASE_KEY` (the publishable key) and, for
    accounts, `ACCOUNTS` set to `true`. `MAX_PILOTS` and `REALTIME_BUDGET`
-   are optional: without them the build assumes the Pro plan (4 and 400);
+   are optional: without them the build assumes the Pro plan (4 and 2000);
    on the free plan set 2 and 80, see
    [Rooms and room sizes](netcode.md#rooms-and-room-sizes).
 3. Push to `main`. The `pages` workflow builds the landing page (Hugo,

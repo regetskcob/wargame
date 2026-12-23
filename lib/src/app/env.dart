@@ -85,7 +85,7 @@ class Env {
   /// Pilots a room holds, and the Realtime messages a second all rooms and
   /// phone controllers of the project may use together. Both follow the
   /// Supabase plan, whose limits count for the whole project. The project
-  /// is on Pro: 500 a second, planned with 400, which carries rooms of four
+  /// is on Pro: 2500 a second, planned with 2000, about eight rooms of four
   /// (docs/netcode.md, "Rooms and room sizes"). Back on the free plan, build
   /// with `MAX_PILOTS=2` and `REALTIME_BUDGET=80`.
   /// Screenshot mode for the store pictures (store/ios/README.md): the own
@@ -157,6 +157,6 @@ class Env {
   static const maxPilots = int.fromEnvironment('MAX_PILOTS', defaultValue: 4);
   static const realtimeBudget = int.fromEnvironment(
     'REALTIME_BUDGET',
-    defaultValue: 400,
+    defaultValue: 2000,
   );
 }

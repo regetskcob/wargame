@@ -30,10 +30,10 @@ const _t0 = 1790000000000;
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('by default a room holds four pilots within a budget of 400 messages '
+  test('by default a room holds four pilots within a budget of 2000 messages '
       'a second, what the Pro plan carries with a fifth in reserve', () {
     expect(GameConfig.maxPilots, 4);
-    expect(GameConfig.realtimeBudget, 400);
+    expect(GameConfig.realtimeBudget, 2000);
     expect(
       GameConfig.roomLoad(4, cpu: true),
       lessThanOrEqualTo(GameConfig.realtimeBudget),

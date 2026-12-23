@@ -289,9 +289,9 @@ Every client keeps the first by the ranking; whoever comes later sees that
 the room is full and leaves.
 
 Rooms and phone controllers share the project's Realtime budget,
-`REALTIME_BUDGET` messages a second (400 by default), through the
+`REALTIME_BUDGET` messages a second (2000 by default), through the
 `claim_load` database function ([`room_slots.dart`](../lib/src/db/room_slots.dart),
-migrations 0015 and 0016):
+migrations 0015, 0016 and 0028):
 
 - A room takes a slot with its load as soon as a second pilot is in it; a
   screen with paired phones takes one for them.
@@ -303,7 +303,10 @@ migrations 0015 and 0016):
   the slot over.
 - The server caps a room at 400 and a phone slot at 160 messages a second,
   and uses the smaller of the build's budget and `realtime_budget` in
-  `private.settings` (400, set by SQL when the plan changes; migration 0018).
+  `private.settings` (2000, set by SQL when the plan changes; migration
+  0018). A build that passes 400 or more, the old Pro default, gets the
+  setting itself (0028), or it would wait for ever once more than 400 is
+  taken, and hold up the queue behind it.
 - Whoever comes into a room that no longer fits sees that all rooms are
   taken and leaves; the owner stays and waits. Phones that do not fit wait
   and steer nothing.
@@ -549,7 +552,7 @@ because of them. The loads are measured by the budget tests, see
 
 ### How Realtime counts
 
-- **Messages per second** (free plan 100, Pro 500) count for the whole
+- **Messages per second** (free plan 100, Pro 2500) count for the whole
   project, averaged over a minute. A broadcast counts once when a client
   sends it and once more for every client it is delivered to. A room of
   *n* pilots therefore costs *n* times what its pilots send together: the
@@ -572,7 +575,16 @@ because of them. The loads are measured by the budget tests, see
 Sources: [Realtime limits](https://supabase.com/docs/guides/realtime/limits),
 [ClientPresenceRateLimitReached](https://supabase.com/docs/guides/troubleshooting/realtime-client-presence-rate-limit-reached),
 [Manage Realtime Messages usage](https://supabase.com/docs/guides/platform/manage-your-usage/realtime-messages)
-and the `supabase/realtime` source, as of October 2026.
+and the `supabase/realtime` source, as of October 2026, the limits of Pro as
+of December 2026.
+
+**The plan's limits do not come by themselves.** The project went to Pro in
+October 2026, but its Realtime settings (dashboard, Realtime, Settings)
+stood at the free plan's 100 messages a second, 20 presence messages and
+200 clients until 23 December 2026. They are at 2500, 1000 and 500 now: Pro
+allows 10,000 clients, but more than 500 cost extra. Saving there
+disconnects everybody. What counts is in the header `x-rate-limit` of an
+answer from `/realtime/v1/api/broadcast`.
 
 ### Flood behaviour (measured locally)
 
@@ -583,11 +595,11 @@ docs, not measured.
 
 | Limit | Local `realtime-dev` | Hosted Free | Hosted Pro |
 | --- | ---: | ---: | ---: |
-| Concurrent connections | 200 | 200 | 500 |
-| Messages per second (sent + delivered) | 100 | 100 | 500 |
-| Channel joins per second | 100 | 100 | 500 |
+| Concurrent connections | 200 | 200 | 10,000 (500 included) |
+| Messages per second (sent + delivered) | 100 | 100 | 2500 |
+| Channel joins per second | 100 | 100 | 2500 |
 | Channels per connection | 100 | 100 | 100 |
-| Presence messages per second | 1000 | 20 | 50 |
+| Presence messages per second | 1000 | 20 | 1000 |
 | Broadcast payload | 3000 KB | 256 KB | 3000 KB |
 
 - **Over the message limit** Realtime answers every channel of the tenant
@@ -659,7 +671,7 @@ and firing, sent plus delivered.
 4. **Presence is throttled** to four updates per channel in 30 seconds; the
    last one always arrives.
 5. **Rooms hold `MAX_PILOTS` pilots**, four on Pro, two on the free plan.
-   Eight would need about 800 a second, more than Pro allows.
+   Eight would need about 800 a second, 40 % of what all rooms share.
 6. **The phone controller is spaced out.** Sticks at most every 80 ms,
    status at most every 250 ms. Items and building go out at once.
 7. **Rooms and phones share a budget** through `claim_load` (`RoomSlots`);
@@ -681,8 +693,8 @@ the room size and the shared budget, keeping a fifth of the plan in reserve:
 
 | Plan | `MAX_PILOTS` | `REALTIME_BUDGET` | Carries, for example |
 | --- | ---: | ---: | --- |
-| Pro (default; the hosted project is on Pro since October 2026) | 4 | 400 | a room of four and two rooms of two, or five rooms of two |
-| Pro, many small rooms | 2 | 400 | five rooms of two with CPU tanks |
+| Pro (default; the hosted project is on Pro since October 2026) | 4 | 2000 | eight rooms of four, or 28 rooms of two |
+| Pro, only small rooms | 2 | 2000 | 28 rooms of two with CPU tanks |
 | Free | 2 | 80 | one room of two, or a room of two and a phone |
 
 Both are `--dart-define` flags
@@ -699,17 +711,19 @@ Rooms count with their CPU tanks unless a phone is in them, as only the host
 knows whether it fills up (`GameConfig.roomLoad`, `GameConfig.padLoad`).
 Solo rounds and two players on one screen cost nothing and always fit.
 
-**On Pro** (400 a second):
+**On Pro** (2000 a second):
 
 | At the same time | Counted load | |
 | --- | ---: | --- |
 | One room of 4 pilots | ~228/s | fits |
-| A room of 4 and two rooms of 2 | ~368/s | fits |
-| A room of 4 and a room of 3 | ~366/s | fits |
-| Five rooms of 2 | ~350/s | fits |
-| A room of 4, a room of 2 and a phone controller | ~330/s | fits |
-| Two rooms of 4 | ~456/s | the second is turned away |
-| Six rooms of 2 | ~420/s | the sixth is turned away |
+| Eight rooms of 4 | ~1824/s | fits |
+| Four rooms of 4 and 15 rooms of 2 | ~1962/s | fits |
+| 28 rooms of 2 | ~1960/s | fits |
+| Nine rooms of 4 | ~2052/s | the ninth waits |
+| 29 rooms of 2 | ~2030/s | the last one waits |
+
+A budget used to the full costs about 7 million messages an hour, some $18
+past the quota.
 
 **On the free plan** (80 a second):
 

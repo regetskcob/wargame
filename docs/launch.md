@@ -77,6 +77,8 @@ When Apple and Google have approved the builds and the apps go public:
 
 - Run `/release-test` on the build that goes out.
 - Watch the Realtime load in the Supabase dashboard on launch day.
+  "Max events per second" in its Realtime settings must stand at the
+  plan's limit (2500 on Pro): an upgrade from the free plan leaves it at 100.
   `REALTIME_BUDGET` keeps rooms out before Realtime closes every channel;
   what players see when everything is taken is in
   [netcode.md](netcode.md#realtime-limits).

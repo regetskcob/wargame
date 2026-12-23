@@ -17,6 +17,7 @@ step, point for point.
 - There is still no server that plays every round along: cheating gets harder, not impossible
 - A winner hit by a shell that was still in the air stays the winner: the end screen no longer turns to defeat
 - After a very short round NEW GAME takes everybody in the room along again; somebody could be left in the waiting room before
+- Many more rooms can play at the same time, so "All rooms taken" shows up far less often
 
 ## 1.11.4 (35) – 2026-12-17
 
