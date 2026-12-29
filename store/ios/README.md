@@ -43,7 +43,7 @@ URLs and texts under `metadata/`. More in
 | Copyright, categories | `metadata/copyright.txt`, `metadata/primary_*.txt` |
 | Notes for the review | `metadata/review_information/notes.txt` |
 | Licence agreement (EULA), by hand and only instead of Apple's standard EULA | `license.txt` |
-| TestFlight: description, what to test | `metadata/<lang>/testflight.txt` |
+| TestFlight: description, what to test | `testflight/description_<lang>.txt`, `testflight/whats_new_<lang>.txt` |
 | App icon 1024 × 1024, no alpha | `icon/AppIcon-1024.png` |
 | iPhone 6.9" (1320 × 2868) | `screenshots/<lang>/iphone69_*.png` |
 | iPhone 6.3" (1206 × 2622), the required "iPhone with Dynamic Island" slot | `screenshots/<lang>/iphone63_*.png` |
@@ -211,7 +211,7 @@ the [release test plan](../../docs/release-test-plan.md).
 After that, every upload shows up under TestFlight once Apple has
 processed it (usually 10 to 30 minutes). For external testers Apple reviews
 the first build once; the texts for that are in
-`metadata/<lang>/testflight.txt`.
+`testflight/`.
 
 ## Open before submission
 

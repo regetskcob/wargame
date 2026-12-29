@@ -242,11 +242,11 @@ e-mail.
 
 Status of the maintainer's account; a fork goes through the same steps.
 
-1. **Closed test:** new personal developer accounts need at least 12
-   testers in a closed test (`alpha`) for 14 days before production. The
-   testers join through a Google Group (see `[params.beta]` in
-   `site/hugo.toml`); `metadata/<lang>/testflight.txt` in the iOS folder
-   works as the testing note.
+1. **Testing before production:** a new personal developer account needs a
+   closed test first (Google's rules for testers and days are in the Play
+   Console). Panzergefecht runs as an open test; its link is `playTest` in
+   `site/hugo.toml`. `store/ios/testflight/whats_new_<lang>.txt` works as
+   the testing note.
 2. **The one-time setup above:** create the app, first upload by hand,
    service account.
 3. **Wear OS:** add the form factor in the Play Console, upload the
