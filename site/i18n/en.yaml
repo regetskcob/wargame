@@ -2,6 +2,10 @@ otherLanguage: Deutsch
 platformsNote: Today in the browser, on iPhone, iPad and Apple Watch and in iMessage, on Android in beta. Mac, TVs and Wear OS are coming.
 imprint: Imprint
 privacy: Privacy
+imprintPath: en/legal-notice/
+privacyPath: en/privacy/
+rules: Rules
+rulesPath: en/rules/
 licenses: Licences
 notFoundTitle: No tank here
 notFoundText: This page does not exist. Back to the start or straight into battle.

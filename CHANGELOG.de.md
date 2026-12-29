@@ -8,6 +8,14 @@ von `main`. Die Store-Texte eines Release liegen in
 Fassung von [`CHANGELOG.md`](CHANGELOG.md) und wird mit ihr zusammen
 gepflegt.
 
+## 1.11.6 – 2026-12-29
+
+- Das Kommandeur-Paket ist in den Testversionen kaufbar: eigene Tarnungen und Feldzeichen, Startwetter, Einsatzarchiv und Einsatzakte. Einmalig bezahlt, ohne Vorteil im Gefecht; in TestFlight wird nichts abgebucht
+- Nach deiner ersten gewonnenen Runde bietet das Spiel das Paket einmal an; danach steht es auf der Kontoseite, mit „Käufe wiederherstellen“ daneben
+- Website und Store-Texte nennen das eine freiwillige Paket und sind wieder aktuell
+- Die Website führt direkt zum offenen Test bei Google Play; einer Gruppe muss vorher niemand mehr beitreten
+- Spielregeln für Rufnamen und faires Spiel samt Meldeweg, im Spiel und auf der Website; das Impressum nennt eine Telefonnummer, und die Rechtsseiten gibt es auch auf Englisch
+
 ## 1.11.5 (36) – 2026-12-23
 
 - Ein Sieg gegen andere zählt für die Wertung erst, wenn auch das Spiel des Unterlegenen die Niederlage meldet. Fehlt diese Bestätigung, etwa weil jemand vorher gegangen ist, bleibt deine Wertung, wie sie war; der Rest der Runde zählt wie bisher

@@ -1,6 +1,7 @@
-// Writes the Impressum, the privacy notice and the licence terms as plain
-// pages next to the web build, so they open at <game>/impressum/,
-// <game>/datenschutz/ and <game>/lizenzen/ without starting the game. The App
+// Writes the Impressum, the privacy notice, the rules and the licence terms
+// as plain pages next to the web build, so they open at <game>/impressum/,
+// <game>/datenschutz/, <game>/regeln/ and <game>/lizenzen/ without starting
+// the game, the first three in English under <game>/en/ as well. The App
 // Store links the privacy page, the store texts the licence page.
 //
 //   dart run tool/legal_pages.dart build/web
@@ -17,6 +18,10 @@ void main(List<String> args) {
   final out = Directory(args.isEmpty ? 'build/web' : args.first);
   _write(out, 'datenschutz', 'Datenschutz', privacy);
   _write(out, 'impressum', 'Impressum', imprint);
+  _write(out, 'regeln', 'Spielregeln', rules);
+  _write(out, 'en/privacy', 'Privacy', privacyEn, english: true);
+  _write(out, 'en/legal-notice', 'Legal notice', imprintEn, english: true);
+  _write(out, 'en/rules', 'Rules', rulesEn, english: true);
   // The component licences: the NOTICES file of the web build holds those of
   // every package and the engine, the fonts of Horizont come in full below
   // it (SIL Open Font License, Material Symbols under Apache 2.0).
@@ -65,8 +70,10 @@ void _write(
   String title,
   List<LegalBlock> text, {
   String extra = '',
+  bool english = false,
 }) {
   final escape = const HtmlEscape();
+  final root = english ? '../../' : '../';
   String paragraphs(String body) => body
       .trim()
       .split('\n\n')
@@ -83,19 +90,19 @@ void _write(
   final page =
       '''
 <!doctype html>
-<html lang="de">
+<html lang="${english ? 'en' : 'de'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$title · Panzergefecht</title>
-<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="icon" type="image/png" sizes="32x32" href="${root}favicon-32.png">
 <style>
   /* Horizont, Panzergefecht in the dark on its Gelände neutrals. The fonts
      are the ones the landing page serves from Horizont under /fonts/. */
-  @font-face { font-family: "Mona Sans"; font-weight: 400; src: url("../fonts/MonaSans/MonaSans-Regular.woff2") format("woff2"); }
-  @font-face { font-family: "Mona Sans"; font-weight: 600; src: url("../fonts/MonaSans/MonaSans-SemiBold.woff2") format("woff2"); }
-  @font-face { font-family: "Mona Sans Display Expanded"; font-weight: 900; src: url("../fonts/MonaSans/MonaSansDisplayExpanded-Black.woff2") format("woff2"); }
-  @font-face { font-family: "Monaspace Argon"; font-weight: 400; src: url("../fonts/Monaspace/MonaspaceArgon-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "Mona Sans"; font-weight: 400; src: url("${root}fonts/MonaSans/MonaSans-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "Mona Sans"; font-weight: 600; src: url("${root}fonts/MonaSans/MonaSans-SemiBold.woff2") format("woff2"); }
+  @font-face { font-family: "Mona Sans Display Expanded"; font-weight: 900; src: url("${root}fonts/MonaSans/MonaSansDisplayExpanded-Black.woff2") format("woff2"); }
+  @font-face { font-family: "Monaspace Argon"; font-weight: 400; src: url("${root}fonts/Monaspace/MonaspaceArgon-Regular.woff2") format("woff2"); }
   :root {
     color-scheme: dark;
     --bg: #141a0e;
@@ -144,7 +151,7 @@ void _write(
 </head>
 <body>
 <main>
-<p class="back"><a href="../">Zum Spiel</a></p>
+<p class="back"><a href="../">${english ? 'To the game' : 'Zum Spiel'}</a></p>
 <h1>$title</h1>
 $body</main>
 </body>

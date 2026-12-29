@@ -18,6 +18,7 @@ const _owner =
     'Deutschland';
 
 const _mail = 'info@panzergefecht.de';
+const _phone = '+49 157 81286921';
 
 /// VAT identification number (USt-IdNr.) for the Impressum, § 5 (1) no. 6
 /// DDG. Empty until the tax office issues it; the line only shows once it is
@@ -38,7 +39,7 @@ const openSourced = false;
 
 const imprint = [
   LegalBlock('Angaben gemäß § 5 DDG', _owner),
-  LegalBlock('Kontakt', 'E-Mail: $_mail'),
+  LegalBlock('Kontakt', 'E-Mail: $_mail\nTelefon: $_phone'),
   if (vatId != '')
     LegalBlock(
       'Umsatzsteuer-ID',
@@ -169,7 +170,8 @@ const privacy = [
         'Bestätigungsmails zu schicken. Verschickt werden diese Mails über '
         'den Mailserver unseres Mailanbieters do.de, eines Dienstes der '
         'Greenmark IT GmbH, Leinstraße 3, 31061 Alfeld (Leine), Deutschland, '
-        'der dazu deine E-Mail-Adresse und den Inhalt der Mail erhält. Über '
+        'der dazu deine E-Mail-Adresse und den Inhalt der Mail erhält. Mit '
+        'ihm besteht ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO). Über '
         'denselben Anbieter empfangen und speichern wir E-Mails an $_mail. '
         'Die Adresse '
         'wird anderen Spielern '
@@ -212,7 +214,7 @@ const privacy = [
         'Landesbeauftragte für Datenschutz und Informationsfreiheit '
         'Nordrhein-Westfalen.',
   ),
-  LegalBlock(null, '\nStand: 28. Oktober 2026'),
+  LegalBlock(null, '\nStand: 29. Dezember 2026'),
 ];
 
 // English reading copies of the texts above, shown in the game when English is
@@ -227,7 +229,7 @@ const _ownerEn =
 
 const imprintEn = [
   LegalBlock('Information pursuant to § 5 DDG', _ownerEn),
-  LegalBlock('Contact', 'E-mail: $_mail'),
+  LegalBlock('Contact', 'E-mail: $_mail\nPhone: $_phone'),
   if (vatId != '')
     LegalBlock(
       'VAT ID',
@@ -351,7 +353,8 @@ const privacyEn = [
         'confirmation mails. These mails are sent through the mail server of '
         'our mail provider do.de, a service of Greenmark IT GmbH, '
         'Leinstraße 3, 31061 Alfeld (Leine), Germany, which receives your '
-        'e-mail address and the content of the mail for this purpose. E-mails '
+        'e-mail address and the content of the mail for this purpose. A data '
+        'processing agreement is in place with it (Art. 28 GDPR). E-mails '
         'to $_mail are received and stored through the same provider. The '
         'address '
         'is never shown to other players, only your call sign appears '
@@ -396,6 +399,132 @@ const privacyEn = [
     null,
     '\nAs of: 28 October 2026\n\nThis is an English reading copy. The German '
     'text is binding.',
+  ),
+];
+
+// The rules of the game: what others see (call signs, behaviour in public
+// rooms), how to report something and what we do about it.
+
+const rules = [
+  LegalBlock(
+    'Wofür die Regeln gelten',
+    'Diese Regeln gelten für Panzergefecht im Browser und in allen Apps. '
+        'Anbieter ist Daniel Bocksteger, Kalkar IT Solutions, die Anschrift '
+        'steht im Impressum. Für Download und Käufe gelten zusätzlich die '
+        'Bedingungen von Apple bzw. Google.',
+  ),
+  LegalBlock(
+    'Dein Rufname',
+    'Deinen Rufnamen sehen andere in der Runde, in der Raumliste und in der '
+        'Bestenliste. Nicht erlaubt sind Rufnamen, die\n'
+        '• jemanden beleidigen, bedrohen oder herabsetzen,\n'
+        '• zu Hass oder Gewalt aufrufen oder verbotene Kennzeichen und '
+        'Parolen verwenden,\n'
+        '• sexuelle Inhalte haben,\n'
+        '• private Angaben enthalten oder vorgeben, jemand anderes zu sein,\n'
+        '• für etwas werben.',
+  ),
+  LegalBlock(
+    'Fair spielen',
+    'Spiele ohne Programme oder Eingriffe, die dir einen Vorteil '
+        'verschaffen, und nutze Fehler im Spiel nicht aus. Störe weder die '
+        'Runden anderer noch die Server.',
+  ),
+  LegalBlock(
+    'Etwas melden',
+    'Fällt dir ein Rufname oder ein Verhalten auf, das gegen diese Regeln '
+        'oder ein Gesetz verstößt, schreib an $_mail. Nenn uns den '
+        'Rufnamen, wann und wo du ihn gesehen hast und was dich stört. Ein '
+        'Mensch sieht sich jede Meldung an, und wir antworten dir.',
+  ),
+  LegalBlock(
+    'Was wir tun können',
+    'Bei einem Verstoß können wir einen Rufnamen ändern, Einträge aus der '
+        'Bestenliste nehmen oder ein Konto sperren oder löschen, je nachdem, '
+        'wie schwer er wiegt. Kennen wir deine E-Mail-Adresse, schreiben wir '
+        'dir, was wir getan haben und warum. Hältst du das für falsch, '
+        'antworte uns, dann prüfen wir es noch einmal.',
+  ),
+  LegalBlock(
+    'Verfügbarkeit und Haftung',
+    'Wir entwickeln das Spiel weiter, Funktionen können dazukommen, sich '
+        'ändern oder wegfallen, und die Server können zeitweise nicht '
+        'erreichbar sein.\n\n'
+        'Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei '
+        'Verletzung von Leben, Körper oder Gesundheit und nach dem '
+        'Produkthaftungsgesetz. Bei leichter Fahrlässigkeit haften wir nur, '
+        'wenn wir eine Pflicht verletzen, auf deren Erfüllung du vertrauen '
+        'darfst, und dann nur für den vorhersehbaren, typischen Schaden. '
+        'Deine gesetzlichen Rechte bei Käufen bleiben unberührt.',
+  ),
+  LegalBlock(
+    'Änderungen und Recht',
+    'Ändern wir diese Regeln, steht die neue Fassung hier. Es gilt '
+        'deutsches Recht; lebst du als Verbraucher in einem anderen Land, '
+        'behältst du den Schutz der dort zwingenden Vorschriften.',
+  ),
+  LegalBlock(null, '\nStand: 29. Dezember 2026'),
+];
+
+const rulesEn = [
+  LegalBlock(
+    'What the rules cover',
+    'These rules apply to Panzergefecht in the browser and in all apps. The '
+        'provider is Daniel Bocksteger, Kalkar IT Solutions; the address is '
+        'in the legal notice. For downloads and purchases the terms of Apple '
+        'or Google apply as well.',
+  ),
+  LegalBlock(
+    'Your call sign',
+    'Others see your call sign in the round, in the room list and on the '
+        'leaderboard. Call signs must not\n'
+        '• insult, threaten or degrade anyone,\n'
+        '• call for hatred or violence or use banned symbols and slogans,\n'
+        '• have sexual content,\n'
+        '• contain private details or pretend to be someone else,\n'
+        '• advertise anything.',
+  ),
+  LegalBlock(
+    'Play fair',
+    'Play without programs or tampering that give you an advantage, and do '
+        'not exploit bugs in the game. Disrupt neither the rounds of others '
+        'nor the servers.',
+  ),
+  LegalBlock(
+    'Reporting something',
+    'If you notice a call sign or behaviour that breaks these rules or the '
+        'law, write to $_mail. Tell us the call sign, when and where you saw '
+        'it and what is wrong with it. A person looks at every report, and '
+        'we answer you.',
+  ),
+  LegalBlock(
+    'What we can do',
+    'If the rules are broken, we can change a call sign, take entries off '
+        'the leaderboard or block or delete an account, depending on how '
+        'serious it is. If we know your e-mail address, we tell you what we '
+        'did and why. If you think that is wrong, reply to us and we will '
+        'check it again.',
+  ),
+  LegalBlock(
+    'Availability and liability',
+    'We keep developing the game; features can be added, change or go, and '
+        'the servers can be unreachable at times.\n\n'
+        'We are liable without limit for intent and gross negligence, for '
+        'injury to life, body or health and under the German Product '
+        'Liability Act. For slight negligence we are liable only if we '
+        'breach a duty you may rely on, and then only for the foreseeable, '
+        'typical damage. Your statutory rights for purchases stay unaffected.',
+  ),
+  LegalBlock(
+    'Changes and law',
+    'If we change these rules, the new version is published here. German law '
+        'applies; if you live in another country as a consumer, you keep the '
+        'protection of its mandatory rules.',
+  ),
+  LegalBlock(
+    null,
+    '\nAs of: 29 December 2026\n\nThis is an English reading copy. The '
+    'German text is binding.',
   ),
 ];
 
