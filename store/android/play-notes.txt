@@ -1,6 +1,6 @@
 <de-DE>
-Ein Sieg gegen andere zählt für die Wertung erst, wenn auch das Spiel des Unterlegenen die Niederlage meldet. Wer gewonnen hat, bleibt Sieger, auch wenn danach noch eine Granate trifft. „Neues Spiel“ nimmt wieder alle im Raum mit, und viel mehr Räume können gleichzeitig spielen.
+Neu: das Kommandeur-Paket mit eigenen Tarnungen und Feldzeichen, Startwetter, Einsatzarchiv und Einsatzakte. Freiwillig, einmalig bezahlt und ohne Vorteil im Gefecht. Außerdem zählt eine gewonnene Runde gegen andere für die Wertung erst, wenn auch das Spiel des Unterlegenen die Niederlage meldet, und „Neues Spiel“ nimmt wieder alle im Raum mit.
 </de-DE>
 <en-US>
-A win over other people counts for the rating only once the loser's game reports the defeat as well. A winner stays the winner, even when a late shell still hits. NEW GAME takes everybody in the room along again, and many more rooms can play at the same time.
+New: the Commander pack with its own paints and tank marks, the opening weather, the replay archive and the service record. Optional, paid once and no advantage in battle. Also, a win over other people counts for the rating only once the loser's game reports the defeat as well, and NEW GAME takes everybody in the room along again.
 </en-US>

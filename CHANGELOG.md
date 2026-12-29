@@ -7,6 +7,13 @@ store texts for a release live in `store/ios/metadata/*/release_notes.txt`.
 The German version is [`CHANGELOG.de.md`](CHANGELOG.de.md); keep both in
 step, point for point.
 
+## 1.11.6 – 2026-12-29
+
+- The Commander pack is on sale in the test versions: its own paints and tank marks, the opening weather, the replay archive and the service record. Paid once, no advantage in battle; in TestFlight nothing is charged
+- After your first won round the game offers the pack once; after that it stays on the account page, with "Restore purchases" next to it
+- The website and the store texts name the one optional pack and are up to date again
+- The website links straight to the open test on Google Play; nobody has to join a group first any more
+
 ## 1.11.5 (36) – 2026-12-23
 
 - A win over other people counts for the rating only once the loser's game reports the defeat as well. Without that word, for example because somebody left early, your rating stays where it was; the rest of the round counts as before
