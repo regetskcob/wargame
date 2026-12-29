@@ -1,5 +1,3 @@
-otherLanguage: Deutsch
-platformsNote: Today in the browser, on iPhone, iPad and Apple Watch and in iMessage, on Android in beta. Mac, TVs and Wear OS are coming.
 imprint: Imprint
 privacy: Privacy
 imprintPath: en/legal-notice/
@@ -10,24 +8,6 @@ licenses: Licences
 notFoundTitle: No tank here
 notFoundText: This page does not exist. Back to the start or straight into battle.
 home: Back to the start
-shot-01-gefecht: A town battle with two sticks and aim assist
-shot-02-verteidigung: "Defense: building guns at the base by the river"
-shot-03-fahrzeuge: Choosing the vehicle and its camouflage
-shot-04-modi: The start page with the four ways to play
-device-web: In the browser
-device-web-text: Right away on any computer, nothing to install, no sign-up, with keyboard, controller or phone.
-device-phone: Phone and tablet
-device-phone-text: iPhone and iPad, Android phones and tablets soon on Google Play. Two thumb sticks that appear wherever your thumb lands, or a game controller, on a tablet also two players on a split screen.
-device-gamepad: Phone as controller
-device-gamepad-text: Scan a QR code and your phone steers your tank in the browser, on a tablet or soon on the TV. With two phones you play two on one screen.
-device-chat: iMessage
-device-chat-text: Invite right from the chat. The bubble opens the same room for everyone, for two for defense, the duel or Last Tank Standing, in a group for Last Tank Standing or capture the flag. After the round the result shows in the bubble.
-device-watch: Apple Watch
-device-watch-text: A game of its own on your wrist. The Digital Crown steers, the tank aims and fires by itself. Soon on round Wear OS watches through Google Play.
-device-tv: TV · soon
-device-tv-text: On the big screen with the remote, a controller or your phone, two players on a split screen or in the base duel. Apple TV is coming to the App Store soon, Android TV, Google TV and Fire TV with the Android app.
-device-mac: Mac · soon
-device-mac-text: Full screen with keyboard or a game controller, with two controllers also two players on a split screen. The same app as on iPhone and iPad, coming to the Mac App Store soon.
 betaTitle: Test it early
 betaLead: The apps are in beta. Want to be there early? Play them now and help with the finishing touches.
 beta-ios: iPhone and iPad
@@ -37,7 +17,6 @@ beta-android: Android
 beta-android-text: In the open test on Google Play, for any Google account.
 beta-android-link: Become a tester and install
 support: Support
-supportTitle: Support
 supportLead: Found a bug, have a question or an idea? Write to us, we answer by e-mail.
 supportTopic: What is it about?
 supportTopics: Report a bug|Question about the game|Account and data|Idea or wish|Something else
@@ -54,67 +33,26 @@ supportMailSubject: Panzergefecht support
 supportMailTopic: Topic
 supportMailDevice: Device
 supportMailCallSign: Call sign
-play: Play now
-getApp: Get the app
+play: Play
+getApp: App for phone and tablet
 skip: Skip to content
-menu: Site navigation
-sender: a product by Kalkar IT Solutions
-nav-modes: Modes
-nav-devices: Devices
-nav-beta: Beta
-devices-title: On every screen, in one room.
 store-ios: Get it on the App Store
 store-android: Get it on Google Play
-fair-price: Price
-fair-price-text: Free, in the browser and in the apps. One optional pack in the apps, paid once, with no advantage in battle.
-fair-account: Sign-up
-fair-account-text: None. Start right away as a guest; an account by e-mail only keeps rank and leaderboard on every device.
-fair-delete: Account
-fair-delete-text: Delete it yourself in the game at any time.
-shot-tv: A town battle on the TV
-shot-mac: "Defense on the Mac: guns at the base"
-shot-ipad: The waiting room on the iPad with room code and vehicle choice
-shot-watch: Battle on the Apple Watch
-notFoundKennung: 404 — Page not found
 supportHeadline: We are here to help.
-support-kennung: Write
 supportFormTitle: Your message to us
 supportSentShort: Ready
 supportMailTerm: E-mail
 supportAccountTerm: Account
-headerAlt: Panzergefecht on a laptop, iPad, Android tablet, a TV with a phone as its controller, iPhone, Android phone, Wear OS watch and Apple Watch
-maintenance-kennung: Maintenance · Moving to panzergefecht.de
 maintenance-title: A short ceasefire.
 maintenance-text: Panzergefecht is moving to its own address, **panzergefecht.de**. While the move is under way, the game and this page rest; it will be back shortly. The apps for iPhone, iPad and Android keep running, and your account stays as it is.
 maintenance-mail: Write to support
 changelog: Changelog
-changelog-kennung: Changelog
 changelogHeadline: What is new.
 changelogNext: Next beta
-changelogSoon: In the works
 changelogLead: What the latest versions of the apps brought, newest first. The game in the browser is always up to date.
-open-kennung: Open source
 open-title: Built in the open, to read along.
-open-code: Code
 open-code-text: "All the source under the MIT licence: [on GitHub](https://github.com/regetskcob/wargame)."
-open-flutter: Flutter
-open-flutter-text: One Dart code base for browser, phone, Mac, television and watch, a showcase of what Flutter can do.
-open-costs: Costs
-open-costs-text: The game stays free. One optional pack in the apps pays for server, domain and hosting.
-playNote: In the browser, nothing to install
-mode-battle: Battle
-mode-battle-text: Last tank wins, against CPU or friends.
-mode-defense: Defense
-mode-defense-text: Hold the base against waves as a squad.
-mode-flag: Capture the flag
-mode-flag-text: "Red against Blue: take the other flag."
-mode-couch: Two on one screen
-mode-couch-text: One screen, a gamepad or phone in each hand.
-fairLine: Free · no sign-up · no ads, no tracking
 close: Close
-picturesTitle: Panzergefecht in pictures
-fairTitle: Played fair
-getAppNote: iPhone, iPad and Android, in beta
-about: About the game
-hint: Drive left, aim right, last tank wins.
-pictures: See pictures
+playNow: Play right in the browser
+more: Read more
+disclaimer: Panzergefecht has no connection to any armed forces or vehicle manufacturer.

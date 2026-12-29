@@ -1,9 +1,13 @@
-{{- /* Foot of a Panzergefecht page: Horizont's feld/foot.html with Kalkar IT
-  Solutions as the sender (mark kalkar-it, link kalkar-it.de) instead of
-  regetskcob. Business pages never point at regetskcob.de. */ -}}
-<footer class="hz-feld-foot">
-  {{ partial "horizont/lockup.html" (dict "product" "kalkar-it" "label" (.sender | default "ein Produkt von Kalkar IT Solutions") "href" "https://kalkar-it.de/") }}
-  {{- with .links }}
-  <span class="hz-feld-links">{{ range . }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}</span>
-  {{- end }}
+{{- /* The foot of every page. Impressum, privacy, rules and licences are written
+       by tool/legal_pages.dart, the licences in German only. */ -}}
+<footer class="fuss">
+  <p>
+    <a href="{{ "support/" | relLangURL }}">{{ i18n "support" }}</a>
+    <a href="{{ "changelog/" | relLangURL }}">{{ i18n "changelog" }}</a>
+    <a href="{{ i18n "rulesPath" | relURL }}">{{ i18n "rules" }}</a>
+    <a href="{{ i18n "imprintPath" | relURL }}">{{ i18n "imprint" }}</a>
+    <a href="{{ i18n "privacyPath" | relURL }}">{{ i18n "privacy" }}</a>
+    <a href="{{ "lizenzen/" | relURL }}">{{ i18n "licenses" }}</a>
+  </p>
+  <p class="klein">{{ i18n "disclaimer" }}<br>{{ (resources.Get "store/metadata/copyright.txt").Content | strings.TrimSpace }} · <a href="https://kalkar-it.de/">Kalkar IT Solutions</a></p>
 </footer>

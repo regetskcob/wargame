@@ -24,9 +24,8 @@ When Apple and Google have approved the builds and the apps go public:
 - `site/hugo.toml`: set `[params.stores]` `appStore` and `googlePlay` (the
   layout shows them as soon as they are set) and remove `[params.beta]`,
   which hides the links to TestFlight and the open test.
-- `site/i18n/*.yaml`: `platformsNote`, `hero-kennung`, `device-*-text` and
-  the "bald"/"soon" labels to what really is in the stores; the
-  `secondary` button of the hero points to the stores instead of `#beta`.
+- `site/i18n/*.yaml`: `betaTitle` and `betaLead`, the head of the sheet with
+  the ways into the apps, to words for the stores.
 - Only name Apple TV, Mac, Watch and Wear OS in the store texts once each
   was played on real hardware (decided 2026-10).
 

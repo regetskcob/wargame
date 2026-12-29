@@ -1,0 +1,57 @@
+# The landing page in English (layouts/home.html), same shape as de.yaml.
+opening:
+  title: Last tank standing wins.
+  text: Drive left, aim right. Drop the room code in your group chat and you are rolling within a minute.
+  facts: No ads and no sign-up.
+
+vehicles:
+  label: Vehicles
+  list:
+    - { name: Spitzmaus, image: f-spitzmaus, speed: 1.5, text: "is the fastest. It hits hard but cannot take much." }
+    - { name: Fuchs, image: f-fuchs, speed: 1.35, text: "runs on wheels, turns quickly and is gone again." }
+    - { name: Hermelin, image: f-hermelin, speed: 1.05, text: "does a bit of everything. A good tank to start with." }
+    - { name: Habicht, image: f-habicht, speed: 1.05, text: "brings down helicopters and jets with two barrels." }
+    - { name: Keiler, image: f-keiler, speed: 0.95, text: "takes its time and shrugs off a lot." }
+    - { name: Igel, image: f-igel, speed: 1.1, text: "fires four rockets at once. Up close that hurts." }
+
+features:
+  - scene: feld
+    title: The field keeps shrinking.
+    text: The closed zone drives you together until only one is left.
+    more: You fight in the desert, in snow, in town, in mountain forest and on islands, and rain and fog cut your view. Every rank brings new vehicles, nine in all.
+    images: [{ name: gefecht, alt: "A battle from above: three tanks in the field while the closed zone draws in" }]
+  - scene: raum
+    title: Send the code, start driving.
+    text: Up to four people in one room, free for all or red against blue.
+    more: Invite by link, code or QR code, on the iPhone also straight from iMessage. App and browser play in the same room, and the computer fills in for whoever is missing. In capture the flag you bring the other side's flag to your own base, and latecomers watch first.
+    images: [{ name: i-raum, alt: "Playing with others: open a room, fill up with CPU tanks, free for all or in teams" }]
+  - scene: halten
+    title: Hold the base together.
+    text: Build guns along the road and beat back eight waves. Hold out and the watchtower grows into a fortress.
+    more: It is tower defense, alone or as four. If wave 8 was not enough you simply carry on, and in the end there is a citadel.
+    images: [{ name: verteidigung, alt: "Defense in wave 3 of 8: enemies roll in on the road, the build menu below" }]
+  - scene: sofa
+    title: Two of you on the TV.
+    text: Two controllers, half the screen each. One short? Use your phone.
+    more: It works on Apple TV, iPad, Mac and in the browser. Pair the phone by QR code and it shows the sticks. In the duel two bases face each other, and whoever loses theirs first has lost.
+    images:
+      - { name: t-zuzweit, alt: "Split screen: player 1 on the left, player 2 on the right, both with a controller" }
+      - { name: q-controller, device: iphone-quer, alt: "The phone as a controller with one stick to drive and one to aim" }
+  - scene: bahn
+    form: handy
+    title: One round on the train.
+    text: The controls appear wherever your thumb lands. On easy the turret helps you aim.
+    more: A round takes a few minutes and works alone against the computer too, upright or sideways.
+    images: [{ name: h-gefecht, alt: "A battle on the iPhone with two sticks" }]
+  - scene: uhr
+    form: uhr
+    title: And one on your wrist.
+    text: On the Apple Watch you steer with the crown. The tank drives and fires by itself.
+    more: All four ways to play run on the watch as well, there against the computer. With the account from your iPhone every round counts for your rank.
+    images:
+      - { name: u-gefecht, alt: "A battle in the snow on the Apple Watch, three tanks left" }
+      - { name: u-verteidigung, alt: "Defense on the Apple Watch in wave 3 of 8" }
+
+price:
+  title: No ads. No subscription.
+  text: Play right away as a guest, with an account you keep rank and badges. If you like, buy the Commander pack in the app once for €4.99, with its own paints and tank marks. It brings no advantage in battle.

@@ -134,8 +134,8 @@ What on the site belongs to the original and must change:
 | Imprint (owner, address, mail), privacy notice, licence terms | [`lib/src/legal/legal_text.dart`](../lib/src/legal/legal_text.dart), written as pages by [`tool/legal_pages.dart`](../tool/legal_pages.dart) and shown in the game |
 | Support mail, beta links, store links, `openSource` switch | `params` in [`site/hugo.toml`](../site/hugo.toml) |
 | Base URL for `hugo server` | `baseURL` in `site/hugo.toml` (the workflow overrides it) |
-| Landing page texts, sender line | [`site/content/`](../site/content), [`site/i18n/`](../site/i18n) |
-| Link to the owner's other sites | [`site/layouts/baseof.html`](../site/layouts/baseof.html) |
+| Landing page texts | [`site/data/landing/`](../site/data/landing), [`site/i18n/`](../site/i18n) |
+| Link to the owner's other sites | [`site/layouts/_partials/foot.html`](../site/layouts/_partials/foot.html) |
 | Store texts and screenshots the page shows | `store/ios/` (mounted by `site/hugo.toml`) |
 | Page title, description, web app name and icons | [`web/index.html`](../web/index.html), [`web/manifest.json`](../web/manifest.json), [`web/icons/`](../web/icons) |
 
@@ -264,7 +264,7 @@ write your own. Their READMEs describe the layout the tools expect.
 | Game address | `WEB_URL` default in `env.dart` and `APP_WEB_URL` in `apple/App.xcconfig` (the web build sets it itself) | own domain |
 | Custom domain | GitHub Pages settings | own domain |
 | Imprint, privacy, licence page | `lib/src/legal/legal_text.dart` | anything published |
-| Landing page | `site/hugo.toml` (`params`), `site/content/`, `site/i18n/`, `site/layouts/baseof.html` | anything published |
+| Landing page | `site/hugo.toml` (`params`), `site/data/landing/`, `site/i18n/`, `site/layouts/_partials/foot.html` | anything published |
 | Name and icon | `Info.plist` files, `AndroidManifest.xml`, `macos/Runner/Configs/AppInfo.xcconfig`, `web/`, `lib/src/l10n/l10n.dart`, icon folders from `tool/store/horizont_icons.py` | anything published |
 | Bundle ids | see [Name, ids and links](#name-ids-and-links) | apps |
 | App group, URL scheme, link domain | `APP_GROUP`, `APP_URL_SCHEME`, `APP_LINK_DOMAIN` in `apple/App.xcconfig`; the old domain in the `*.entitlements` (iOS, Mac); `store/ios/apple-app-site-association` | iOS, Mac |

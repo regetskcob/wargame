@@ -1,0 +1,7 @@
+{{- /* The opening of a page beside the landing page: its title on the sand of the
+       battlefield. title, text, play (true: the button into the game). */ -}}
+<header class="kopf">
+  <h1>{{ .title }}</h1>
+  {{- with .text }}<p>{{ . | markdownify }}</p>{{ end }}
+  {{- if .play }}<p class="wege"><a class="knopf" href="{{ "play/" | relURL }}">{{ i18n "playNow" }}</a><a class="link" href="{{ "" | relLangURL }}">{{ i18n "home" }}</a></p>{{ end }}
+</header>

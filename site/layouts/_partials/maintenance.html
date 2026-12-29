@@ -4,8 +4,7 @@
   under play/ instead of the game, too. Impressum, privacy and licences stay
   as they are, linked from the foot.
 */ -}}
-{{ partial "horizont/feld/hero.html" (dict
-  "kennung" (i18n "maintenance-kennung")
+{{ partial "opening.html" (dict
   "title" (i18n "maintenance-title")
-  "text" (i18n "maintenance-text")
-  "secondary" (dict "label" (i18n "maintenance-mail") "url" (printf "mailto:%s" site.Params.supportMail))) }}
+  "text" (i18n "maintenance-text")) }}
+<p class="mail"><a class="knopf" href="mailto:{{ site.Params.supportMail }}">{{ i18n "maintenance-mail" }}</a></p>

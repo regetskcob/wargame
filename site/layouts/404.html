@@ -1,8 +1,6 @@
 {{ define "main" }}
-{{ partial "horizont/feld/hero.html" (dict
-  "kennung" (i18n "notFoundKennung")
+{{ partial "opening.html" (dict
   "title" (i18n "notFoundTitle")
   "text" (i18n "notFoundText")
-  "primary" (dict "label" (i18n "play") "url" ("play/" | relURL))
-  "secondary" (dict "label" (i18n "home") "url" ("" | relLangURL))) }}
+  "play" true) }}
 {{ end }}

@@ -1,7 +1,6 @@
 {{ define "main" }}
 {{- $mail := site.Params.supportMail -}}
-{{ partial "horizont/feld/hero.html" (dict
-  "kennung" (printf "%s · %s" (partial "store.html" "name") (i18n "supportTitle"))
+{{ partial "opening.html" (dict
   "title" (i18n "supportHeadline")
   "text" (i18n "supportLead")) }}
 
@@ -9,7 +8,6 @@
    writes the request into a mail and opens it in the visitor's mail app.
    No server and no form service sees what is typed here. */}}
 <section class="pz-page" aria-labelledby="support-form-title">
-  {{ partial "horizont/kennung.html" (dict "text" (i18n "support-kennung") "tag" "p") }}
   <div>
     <h2 id="support-form-title">{{ i18n "supportFormTitle" }}</h2>
     <form class="pz-form" id="support" action="mailto:{{ $mail }}" method="get">
@@ -35,7 +33,7 @@
         <span class="hz-help" id="message-hint">{{ i18n "supportMessageHint" }}</span>
       </div>
       <div>
-        <button class="hz-button hz-button--primary" type="submit">{{ i18n "supportSend" }}{{ partial "horizont/symbol.html" "arrow_forward" }}</button>
+        <button class="knopf" type="submit">{{ i18n "supportSend" }}</button>
       </div>
       <p class="pz-sent" role="status" hidden>{{ partial "horizont/badge.html" (dict "status" "positive" "label" (i18n "supportSentShort")) }} {{ i18n "supportSent" }}</p>
     </form>

@@ -12,13 +12,11 @@
   {{- if findRE `^\d+\.\d+` $head }}{{ $versions = $versions | append . }}{{ end -}}
   {{- if findRE `^(Unreleased|Unveröffentlicht)\s*$` $head }}{{ $next = . }}{{ end -}}
 {{- end }}
-{{ partial "horizont/feld/hero.html" (dict
-  "kennung" (printf "%s · %s" (partial "store.html" "name") (i18n "changelog"))
+{{ partial "opening.html" (dict
   "title" (i18n "changelogHeadline")
   "text" (i18n "changelogLead")) }}
 {{- with $next }}
 <section class="pz-page pz-changes" id="beta">
-  {{ partial "horizont/kennung.html" (dict "text" (i18n "changelogSoon") "tag" "p") }}
   <div>
     <h2>{{ i18n "changelogNext" }}</h2>
     {{ delimit (after 1 (split . "\n")) "\n" | markdownify }}
@@ -33,7 +31,7 @@
   {{- /* The files carry ISO dates (werkbank standard); German readers get 29.10.2026. */}}
   {{- $date := delimit (after 1 (split $head " – ")) " – " -}}
   {{- if and (eq site.Language.Lang "de") (findRE `^\d{4}-\d{2}-\d{2}$` $date) }}{{ $date = time.Format "02.01.2006" (time.AsTime $date) }}{{ end }}
-  {{ partial "horizont/kennung.html" (dict "text" $date "tag" "p") }}
+  <p class="datum">{{ $date }}</p>
   <div>
     <h2>{{ $title }}</h2>
     {{ delimit (after 1 $lines) "\n" | markdownify }}

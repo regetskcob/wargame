@@ -1,0 +1,20 @@
+{{- /* A screenshot of the language of the page in its device: bild (name, alt, quelle, lage, geraet),
+       sizes, class, zuerst. Without "geraet" the shape of the picture tells the
+       device; "ohne" (also as rahmen) leaves the bare picture. */ -}}
+{{- $pfad := printf "landing/%s/%s.webp" site.Language.Lang .bild.name -}}
+{{- $b := resources.Get $pfad -}}
+{{- if not $b }}{{ errorf "landing: %s is missing" $pfad }}{{ end -}}
+{{- $r := div (float $b.Width) $b.Height -}}
+{{- $art := "ohne" -}}
+{{- if lt $r 0.6 }}{{ $art = "iphone" }}{{ else if lt $r 1 }}{{ $art = "uhr" }}{{ else if lt $r 1.5 }}{{ $art = "tablet" }}{{ else if lt $r 1.7 }}{{ $art = "laptop" }}{{ else if lt $r 2 }}{{ $art = "fernseher" }}{{ end -}}
+{{- $art = .rahmen | default (.bild.device | default $art) -}}
+<figure class="bild {{ .class }}">
+{{- if eq $art "ohne" -}}
+<img src="{{ $b.RelPermalink }}"
+{{- if gt $b.Width 1100 }}{{ $k := $b.Resize "1000x webp q78" }} srcset="{{ $k.RelPermalink }} 1000w, {{ $b.RelPermalink }} {{ $b.Width }}w" sizes="{{ .sizes }}"{{ end }} width="{{ $b.Width }}" height="{{ $b.Height }}" alt="{{ .bild.alt }}"
+{{- with .bild.lage }} style="object-position: {{ . | safeCSS }}"{{ end }}
+{{- if .zuerst }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
+{{- else -}}
+{{ partial "landing/geraet.html" (dict "art" $art "bild" $b "alt" .bild.alt "sizes" .sizes "lage" .bild.lage "zuerst" .zuerst "leiste" .bild.leiste) }}
+{{- end }}{{ with .bild.quelle }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
+{{- /**/ -}}

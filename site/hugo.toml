@@ -22,9 +22,9 @@ enableRobotsTXT = false
     [languages.en.params]
       store = 'en-US'
 
-# Store texts and screenshots are used straight from where the apps keep
-# them, so the page follows every store update without copies. The device
-# frames, fonts, colours and the Feldseite layout come from Horizont, the
+# Store texts are used straight from where the apps keep them, so the page
+# follows every store update without copies. The fonts and the components of
+# the support form come from Horizont, the
 # design system, as a Hugo module pinned to a tag (go.mod, go.sum). Bump it
 # with: hugo mod get github.com/regetskcob/horizont@vX.Y.Z
 [module]
@@ -41,20 +41,8 @@ enableRobotsTXT = false
     source = '../store/ios/metadata'
     target = 'assets/store/metadata'
   [[module.mounts]]
-    source = '../store/ios/screenshots'
-    target = 'assets/store/screenshots'
-  [[module.mounts]]
     source = '../store/ios/header'
     target = 'assets/store/header'
-  [[module.mounts]]
-    source = '../store/macos/screenshots'
-    target = 'assets/store/mac'
-  [[module.mounts]]
-    source = '../store/tvos/screenshots'
-    target = 'assets/store/tv'
-  [[module.mounts]]
-    source = '../store/watchos/screenshots'
-    target = 'assets/store/watch'
   [[module.mounts]]
     source = '../assets/images'
     target = 'assets/game'
