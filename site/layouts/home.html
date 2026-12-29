@@ -60,8 +60,8 @@
     <nav class="pz-actions" aria-label="{{ i18n "about" }}">
       <button type="button" data-open="pz-about">{{ partial "horizont/symbol.html" "info" }}<span>{{ i18n "about" }}</span></button>
       <a href="{{ "support/" | relLangURL }}">{{ partial "horizont/symbol.html" "help" }}<span>{{ i18n "support" }}</span></a>
-      <a href="{{ "datenschutz/" | relURL }}">{{ partial "horizont/symbol.html" "shield" }}<span>{{ i18n "privacy" }}</span></a>
-      <a href="{{ "impressum/" | relURL }}">{{ partial "horizont/symbol.html" "description" }}<span>{{ i18n "imprint" }}</span></a>
+      <a href="{{ i18n "privacyPath" | relURL }}">{{ partial "horizont/symbol.html" "shield" }}<span>{{ i18n "privacy" }}</span></a>
+      <a href="{{ i18n "imprintPath" | relURL }}">{{ partial "horizont/symbol.html" "description" }}<span>{{ i18n "imprint" }}</span></a>
       {{- with $other }}
       <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}" data-lang-switch>{{ partial "horizont/symbol.html" "translate" }}<span>{{ .Language.Label }}</span></a>
       {{- end }}

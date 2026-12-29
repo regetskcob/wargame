@@ -14,6 +14,7 @@ gepflegt.
 - Nach deiner ersten gewonnenen Runde bietet das Spiel das Paket einmal an; danach steht es auf der Kontoseite, mit „Käufe wiederherstellen“ daneben
 - Website und Store-Texte nennen das eine freiwillige Paket und sind wieder aktuell
 - Die Website führt direkt zum offenen Test bei Google Play; einer Gruppe muss vorher niemand mehr beitreten
+- Spielregeln für Rufnamen und faires Spiel samt Meldeweg, im Spiel und auf der Website; das Impressum nennt eine Telefonnummer, und die Rechtsseiten gibt es auch auf Englisch
 
 ## 1.11.5 (36) – 2026-12-23
 

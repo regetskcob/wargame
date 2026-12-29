@@ -13,6 +13,7 @@ step, point for point.
 - After your first won round the game offers the pack once; after that it stays on the account page, with "Restore purchases" next to it
 - The website and the store texts name the one optional pack and are up to date again
 - The website links straight to the open test on Google Play; nobody has to join a group first any more
+- Rules for call signs and fair play, with a way to report something, in the game and on the website; the legal notice names a phone number, and the legal pages are there in English too
 
 ## 1.11.5 (36) – 2026-12-23
 

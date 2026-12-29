@@ -2,6 +2,10 @@ otherLanguage: English
 platformsNote: Heute im Browser, auf iPhone, iPad und Apple Watch und in iMessage, auf Android in der Beta. Mac, Fernseher und Wear OS folgen.
 imprint: Impressum
 privacy: Datenschutz
+imprintPath: impressum/
+privacyPath: datenschutz/
+rules: Spielregeln
+rulesPath: regeln/
 licenses: Lizenzen
 notFoundTitle: Hier steht kein Panzer
 notFoundText: Diese Seite gibt es nicht. Zurück zum Start oder direkt ins Gefecht.

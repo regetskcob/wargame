@@ -6,9 +6,9 @@ import '../theme.dart';
 import 'panel.dart';
 import '../../l10n/l10n.dart';
 
-/// "Impressum · Datenschutz · Lizenzen" along the bottom edge of the welcome
-/// and the account page, where an account is made and the settings are not
-/// in reach. Everywhere else the three stand as rows in the settings
+/// "Impressum · Datenschutz · Spielregeln · Lizenzen" along the bottom edge of
+/// the welcome and the account page, where an account is made and the settings
+/// are not in reach. Everywhere else the four stand as rows in the settings
 /// ([legalRows]). Each opens its text in a dialog.
 class LegalLinks extends StatelessWidget {
   const LegalLinks({super.key});
@@ -27,6 +27,13 @@ class LegalLinks extends StatelessWidget {
     L10n.current == AppLang.de ? privacy : privacyEn,
   );
 
+  /// Opens the rules for call signs and fair play.
+  static void showRules(BuildContext context) => _show(
+    context,
+    tr('Spielregeln', 'Rules'),
+    L10n.current == AppLang.de ? rules : rulesEn,
+  );
+
   /// Opens the licence of the game, with the way on to its components'.
   static void showLicences(BuildContext context) => _show(
     context,
@@ -38,7 +45,7 @@ class LegalLinks extends StatelessWidget {
     ),
   );
 
-  /// The three as rows for the settings.
+  /// The four as rows for the settings.
   static List<Widget> legalRows(BuildContext context) => [
     ListTile(
       leading: const Icon(HorizontSymbols.description),
@@ -49,6 +56,11 @@ class LegalLinks extends StatelessWidget {
       leading: const Icon(HorizontSymbols.lock),
       title: Text(tr('Datenschutz', 'Privacy')),
       onTap: () => showPrivacy(context),
+    ),
+    ListTile(
+      leading: const Icon(HorizontSymbols.verifiedUser),
+      title: Text(tr('Spielregeln', 'Rules')),
+      onTap: () => showRules(context),
     ),
     ListTile(
       leading: const Icon(HorizontSymbols.info),
@@ -72,6 +84,11 @@ class LegalLinks extends StatelessWidget {
           TextButton(
             onPressed: () => showPrivacy(context),
             child: Text(tr('Datenschutz', 'Privacy'), style: style),
+          ),
+          Text('·', style: style),
+          TextButton(
+            onPressed: () => showRules(context),
+            child: Text(tr('Spielregeln', 'Rules'), style: style),
           ),
           Text('·', style: style),
           TextButton(
