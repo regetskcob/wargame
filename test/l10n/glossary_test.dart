@@ -131,6 +131,8 @@ void main() {
     ('site/content/support.en.md', 'en'),
     ('site/i18n/de.yaml', 'de'),
     ('site/i18n/en.yaml', 'en'),
+    ('site/data/landing/de.yaml', 'de'),
+    ('site/data/landing/en.yaml', 'en'),
   ]) {
     final file = File(path);
     if (file.existsSync()) {

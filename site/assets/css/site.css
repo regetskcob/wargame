@@ -1,54 +1,36 @@
-/* Panzergefecht landing page: own rules on top of Horizont (tokens.css and
-   components.css from the module, docs/web.md there). Only layout that the
-   Feldseite does not have, every value from the tokens. A template: {{ .ground }}
-   is the game's launch ground. */
+/* The pages beside the landing page and the launch screen of the game. A
+   template: {{ .ground }} is the game's launch ground. */
 
-html { background: var(--bg); scroll-behavior: smooth; }
-body { margin: 0; }
-img { max-width: 100%; }
+.leiste .marke a { padding: 8px 0; }
+.sprache { padding: 10px 0; text-decoration: none; }
+.sprache:hover { text-decoration: underline; text-underline-offset: 6px; }
+.wege button.link { border: 0; background: none; text-decoration: underline; cursor: pointer; }
+.apps { display: grid; gap: 32px; clear: both; }
+.apps p { display: grid; gap: 8px; justify-items: start; max-width: 46ch; }
+.apps .knopf { margin-top: 6px; }
+.fuss .klein { max-width: 64ch; color: #b4ba9e; }
+.fuss .klein a { padding: 0; margin: 0; }
 
-/* Skip link, visible on focus. */
-.pz-skip {
-  position: absolute; left: var(--s-16); top: var(--s-8); z-index: 10;
-  padding: var(--s-8) var(--s-12);
-  background: var(--surface); color: var(--text);
-  border: var(--line-hairline) solid var(--line-strong); border-radius: var(--r-6);
-  transform: translateY(-200%);
-}
-.pz-skip:focus { transform: none; }
+/* The opening: the title on the sand, as on the landing page. */
+.kopf { padding: clamp(40px, 6vw, 88px) var(--rand); border-bottom: 4px solid #ffb300; background: #cda664 radial-gradient(circle at 88% 20%, #bd9455 0 14%, transparent 14.2%); color: #231804; }
+.kopf h1 { max-width: 14ch; font-size: clamp(2.4rem, 7vw, 6rem); color: #6f4e22; }
+.kopf p { max-width: 46ch; margin-top: 18px; font-size: 1.1875rem; font-weight: 600; line-height: 1.45; }
+.mail { padding: 40px var(--rand); }
 
-/* Links in running text and facts: the accent's text colour. */
-.hz-feld-section p a, .hz-facts dd a, .pz-note a, .pz-dialog p a {
-  color: var(--accent-text);
-  text-underline-offset: 0.2em;
-}
-
-/* 100vw counts a classic scroll bar too: wide pictures would push the page
-   sideways by its width. */
-body.hz { overflow-x: clip; }
-
-/* Support: the form in the middle column, the other ways on the right,
-   in the grid of a Feldseite section. */
-.pz-page {
-  display: grid; grid-template-columns: 180px 1fr 1fr; gap: var(--s-32);
-  padding: var(--s-48) var(--s-32);
-  border-bottom: var(--line-hairline) solid var(--line);
-}
-.pz-page h2 { margin: 0 0 var(--s-24); font: 300 1.5rem/1.25 var(--font-serif); }
-.pz-page .hz-facts { --facts-term: 5.5rem; font-size: 0.875rem; }
-.pz-form { display: grid; gap: var(--s-16); max-width: var(--size-form); }
-.pz-form .hz-input { width: 100%; box-sizing: border-box; }
-.pz-form textarea.hz-input { min-height: calc(var(--size-touch) * 3); padding: var(--s-12); line-height: 1.5; resize: vertical; }
-.pz-sent { margin: 0; color: var(--text-muted); }
-
-/* The foot's closing lines: the rights note and the copyright. */
-.pz-note { padding: 0 var(--s-32) var(--s-32); color: var(--text-muted); }
-.pz-note p { margin: 0 0 var(--s-4); }
-
-/* Phones. */
-@container (max-width: 720px) {
-  .pz-page { grid-template-columns: 1fr; gap: var(--s-12); padding: var(--s-32) var(--s-16); }
-  .pz-note { padding: 0 var(--s-16) var(--s-32); }
+.pz-page { display: grid; gap: 32px clamp(32px, 5vw, 80px); padding: clamp(40px, 5vw, 72px) var(--rand); border-bottom: 1px solid #2f3a24; }
+.pz-page h2 { margin-bottom: 20px; font-size: clamp(1.6rem, 2.6vw, 2.4rem); }
+.pz-page a { text-underline-offset: 4px; }
+.pz-page .hz-facts { --facts-term: 5.5rem; }
+.pz-form { display: grid; gap: 16px; max-width: 560px; }
+.pz-form .hz-input { width: 100%; }
+.pz-form textarea.hz-input { min-height: 144px; padding: 12px; line-height: 1.5; resize: vertical; }
+.pz-form .knopf { border: 0; }
+.pz-sent { color: #b4ba9e; }
+.pz-changes ul { padding-left: 1.25em; display: grid; gap: 8px; max-width: 66ch; }
+.datum { color: #b4ba9e; font-variant-numeric: tabular-nums; }
+@media (min-width: 900px) {
+  .pz-page { grid-template-columns: minmax(0, 560px) minmax(0, 440px); }
+  .pz-changes { grid-template-columns: 180px minmax(0, 1fr); }
 }
 
 /* The game's launch screen over everything, after a press on play: the
@@ -63,173 +45,5 @@ body.hz { overflow-x: clip; }
 .launching .launch { opacity: 1; visibility: visible; transition: opacity var(--motion-base) var(--ease-standard); }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-}
-
-/* Changelog: the date on the left, the version and its points across the rest. */
-.pz-changes > div { grid-column: span 2; max-width: var(--size-reading, 42rem); }
-.pz-changes ul { margin: 0; padding-left: 1.25em; display: grid; gap: var(--s-8); }
-
-/* The landing page on one screen (home.html), built like the start page of
-   the app and like Bahnbaron's page: the battlefield fixed behind
-   everything, the name, one plate, the devices on their table and a hint
-   line, in one column that fits the window. No horizon line, no foot and
-   no scroll bar: a window too low for it all still scrolls, without one. */
-.pz-home { height: 100dvh; overflow: hidden; }
-.pz-home .hz-feld { max-width: none; height: 100%; container-type: normal; }
-.pz-home main { height: 100%; }
-.pz-field { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; background: var(--bg); }
-/* The world is dimmed at the edges and falls into the page's ground at the
-   foot, where the table stands. */
-.pz-stage::after {
-  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse at 50% 42%, transparent 40%, color-mix(in srgb, var(--bg) 45%, transparent) 100%),
-    linear-gradient(180deg, color-mix(in srgb, var(--bg) 45%, transparent), transparent 28%, transparent 66%, var(--bg) 100%);
-}
-.pz-stage {
-  position: relative;
-  height: 100%; box-sizing: border-box;
-  display: flex; flex-direction: column; align-items: center;
-  gap: clamp(8px, 2vh, 24px);
-  padding: max(16px, env(safe-area-inset-top)) 16px env(safe-area-inset-bottom);
-  overflow-y: auto; scrollbar-width: none;
-}
-.pz-stage::-webkit-scrollbar { display: none; }
-.pz-brand, .pz-plate, .pz-devices, .pz-hint { position: relative; z-index: 1; flex: none; }
-
-/* Name, plate and hint share the room above the devices and sit in its
-   middle; the devices stand on the bottom edge. */
-.pz-brand { text-align: center; margin-top: auto; }
-.pz-name { margin: 0; line-height: 0; }
-.pz-name img { width: auto; height: clamp(52px, 9vh, 110px); max-width: calc(100vw - 32px); object-fit: contain; }
-.pz-subtitle {
-  margin: 0; font: 600 clamp(1.05rem, 2.4vh, 1.4rem)/1.3 var(--font-sans);
-  color: var(--text);
-  text-shadow: 0 1px 2px var(--bg), 0 2px 10px color-mix(in srgb, var(--bg) 85%, transparent);
-}
-
-/* The plate of the start page: the play button in the accent, the apps
-   beside it in the plate's dark, the ways to play, the pledge and the
-   row of symbols. */
-.pz-plate {
-  width: min(100%, 580px); box-sizing: border-box;
-  padding: clamp(14px, 2vh, 20px);
-  border-radius: 28px;
-  background: color-mix(in srgb, var(--surface) 94%, transparent);
-  border: var(--line-hairline) solid var(--line);
-  box-shadow: 0 18px 50px rgb(0 0 0 / 0.45);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-}
-.pz-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.pz-button {
-  display: flex; align-items: center; gap: 14px;
-  width: 100%; box-sizing: border-box;
-  padding: clamp(10px, 1.6vh, 16px) 20px;
-  border: var(--line-hairline) solid var(--line-strong); border-radius: 22px;
-  background: var(--sunken); color: var(--text);
-  font: inherit; text-align: left; text-decoration: none; cursor: pointer;
-  transition: background var(--motion-fast) var(--ease-standard);
-}
-.pz-button .hz-symbol { font-size: 26px; color: var(--accent-text); flex: none; }
-.pz-button strong { display: block; font: 600 1.125rem/1.25 var(--font-sans); }
-.pz-button small { display: block; font-size: 0.875rem; line-height: 1.35; color: var(--text-muted); }
-.pz-button:hover { background: var(--accent-tint); }
-.pz-button:focus-visible { outline: var(--line-selection) solid var(--accent); outline-offset: 2px; }
-.pz-button--play { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.pz-button--play .hz-symbol, .pz-button--play small { color: inherit; }
-.pz-button--play small { opacity: 0.8; }
-.pz-button--play:hover { background: color-mix(in srgb, var(--accent) 88%, var(--text)); }
-.pz-button--play:focus-visible { outline-color: var(--text); }
-
-.pz-modes { list-style: none; margin: clamp(8px, 1.4vh, 14px) 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.pz-modes li {
-  display: flex; align-items: center; gap: 12px;
-  padding: clamp(6px, 1vh, 10px) 12px;
-  border: var(--line-hairline) solid var(--line); border-radius: 20px;
-  background: color-mix(in srgb, var(--sunken) 70%, transparent);
-}
-.pz-modes strong { display: block; font: 600 1rem/1.3 var(--font-sans); }
-.pz-modes small { display: block; font-size: 0.875rem; line-height: 1.35; color: var(--text-muted); }
-.pz-mode-icon {
-  flex: none; display: grid; place-items: center;
-  width: 36px; height: 36px; border-radius: 50%;
-  background: var(--accent-tint); color: var(--accent-text);
-}
-.pz-mode-icon .hz-symbol { font-size: 22px; }
-.pz-promise { margin: clamp(10px, 1.6vh, 14px) 0 0; text-align: center; font-weight: 600; font-size: 0.9375rem; color: var(--text); }
-.pz-actions { display: flex; justify-content: space-around; margin-top: clamp(6px, 1.2vh, 12px); }
-.pz-actions a, .pz-actions button {
-  display: flex; flex-direction: column; align-items: center; gap: 2px;
-  min-width: 60px; padding: 6px 4px;
-  border: 0; border-radius: 12px; background: none;
-  color: var(--text); font: inherit; font-size: 0.75rem; text-decoration: none; cursor: pointer;
-}
-.pz-actions a:hover, .pz-actions button:hover, .pz-actions a:focus-visible, .pz-actions button:focus-visible { background: var(--accent-tint); outline: none; }
-.pz-actions .hz-symbol { font-size: 24px; }
-
-/* The devices on their table, as tall as the window leaves room for. A
-   press opens the pictures. */
-.pz-devices { display: flex; justify-content: center; align-items: flex-end; width: 100%; margin-top: auto; }
-.pz-devices-open { display: block; max-width: 100%; line-height: 0; cursor: zoom-in; border-radius: var(--r-6); }
-.pz-devices-open picture { display: block; }
-.pz-devices-open:focus-visible { outline: var(--line-selection) solid var(--accent); outline-offset: 4px; }
-.pz-devices img { display: block; width: auto; max-width: 100%; height: auto; max-height: clamp(120px, 30vh, 340px); }
-.pz-hint {
-  margin: 0; font: 500 0.75rem/1.4 var(--font-mono); color: var(--text-muted);
-  text-align: center; text-wrap: balance;
-  text-shadow: 0 1px 6px var(--bg);
-}
-
-/* The dialogs for the apps and for the rest of what the game is. */
-.pz-dialog {
-  width: min(34rem, calc(100vw - 2 * var(--s-16)));
-  max-height: calc(100dvh - 2 * var(--s-16));
-  padding: var(--s-24);
-  border: var(--line-hairline) solid var(--line-strong);
-  border-radius: 28px;
-  background: var(--surface); color: var(--text);
-  box-sizing: border-box;
-}
-.pz-dialog--wide { width: min(46rem, calc(100vw - 2 * var(--s-16))); }
-.pz-dialog::backdrop { background: rgb(0 0 0 / 0.55); }
-.pz-dialog-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-16); margin-bottom: var(--s-12); }
-.pz-dialog h2 { margin: 0; font: 600 1.375rem/1.25 var(--font-sans); }
-.pz-dialog h3 { margin: var(--s-24) 0 var(--s-12); font: 600 1rem/1.35 var(--font-sans); }
-.pz-dialog p { margin: 0 0 var(--s-16); color: var(--text-muted); }
-.pz-dialog .hz-facts { font-size: 0.875rem; margin: 0 0 var(--s-16); }
-.pz-dialog-note { margin-top: var(--s-24); padding-top: var(--s-16); border-top: var(--line-hairline) solid var(--line); }
-.pz-dialog-note p { margin: 0 0 var(--s-4); }
-
-/* Narrow: the two buttons side by side with their names only. */
-@media (max-width: 520px) {
-  .pz-button { flex-direction: column; gap: 6px; padding: 12px 8px; text-align: center; border-radius: 18px; }
-  .pz-button strong { font-size: 0.9375rem; }
-  .pz-button small { display: none; }
-  .pz-actions { gap: 2px; }
-  .pz-actions a, .pz-actions button { min-width: 0; flex: 1 1 0; padding-inline: 2px; font-size: 0.625rem; line-height: 1.25; text-align: center; hyphens: auto; }
-  .pz-modes li { min-width: 0; gap: 8px; padding-inline: 8px; }
-  .pz-modes strong { font-size: 0.875rem; overflow-wrap: anywhere; }
-  .pz-mode-icon { width: 30px; height: 30px; }
-}
-@media (max-width: 520px) and (max-height: 700px) {
-  .pz-subtitle { display: none; }
-}
-/* Low or narrow windows (phones, small laptops): the ways to play without
-   their sentence. */
-@media (max-height: 840px), (max-width: 520px) {
-  .pz-modes small { display: none; }
-}
-@media (max-height: 640px) {
-  .pz-hint, .pz-subtitle { display: none; }
-  .pz-stage { gap: 8px; padding-top: 8px; }
-}
-@media (max-height: 540px) {
-  .pz-modes { display: none; }
-}
-@media (max-width: 640px) {
-  .pz-dialog { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; padding: var(--s-16) var(--s-16) calc(var(--s-16) + env(safe-area-inset-bottom)); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pz-plate { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .launch { transition: none; }
 }

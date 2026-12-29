@@ -402,59 +402,41 @@ standard runners for free, so there these limits matter less.
 ## Landing page
 
 `site/` is a small Hugo site, the page in front of the game at the root of
-<https://panzergefecht.de/>. It is built from Horizont, the maintainer's
-design system (<https://github.com/regetskcob/horizont>, web guide in its
-`docs/web.md`), and fits on one screen like the start page of the app,
-without scrolling down to the next part:
+<https://panzergefecht.de/>:
 
-- the battlefield behind everything, the world of the app's start page
-  (`lib/src/ui/widgets/start_backdrop.dart`) redrawn by
-  `site/assets/js/backdrop.js`: the forest ground, trees and three
-  vehicles on patrol in the ground the page leaves open, still with
-  reduced motion. The vehicles and the name in Playfair come from the
-  game's own code: `tool/site/backdrop_sprites.sh` draws them into
-  `site/assets/backdrop/` (run it again after a vehicle's look changes);
-- the name and the store subtitle over the world, and under them one
-  plate like Bahnbaron's: "Jetzt spielen" as the one yellow button beside
-  "App laden", the four ways to play (`mode-*` in `site/i18n/`), the
-  pledge in one line and a row of symbols for "Über das Spiel", support,
-  privacy, legal notice and the other language. There is no nav, no foot
-  and no sender line; a mono hint line sits under the plate;
-- every device on one table, pinned to the bottom edge at about a third
-  of the window (`devices.png` and `devices-narrow.png` in
-  `site/assets/header/<lang>/`, transparent, drawn by
-  `tool/store/landing.py` from the raw shots of `tool/release.sh shots`);
-  a press opens the store screenshots in Horizont's lightbox, in the order
-  of a round: start page, vehicle, battle, defense, then Mac, iPad and
-  watch. Name and plate take the room above it and give way first: the
-  sentences of the ways to play go below 840 px of height, the subtitle
-  and hint on low windows, the ways to play last;
-- the apps' betas and stores ("App laden") and every device, the pledge
-  and the store description's closing lines ("Über das Spiel") in two
-  dialogs.
+- it opens on a battlefield in the desert of the game: the first tank follows
+  the pointer and leaves its tracks, a click fires, the row of vehicles below
+  swaps it and says what each is like (`site/assets/js/landing.js`, still with
+  reduced motion until somebody clicks);
+- every feature is a scene with a look of its own (`.szene-*` in
+  `site/assets/css/landing.css`): two pictures of the game edge to edge, the
+  others in drawn devices (`site/assets/css/devices.css`). A press opens a
+  sheet with more about it, so the page itself stays short;
+- "App for phone and tablet" opens the ways into the apps: the store pages
+  once `[params.stores]` in `site/hugo.toml` has them, TestFlight and the open
+  test on Google Play.
 
-Retake the devices with only the scenes the picture needs:
+The words of the page live in `site/data/landing/<lang>.yaml`, buttons and
+labels in `site/i18n/`. The pictures are in `site/assets/landing/`: the
+vehicles for both languages, the screenshots per language. Most are cut from
+the store images (`store/<ios|macos|watchos>/screenshots/`), the phone as a
+controller is a raw shot:
 
 ```sh
-PHONE_SCENES="i_battle:battle i_defense:defense i_pad:pad" \
-TABLET_SCENES="p_battle:battle p_defense:defense" \
-TV_SCENES="tv_defense:defense" MAC_SCENES="m_battle:battle" \
-  tool/release.sh shots /tmp/raw ios ipad tv mac
-python3 tool/store/landing.py /tmp/raw
+PHONE_SCENES="i_pad:pad" tool/release.sh shots /tmp/raw ios
 ```
 
-The page stays dark on Panzergefecht's own "Gelände" neutrals
-(`data-product="panzergefecht" data-theme="dark"` on `<html>`); the signal
-yellow belongs to the play button alone.
+Support, changelog, 404 and the maintenance page open with the same sand
+(`site/layouts/_partials/opening.html`), and `tool/legal_pages.dart` gives the
+legal pages the same look.
 
 **Horizont as a Hugo module.** It is pinned to a tag in `site/go.mod` and
 `site/go.sum`. `site/hugo.toml` mounts its tokens, icon names, CSS,
 partials (`layouts/_partials/horizont/`), shortcodes and fonts as its
-`docs/web.md` says. The CSS is tokens, components, then
-`site/assets/css/site.css` with only the page's own layout, every value a
-Horizont variable. Layouts use the module's partials (`horizont/nav/*`, `horizont/feld/*`,
-`facts.html`, `symbol.html`, `lightbox.html`) and never copy their
-HTML. Hugo fetches the module with
+`docs/web.md` says. The page takes its fonts from there, and the tokens and
+components for the form and the facts of the support page. The page's own
+styles come after them: `base.css`, `landing.css`, `devices.css`, `site.css`.
+Hugo fetches the module with
 Go (`brew install go` is enough locally). To move to a newer Horizont, read
 its CHANGELOG, then:
 
@@ -462,30 +444,13 @@ its CHANGELOG, then:
 cd site && hugo mod get github.com/regetskcob/horizont@vX.Y.Z
 ```
 
-and check the page in both languages, from 360 × 640 to a wide screen
-(it must never scroll, and the devices must touch the bottom edge).
+and check the page in both languages, on a phone and on a wide screen.
 
-**Texts and pictures come from the App Store listing.** Name, subtitle,
-promotional text and description come from `store/ios/metadata/<lang>/`,
-the shots from `store/<ios|macos|tvos|watchos>/screenshots/`
-(mounts in `site/hugo.toml`). The store images carry a caption and a drawn
-device, so `site/layouts/_partials/shot-image.html` cuts the bare screen out
-of them for the lightbox (the rectangles in `site/data/screens.yaml`
-follow `tool/store/compose.py`; measure again if its layout changes),
-resized to WebP at build time. Of the description, the page uses only
-the loose paragraphs after its sections (`site/layouts/_partials/notes.html`):
-they close the "Über das Spiel" dialog. The ways to play are the page's
-own short lines, so that each fits one row of the plate.
-
-Only the page's own words live in `site/i18n/`, among them the devices
-section, since the store description is the iOS app's; `platformsNote`
-says what is out today and is the place to update when a platform ships.
-The "App laden" dialog lists the ways into the apps in the order they have to be
-taken: the store pages once `[params.stores]` in `site/hugo.toml` has
-them, then TestFlight, then for Android the tester group before the closed
-test on Google Play. German sits at the root, English under `en/`; a first
-visit follows the browser language, as the game does. The favicons are the
-web game's (`web/`).
+**From the App Store listing** come name, subtitle, promotional text and
+copyright (`store/ios/metadata/<lang>/`) and the picture for link previews
+(`store/ios/header/`), through mounts in `site/hugo.toml`. German sits at the
+root, English under `en/`; a first visit follows the browser language, as the
+game does. The favicons are the web game's (`web/`).
 
 **The play button** leads to `play/`, the game's start page. On the press
 the page lays the game's launch screen (ground and tank) over itself, the

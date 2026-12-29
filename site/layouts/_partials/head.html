@@ -1,5 +1,4 @@
 {{- $hz := hugo.Data.horizont -}}
-{{- $pz := $hz.color.product.panzergefecht -}}
 {{- $name := partial "store.html" "name" -}}
 {{- $subtitle := partial "store.html" "subtitle" -}}
 {{- $promo := partial "store.html" "promotional_text" -}}
@@ -7,8 +6,7 @@
 {{- $og := $header.Fill "1200x630 jpg Center" -}}
 <title>{{ if .IsHome }}{{ $name }} – {{ $subtitle }}{{ else }}{{ .Title }} · {{ $name }}{{ end }}</title>
 <meta name="description" content="{{ $promo }}">
-{{- /* Browser chrome in the page's ground, the Gelände of the tokens. */}}
-{{ partial "horizont/theme-color.html" (dict "product" "panzergefecht" "scheme" "dark") }}
+<meta name="theme-color" content="#141a0e">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{ $name }} – {{ $subtitle }}">
@@ -23,13 +21,16 @@
        screen: one set for the landing page and the game. */}}
 <link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32.png" | relURL }}?v=7">
 <link rel="apple-touch-icon" href="{{ "icons/apple-touch-icon.png" | relURL }}">
-{{- /* Tokens, components, own rules (docs/web.md of Horizont). The CSS lands
-       in css/, one level below fonts/, so components.css finds ../fonts/.
-       site.css is a template for the launch screen's ground. */}}
+{{- /* Tokens and components of Horizont (docs/web.md there), then the page's own
+       styles. The CSS lands in css/, one level below fonts/, so ../fonts/ is
+       found. site.css is a template for the launch screen's ground. */}}
 {{- $ground := resources.Get "game/launch_ground.jpg" | fingerprint }}
 {{- $css := slice
   (resources.Get "css/horizont/tokens.css" | resources.ExecuteAsTemplate "css/horizont-tokens.css" $hz)
   (resources.Get "css/horizont/components.css")
+  (resources.Get "css/base.css")
+  (resources.Get "css/landing.css")
+  (resources.Get "css/devices.css")
   (resources.Get "css/site.css" | resources.ExecuteAsTemplate "css/site-own.css" (dict "ground" $ground.RelPermalink))
   | resources.Concat "css/site.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

@@ -79,12 +79,11 @@ python3 tool/store/horizont_icons.py ../horizont
 
 ## Regenerating the screenshots
 
-Three commands, without a hand on a simulator:
+Two commands, without a hand on a simulator:
 
 ```sh
 tool/release.sh shots /tmp/raw           # every raw picture, about 15 minutes
 tool/release.sh graphics /tmp/raw        # every store image (tool/store/compose.py)
-python3 tool/store/landing.py /tmp/raw   # the device picture of the landing page
 ```
 
 `tool/release.sh shots` builds one debug build per platform with
@@ -125,9 +124,8 @@ because cfprefsd overwrites a plist edited directly. The watch must be
 awake (start it from the Simulator window first), or the app starts in the
 background, draws nothing and the picture shows the start page. Then
 `xcrun simctl launch`, wait for the scene, and `xcrun simctl io <watch>
-screenshot` (with the time at the top). Run `compose.py` and `landing.py`
-again afterwards; they put the watch into the headers and the landing
-page.
+screenshot` (with the time at the top). Run `compose.py`
+again afterwards; it puts the watch into the headers.
 
 **What `SHOTS=true` changes:** the own tank takes no damage, it stays day
 without fog, the difficulty is easy (endless ammunition), everybody drives

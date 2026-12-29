@@ -1,5 +1,3 @@
-otherLanguage: English
-platformsNote: Heute im Browser, auf iPhone, iPad und Apple Watch und in iMessage, auf Android in der Beta. Mac, Fernseher und Wear OS folgen.
 imprint: Impressum
 privacy: Datenschutz
 imprintPath: impressum/
@@ -10,24 +8,6 @@ licenses: Lizenzen
 notFoundTitle: Hier steht kein Panzer
 notFoundText: Diese Seite gibt es nicht. Zurück zum Start oder direkt ins Gefecht.
 home: Zur Startseite
-shot-01-gefecht: Stadtgefecht mit zwei Sticks und Zielhilfe
-shot-02-verteidigung: "Verteidigung: Geschütze am Stützpunkt am Fluss bauen"
-shot-03-fahrzeuge: Fahrzeug und Tarnung wählen
-shot-04-modi: Die Startseite mit den vier Spielarten
-device-web: Im Browser
-device-web-text: Sofort auf jedem Rechner, ohne Installation und ohne Anmeldung, mit Tastatur, Controller oder Handy.
-device-phone: Handy und Tablet
-device-phone-text: iPhone und iPad, Android-Handys und -Tablets bald bei Google Play. Zwei Daumen-Sticks, die dort erscheinen, wo dein Daumen aufsetzt, oder ein Game-Controller, auf dem Tablet auch zu zweit im geteilten Bildschirm.
-device-gamepad: Handy als Controller
-device-gamepad-text: QR-Code scannen, und dein Handy steuert deinen Panzer im Browser, auf dem Tablet oder bald auf dem Fernseher. Mit zwei Handys spielt ihr zu zweit an einem Bildschirm.
-device-chat: iMessage
-device-chat-text: Lade direkt aus dem Chat ein. Die Blase öffnet für alle denselben Raum, zu zweit für Verteidigung, Duell oder Last Tank Standing, in der Gruppe für Last Tank Standing oder Fahnenraub. Nach der Runde steht das Ergebnis in der Blase.
-device-watch: Apple Watch
-device-watch-text: Ein eigenes Spiel am Handgelenk. Die Digital Crown lenkt, der Panzer zielt und feuert selbst. Auf runden Wear-OS-Uhren bald bei Google Play.
-device-tv: Fernseher · bald
-device-tv-text: Auf dem großen Bildschirm mit Fernbedienung, Controller oder Handy, zu zweit auf geteiltem Bildschirm oder im Stützpunkt-Duell. Apple TV kommt bald in den App Store, Android TV, Google TV und Fire TV mit der Android-App.
-device-mac: Mac · bald
-device-mac-text: Im Vollbild mit Tastatur oder Game-Controller, mit zwei Controllern auch zu zweit im geteilten Bildschirm. Dieselbe App wie auf iPhone und iPad, kommt bald in den Mac App Store.
 betaTitle: Vorab testen
 betaLead: Die Apps sind in der Beta. Wer früh dabei sein will, spielt sie schon jetzt und hilft beim Feinschliff.
 beta-ios: iPhone und iPad
@@ -37,7 +17,6 @@ beta-android: Android
 beta-android-text: Im offenen Test bei Google Play, für jedes Google-Konto.
 beta-android-link: Tester werden und installieren
 support: Support
-supportTitle: Support
 supportLead: Ein Fehler, eine Frage oder eine Idee? Schreib uns, wir antworten per E-Mail.
 supportTopic: Worum geht es?
 supportTopics: Fehler melden|Frage zum Spiel|Konto und Daten|Idee oder Wunsch|Sonstiges
@@ -54,67 +33,26 @@ supportMailSubject: Panzergefecht Support
 supportMailTopic: Thema
 supportMailDevice: Gerät
 supportMailCallSign: Rufname
-play: Jetzt spielen
-getApp: App laden
+play: Spielen
+getApp: App für Handy und Tablet
 skip: Zum Inhalt
-menu: Seitennavigation
-sender: ein Produkt von Kalkar IT Solutions
-nav-modes: Modi
-nav-devices: Geräte
-nav-beta: Beta
-devices-title: Auf jedem Bildschirm, in einem Raum.
 store-ios: Im App Store laden
 store-android: Bei Google Play laden
-fair-price: Preis
-fair-price-text: Kostenlos, im Browser wie in den Apps. Ein freiwilliges Paket in den Apps, einmalig bezahlt, ohne Vorteil im Gefecht.
-fair-account: Anmeldung
-fair-account-text: Keine. Als Gast sofort los, ein Konto per E-Mail nur für Rang und Bestenliste auf jedem Gerät.
-fair-delete: Konto
-fair-delete-text: Jederzeit selbst im Spiel löschbar.
-shot-tv: Gefecht in der Stadt auf dem Fernseher
-shot-mac: "Verteidigung auf dem Mac: Geschütze am Stützpunkt"
-shot-ipad: Der Warteraum auf dem iPad mit Raumcode und Fahrzeugwahl
-shot-watch: Gefecht auf der Apple Watch
-notFoundKennung: 404 — Seite nicht gefunden
 supportHeadline: Wir helfen weiter.
-support-kennung: Schreiben
 supportFormTitle: Deine Nachricht an uns
 supportSentShort: Bereit
 supportMailTerm: E-Mail
 supportAccountTerm: Konto
-headerAlt: Panzergefecht auf Laptop, iPad, Android-Tablet, Fernseher mit Handy als Controller, iPhone, Android-Handy, Wear-OS-Uhr und Apple Watch
-maintenance-kennung: Wartung · Umzug auf panzergefecht.de
 maintenance-title: Kurze Feuerpause.
 maintenance-text: Panzergefecht zieht auf seine eigene Adresse **panzergefecht.de** um. Solange die Umstellung läuft, ruhen Spiel und Seite, gleich geht es weiter. Die Apps für iPhone, iPad und Android laufen weiter, dein Konto bleibt, wie es ist.
 maintenance-mail: Support schreiben
 changelog: Änderungen
-changelog-kennung: Änderungen
 changelogHeadline: Was neu ist.
 changelogNext: Nächste Beta
-changelogSoon: In Arbeit
 changelogLead: Was die letzten Versionen der Apps gebracht haben, neueste zuerst. Das Spiel im Browser ist immer auf dem neuesten Stand.
-open-kennung: Open Source
 open-title: Offen gebaut, zum Mitlesen.
-open-code: Code
 open-code-text: "Der ganze Quelltext unter MIT-Lizenz: [auf GitHub](https://github.com/regetskcob/wargame)."
-open-flutter: Flutter
-open-flutter-text: Ein Dart-Code für Browser, Handy, Mac, Fernseher und Uhr, als Schaufenster dafür, was Flutter kann.
-open-costs: Kosten
-open-costs-text: Das Spiel bleibt kostenlos. Ein freiwilliges Paket in den Apps trägt Server, Domain und Hosting.
-playNote: Im Browser, ohne Installation
-mode-battle: Gefecht
-mode-battle-text: Der Letzte gewinnt, gegen CPU oder Freunde.
-mode-defense: Verteidigung
-mode-defense-text: Im Trupp den Stützpunkt gegen Wellen halten.
-mode-flag: Fahnenraub
-mode-flag-text: "Rot gegen Blau: Holt die Fahne der anderen."
-mode-couch: Zu zweit
-mode-couch-text: Ein Bildschirm, Controller oder Handy in der Hand.
-fairLine: Kostenlos · ohne Anmeldung · keine Werbung, kein Tracking
 close: Schließen
-picturesTitle: Panzergefecht in Bildern
-fairTitle: Fair gespielt
-getAppNote: iPhone, iPad und Android, in der Beta
-about: Über das Spiel
-hint: Links fahren, rechts zielen, der Letzte gewinnt.
-pictures: Bilder ansehen
+playNow: Sofort im Browser spielen
+more: Mehr dazu
+disclaimer: Panzergefecht steht in keiner Verbindung zu Streitkräften oder Fahrzeugherstellern.

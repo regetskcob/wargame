@@ -1,29 +1,15 @@
 {{- /*
-  Every page is a "Feldseite" of Horizont (docs/web.md in the design
-  system): the horizon line as the navigation (its marks read from the
-  numbered sections, the mark opens the Flurkarte), the page, the foot with
-  the sender and the legal links. The partials come from the Horizont module
-  (layouts/_partials/horizont/). Panzergefecht stays dark on its "Gelände"
-  neutrals; the signal yellow belongs to the one button that starts the game.
+  The frame of every page: a slim bar with the name, the other language and the
+  button into the game, the page, the foot with the legal links. The landing
+  page is home.html; support, changelog and 404 open with opening.html. The
+  components of Horizont, the design system, dress the form of the support page
+  (site/hugo.toml mounts it). Always dark, on the olive of the game.
 */ -}}
-{{- /* The other language at the end of the horizon line. A page without
+{{- /* The other language in the bar. A page without
        a translation (404) switches to the other home. */}}
 {{- $other := "" }}
 {{- range .Translations }}{{ $other = . }}{{ end }}
 {{- if not $other }}{{ range site.Home.Translations }}{{ $other = . }}{{ end }}{{ end }}
-{{- $lang := dict -}}
-{{- with $other }}{{ $lang = dict "current" (upper site.Language.Lang) "name" (upper .Language.Lang) "url" .RelPermalink "hreflang" .Language.Lang }}{{ end -}}
-{{- /* Impressum, privacy, rules and licences are written by
-       tool/legal_pages.dart, the licences in German only. */}}
-{{- $links := slice
-  (dict "name" (i18n "imprint") "url" (i18n "imprintPath" | relURL))
-  (dict "name" (i18n "privacy") "url" (i18n "privacyPath" | relURL))
-  (dict "name" (i18n "rules") "url" (i18n "rulesPath" | relURL))
-  (dict "name" (i18n "licenses") "url" ("lizenzen/" | relURL))
-  (dict "name" (i18n "changelog") "url" ("changelog/" | relLangURL))
-  (dict "name" (i18n "support") "url" ("support/" | relLangURL)) -}}
-{{- /* The landing page is one screen without the horizon line or a foot,
-       like the start pages of the apps: its plate carries the links. */}}
 {{- $home := and .IsHome (not site.Params.maintenance) -}}
 <!doctype html>
 <html lang="{{ site.Language.Locale }}" data-product="panzergefecht" data-theme="dark">
@@ -53,32 +39,22 @@
   {{- /* A page that stands in for a short while is not to be indexed. */}}
   {{- if site.Params.maintenance }}<meta name="robots" content="noindex">{{ end }}
 </head>
-<body class="hz{{ if $home }} pz-home{{ end }}">
-<a class="pz-skip" href="#main">{{ i18n "skip" }}</a>
-{{- if not $home }}
-{{ partial "horizont/nav/horizon.html" (dict
-    "product" "panzergefecht"
-    "place" (cond .IsHome (partial "store.html" "name") (printf "%s / %s" (partial "store.html" "name") .Title))
-    "marks" "auto"
-    "lang" $lang
-    "link" (dict "url" ("" | relLangURL) "hint" (partial "store.html" "name"))) }}
-{{- end }}
-<div class="hz-feld">
+<body{{ if not $home }} class="hz"{{ end }}>
+<a class="sprung" href="#main">{{ i18n "skip" }}</a>
+<header class="leiste">
+  <p class="marke">{{ if .IsHome }}<b>{{ partial "store.html" "name" }}</b>{{ else }}<b><a href="{{ "" | relLangURL }}">{{ partial "store.html" "name" }}</a></b>{{ end }}</p>
+  {{- with $other }}
+  <a class="sprache" href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}" data-lang-switch>{{ .Language.Label }}</a>
+  {{- end }}
+  {{- if not site.Params.maintenance }}
+  <a class="knopf knopf-klein" href="{{ "play/" | relURL }}">{{ i18n "play" }}</a>
+  {{- end }}
+</header>
 <main id="main">
 {{- if site.Params.maintenance }}{{ partial "maintenance.html" . }}{{ else }}{{ block "main" . }}{{ end }}{{ end }}
 </main>
-{{- if not $home }}
-{{ partial "foot.html" (dict "links" $links "sender" (i18n "sender")) }}
-{{- /* The closing lines of the App Store description after the pledge and
-       the disclaimer, then the copyright. */}}
-<div class="pz-note t-caption">
-  {{- range after 2 (partial "notes.html") }}<p>{{ . | markdownify }}</p>{{ end }}
-  <p>{{ (resources.Get "store/metadata/copyright.txt").Content | strings.TrimSpace }}</p>
-</div>
-{{- end }}
-</div>
+{{ partial "foot.html" . }}
 {{ if ne .Kind "404" }}{{ partial "lang.html" $other }}{{ end }}
 {{ partial "launch.html" . }}
-{{ if not $home }}{{ partial "horizont/nav/script.html" . }}{{ end }}
 </body>
 </html>

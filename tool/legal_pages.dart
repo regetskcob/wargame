@@ -97,62 +97,31 @@ void _write(
 <title>$title · Panzergefecht</title>
 <link rel="icon" type="image/png" sizes="32x32" href="${root}favicon-32.png">
 <style>
-  /* Horizont, Panzergefecht in the dark on its Gelände neutrals. The fonts
-     are the ones the landing page serves from Horizont under /fonts/. */
-  @font-face { font-family: "Mona Sans"; font-weight: 400; src: url("${root}fonts/MonaSans/MonaSans-Regular.woff2") format("woff2"); }
-  @font-face { font-family: "Mona Sans"; font-weight: 600; src: url("${root}fonts/MonaSans/MonaSans-SemiBold.woff2") format("woff2"); }
-  @font-face { font-family: "Mona Sans Display Expanded"; font-weight: 900; src: url("${root}fonts/MonaSans/MonaSansDisplayExpanded-Black.woff2") format("woff2"); }
+  /* The look of the landing page (site/assets/css): sand, olive, amber. The
+     fonts are the ones it serves from Horizont under /fonts/. */
+  @font-face { font-family: "Mona"; font-weight: 400; src: url("${root}fonts/MonaSans/MonaSans-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "Mona"; font-weight: 600; src: url("${root}fonts/MonaSans/MonaSans-SemiBold.woff2") format("woff2"); }
+  @font-face { font-family: "Mona Breit"; font-weight: 900; src: url("${root}fonts/MonaSans/MonaSansDisplayExpanded-Black.woff2") format("woff2"); }
   @font-face { font-family: "Monaspace Argon"; font-weight: 400; src: url("${root}fonts/Monaspace/MonaspaceArgon-Regular.woff2") format("woff2"); }
-  :root {
-    color-scheme: dark;
-    --bg: #141a0e;
-    --line: #2f3a24;
-    --text: #e6e2d3;
-    --text-muted: #b4ba9e;
-    --accent-text: #ffc233;
-  }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 16px/1.5 "Mona Sans", system-ui, sans-serif;
-  }
-  main {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 32px 16px 64px;
-  }
-  h1 {
-    font: 900 28px/34px "Mona Sans Display Expanded", "Mona Sans", sans-serif;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    margin: 0 0 24px;
-    padding-bottom: 12px;
-    border-bottom: 2px solid var(--accent-text);
-  }
-  h2 {
-    font: 600 11px/16px "Monaspace Argon", ui-monospace, monospace;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin: 32px 0 8px;
-    padding-top: 12px;
-    border-top: 1px solid var(--line);
-  }
-  p { margin: 0 0 12px; }
-  a { color: var(--accent-text); }
-  .back { font-size: 14px; }
-  pre {
-    font: 12px/16px "Monaspace Argon", ui-monospace, monospace;
-    white-space: pre-wrap;
-    color: var(--text-muted);
-  }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { --rand: clamp(16px, 3vw, 40px); color-scheme: dark; background: #141a0e; color: #e6e2d3; font: 1.0625rem/1.55 "Mona", system-ui, sans-serif; }
+  .leiste { display: flex; align-items: center; min-height: 64px; padding: 10px var(--rand); }
+  .leiste a:first-child { margin-right: auto; padding: 8px 0; color: inherit; font-weight: 600; font-size: 1.125rem; text-decoration: none; }
+  .knopf { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; border-radius: 10px; background: #ffb300; color: #1a1405; font-weight: 600; text-decoration: none; }
+  h1 { padding: clamp(40px, 6vw, 88px) var(--rand); border-bottom: 4px solid #ffb300; background: #cda664 radial-gradient(circle at 88% 20%, #bd9455 0 14%, transparent 14.2%); color: #6f4e22; font: 900 clamp(1.9rem, 7vw, 6rem)/1 "Mona Breit", "Mona", sans-serif; letter-spacing: -.02em; }
+  main { max-width: calc(720px + 2 * var(--rand)); padding: 16px var(--rand) 80px; }
+  h2 { margin: 40px 0 10px; font-size: 1.375rem; font-weight: 600; line-height: 1.25; }
+  p { margin: 0 0 12px; overflow-wrap: anywhere; }
+  main a { color: #ffc233; text-underline-offset: 4px; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  pre { margin-bottom: 24px; color: #b4ba9e; font: 12px/16px "Monaspace Argon", ui-monospace, monospace; white-space: pre-wrap; }
 </style>
 </head>
 <body>
-<main>
-<p class="back"><a href="../">${english ? 'To the game' : 'Zum Spiel'}</a></p>
+<header class="leiste"><a href="../">Panzergefecht</a><a class="knopf" href="${root}play/">${english ? 'Play' : 'Spielen'}</a></header>
 <h1>$title</h1>
+<main>
 $body</main>
 </body>
 </html>
