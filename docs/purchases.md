@@ -1,9 +1,10 @@
 # In-app purchases
 
-**Prepared, not live.** Every build has purchases off; nothing is on sale and
-no store product exists yet. This page is for developers and maintainers: it
-says what is built, how a purchase travels from the store to the game, and
-what going live takes. It is also a worked example of in-app purchases in
+**Ready, in beta.** The product exists in App Store Connect and Google Play,
+and every store build sells it; until the apps are public, purchases run in
+the sandbox and cost nothing. This page is for developers and maintainers:
+it says what is built, how a purchase travels from the store to the game,
+and what is left before the first real sale. It is also a worked example of in-app purchases in
 Flutter with the official plugin alone: no server, no account and no
 third-party purchase service.
 
@@ -174,19 +175,17 @@ These are maintainer steps for the hosted game.
 
 ### Store consoles, money and law
 
-1. App Store Connect: accept the **Paid Apps Agreement**, add bank account
+1. Done: the **Paid Apps Agreement** in App Store Connect with bank account
    and tax forms.
-2. Create the in-app purchase `de.regetskcob.wargame.commander` (4.99 €),
-   non-consumable, with
-   German and English name and description and a review screenshot of the
-   account page section.
-3. Play Console: the same product.
-4. Decide who sells (a private person or a business) and put that name, the
-   legal form and a VAT id if there is one into the Impressum
-   ([`legal_text.dart`](../lib/src/legal/legal_text.dart), `_owner`). The
-   purchase texts are written and wait behind `purchasesOffered` there: the
-   privacy notice (paragraph "Käufe in den Apps"), the licence terms
-   ("Käufe") and the Impressum without "nicht kommerziell".
+2. Done: the in-app purchase `de.regetskcob.wargame.commander` (4.99 €),
+   non-consumable, with German and English name and description and a review
+   screenshot. Apple reviews it together with the first app version it is
+   attached to, so attach it to the iOS version before submitting.
+3. Done: the same product in the Play Console.
+4. Done: seller and VAT id in the Impressum
+   ([`legal_text.dart`](../lib/src/legal/legal_text.dart)), and
+   `purchasesOffered` shows the purchase texts in the privacy notice, the
+   licence terms and the Impressum.
 5. App privacy in App Store Connect: nothing new, the purchase stays on the
    device and is not collected.
 
@@ -203,6 +202,3 @@ These are maintainer steps for the hosted game.
 
 - A refund or revocation does not take the pack back on a device that
   already has it. Accepted: the perks are cosmetic.
-- The App Review notes
-  (`store/ios/metadata/review_information/notes.txt`) still say the game has
-  no purchases.

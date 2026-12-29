@@ -108,9 +108,8 @@
 </div>
 
 {{- /* Where to get the apps, in the order they have to be taken: the
-   stores once they are set in hugo.toml, then the betas, Android's two
-   steps one after the other (the closed test only lets in members of the
-   tester group). */}}
+   stores once they are set in hugo.toml, then the betas (Android's is
+   an open test, so one link is enough). */}}
 {{- $facts := slice }}
 {{- with site.Params.stores }}
   {{- with .appStore }}{{ $facts = $facts | append (dict "term" "App Store" "value" (printf "[%s](%s)" (i18n "store-ios") .)) }}{{ end }}
@@ -118,7 +117,7 @@
 {{- end }}
 {{- with site.Params.beta }}
   {{- $facts = $facts | append (dict "term" (i18n "beta-ios") "value" (printf "%s [%s](%s)" (i18n "beta-ios-text") (i18n "beta-ios-link") .testflight)) }}
-  {{- $facts = $facts | append (dict "term" (i18n "beta-android") "value" (printf "%s 1. [%s](%s) · 2. [%s](%s)" (i18n "beta-android-text") (i18n "beta-android-step1") .testerGroup (i18n "beta-android-step2") .playTest)) }}
+  {{- $facts = $facts | append (dict "term" (i18n "beta-android") "value" (printf "%s [%s](%s)" (i18n "beta-android-text") (i18n "beta-android-link") .playTest)) }}
 {{- end }}
 <dialog class="pz-dialog" id="pz-apps" aria-labelledby="pz-apps-title">
   <div class="pz-dialog-top">

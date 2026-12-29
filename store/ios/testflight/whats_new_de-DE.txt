@@ -1,14 +1,19 @@
+DAS WICHTIGSTE: Bitte testet den Kauf des Kommandeur-Pakets!
+Kauft es einmal auf der Kontoseite. Es kostet euch nichts, TestFlight bucht nichts ab. Schreibt mir kurz, ob es geklappt hat.
+
 Neu in diesem Build:
+• Das Kommandeur-Paket ist kaufbar: eigene Tarnungen und Feldzeichen, Startwetter, Einsatzarchiv und Einsatzakte. Einmalig bezahlt, ohne Vorteil im Gefecht.
 • Faire Siege: Ein Sieg gegen andere zählt für die Wertung erst, wenn auch das Spiel des Verlierers die Niederlage meldet. Runden gegen Gäste bewegen sie nicht mehr.
 • Nach „Neues Spiel“ sind auch nach sehr kurzen Runden wieder alle im Raum dabei.
 • Wer gewonnen hat und danach noch eine Granate abbekommt, bleibt Sieger.
 • Auf den Server passen viel mehr Räume gleichzeitig.
 
 Bitte ausprobieren:
+• Kauft das Kommandeur-Paket auf der Kontoseite. Löscht danach die App, installiert sie neu und tippt auf „Käufe wiederherstellen“.
 • Zwei Geräte mit Konto gegeneinander: Zeigen beide denselben Sieger, und kommt die Wertung an?
 • Gleich danach „Neues Spiel“, auch nach einer ganz kurzen Runde.
 
-Gut zu wissen: Die Wertung kann am Rundenende einen Moment später steigen. Dieser Build kommt ohne Käufe, die Vollversion ist frei.
+Gut zu wissen: Die Wertung kann am Rundenende einen Moment später steigen. Käufe in TestFlight kosten nichts, es wird nichts abgebucht.
 
 Feedback gerne per Screenshot direkt aus TestFlight oder an review@panzergefecht.de.
 

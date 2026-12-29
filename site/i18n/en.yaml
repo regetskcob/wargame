@@ -30,9 +30,8 @@ beta-ios: iPhone and iPad
 beta-ios-text: Through Apple's TestFlight app. New versions come to the device by themselves.
 beta-ios-link: Join on TestFlight
 beta-android: Android
-beta-android-text: In the closed test on Google Play, in two steps with the Google account of your phone.
-beta-android-step1: Join the tester group
-beta-android-step2: Become a tester and install
+beta-android-text: In the open test on Google Play, for any Google account.
+beta-android-link: Become a tester and install
 support: Support
 supportTitle: Support
 supportLead: Found a bug, have a question or an idea? Write to us, we answer by e-mail.
@@ -63,7 +62,7 @@ devices-title: On every screen, in one room.
 store-ios: Get it on the App Store
 store-android: Get it on Google Play
 fair-price: Price
-fair-price-text: Free, in the browser and in the apps.
+fair-price-text: Free, in the browser and in the apps. One optional pack in the apps, paid once, with no advantage in battle.
 fair-account: Sign-up
 fair-account-text: None. Start right away as a guest; an account by e-mail only keeps rank and leaderboard on every device.
 fair-delete: Account
@@ -97,7 +96,7 @@ open-code-text: "All the source under the MIT licence: [on GitHub](https://githu
 open-flutter: Flutter
 open-flutter-text: One Dart code base for browser, phone, Mac, television and watch, a showcase of what Flutter can do.
 open-costs: Costs
-open-costs-text: The game stays free. Voluntary packs in the apps pay for server, domain and hosting.
+open-costs-text: The game stays free. One optional pack in the apps pays for server, domain and hosting.
 playNote: In the browser, nothing to install
 mode-battle: Battle
 mode-battle-text: Last tank wins, against CPU or friends.

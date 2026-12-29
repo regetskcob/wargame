@@ -118,13 +118,11 @@ enableRobotsTXT = false
   # How many of the latest store versions the changelog page shows.
   changelogVersions = 6
 
-  # Ways into the betas of the apps until they are in the stores. Android
-  # testers join the Google Group first: the closed test on Google Play only
-  # lets in the group's members.
+  # Ways into the betas of the apps until they are in the stores. The test
+  # on Google Play is an open one: anybody with a Google account can join.
   [params.beta]
     testflight = 'https://testflight.apple.com/join/dzuEgCY3'
-    testerGroup = 'https://groups.google.com/g/panzergefecht-tester'
-    playTest = 'https://play.google.com/store/apps/details?id=de.regetskcob.wargame'
+    playTest = 'https://play.google.com/apps/testing/de.regetskcob.wargame'
 
   # The store pages once the apps are out; empty until then, and the page
   # shows the betas only. Listed before the betas when set.
