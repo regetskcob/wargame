@@ -40,10 +40,14 @@ void main() {
         ),
       ),
     );
-    expect(find.byType(ListTile), findsNWidgets(3));
-    await tester.tap(find.text('Datenschutz'));
-    await tester.pumpAndSettle();
-    expect(find.byTooltip('Schließen'), findsOneWidget);
+    expect(find.byType(ListTile), findsNWidgets(4));
+    for (final row in ['Datenschutz', 'Spielregeln']) {
+      await tester.tap(find.text(row));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Schließen'), findsOneWidget);
+      await tester.tap(find.byTooltip('Schließen'));
+      await tester.pumpAndSettle();
+    }
   });
 
   testWidgets('the imprint names the operator and the address', (tester) async {
