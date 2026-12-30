@@ -17,7 +17,7 @@ const _owner =
     '47546 Kalkar\n'
     'Deutschland';
 
-const _mail = 'info@panzergefecht.de';
+const _mail = 'hi@panzergefecht.de';
 const _phone = '+49 157 81286921';
 
 /// VAT identification number (USt-IdNr.) for the Impressum, § 5 (1) no. 6
