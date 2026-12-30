@@ -105,7 +105,7 @@ enableRobotsTXT = false
 
   # Where support requests go. The page has no server of its own, so the
   # form opens a written mail in the visitor's mail app.
-  supportMail = 'review@panzergefecht.de'
+  supportMail = 'hi@panzergefecht.de'
 
   # How many of the latest store versions the changelog page shows.
   changelogVersions = 6

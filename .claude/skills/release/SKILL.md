@@ -17,7 +17,7 @@ description: Prepare a store release of Panzergefecht - version bump, local Test
   testers may do freely ("„Kauf“ ruhig alles. In TestFlight wird nichts
   abgebucht …" while purchases are in), then what is new and how to try it
   (two devices, a second device for restore), then where feedback goes
-  (screenshot from TestFlight or review@panzergefecht.de), and end with a
+  (screenshot from TestFlight or hi@panzergefecht.de), and end with a
   sign-off from Daniel ("Viel Spaß im Gefecht – Daniel" / "Have fun out
   there – Daniel"). Short paragraphs, "du", no bullet lists, no
   "Behoben:"/"Bitte spielen:" headings.

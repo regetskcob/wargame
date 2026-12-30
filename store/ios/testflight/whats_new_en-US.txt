@@ -15,6 +15,6 @@ Please try:
 
 Good to know: The rating may rise a moment later at the end of a round. Purchases in TestFlight cost nothing, you are not charged.
 
-Send feedback as a screenshot right from TestFlight or to review@panzergefecht.de.
+Send feedback as a screenshot right from TestFlight or to hi@panzergefecht.de.
 
 Have fun testing – Daniel
