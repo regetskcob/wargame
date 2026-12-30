@@ -2,8 +2,8 @@
 {{- $name := partial "store.html" "name" -}}
 {{- $subtitle := partial "store.html" "subtitle" -}}
 {{- $promo := partial "store.html" "promotional_text" -}}
-{{- $header := resources.Get (printf "store/header/%s/header-3840x1646.png" site.Params.store) -}}
-{{- $og := $header.Fill "1200x630 jpg Center" -}}
+{{- /* The scene of the store banner with the name, 1200 x 630. */ -}}
+{{- $og := printf "images/link-%s.jpg" site.Language.Lang | absURL -}}
 <title>{{ if .IsHome }}{{ $name }} – {{ $subtitle }}{{ else }}{{ .Title }} · {{ $name }}{{ end }}</title>
 <meta name="description" content="{{ $promo }}">
 <meta name="theme-color" content="#141a0e">
@@ -11,7 +11,9 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{ $name }} – {{ $subtitle }}">
 <meta property="og:description" content="{{ $promo }}">
-<meta property="og:image" content="{{ $og.Permalink }}">
+<meta property="og:image" content="{{ $og }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta name="twitter:card" content="summary_large_image">
 {{- range .AllTranslations }}
