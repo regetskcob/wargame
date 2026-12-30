@@ -193,6 +193,9 @@ const privacy = [
         'darin steht. Dafür merkt sie sich auf deinem Gerät höchstens '
         'einen Tag lang ihre letzten Schritte und Fehler, ohne deine '
         'Eingaben; auch das erhalten wir nur, wenn du es anhängst. '
+        'Ebenso kannst du Berichte des Systems über Abstürze und Hänger '
+        'der App anhängen; sie nennen Stellen im Programm, keine '
+        'Inhalte. '
         'Eine E-Mail-Adresse brauchen wir nicht: Die App '
         'erzeugt einen zufälligen Schlüssel, mit dem nur dein Gerät '
         'deine Meldungen und unsere Antworten abrufen kann. Bei uns '
@@ -405,7 +408,9 @@ const privacyEn = [
         'diagnostics, the app shows you beforehand what is in them. For '
         'this it keeps its last steps and errors on your device for a '
         'day at most, without anything you typed; we only receive them '
-        'if you attach them. We '
+        'if you attach them. You can also attach reports of the system '
+        'about crashes and hangs of the app; they name places in the '
+        'code, no content. We '
         'need no email address: the app creates a random key with which '
         'only your device can fetch your reports and our answers. We '
         'only keep a checksum of it.\n\n'
@@ -456,7 +461,7 @@ const privacyEn = [
   ),
   LegalBlock(
     null,
-    '\nAs of: 30 December 2026\n\nThis is an English reading copy. The German '
+    '\nAs of: 28 October 2026\n\nThis is an English reading copy. The German '
     'text is binding.',
   ),
 ];
