@@ -31,6 +31,10 @@ enableRobotsTXT = false
   [[module.mounts]]
     source = 'assets'
     target = 'assets'
+  # Named here, since the mounts below replace the default of static/.
+  [[module.mounts]]
+    source = 'static'
+    target = 'static'
   # The changelog page shows the latest store versions straight from the
   # changelogs at the root of the repository (layouts/changelog.html).
   [[module.mounts]]
