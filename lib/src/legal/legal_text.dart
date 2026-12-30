@@ -181,6 +181,37 @@ const privacy = [
         'Kontos. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.',
   ),
   LegalBlock(
+    'Feedback aus den Apps',
+    'Schickst du uns unter Einstellungen, „Feedback geben“ einen '
+        'Fehler, einen Wunsch oder eine Frage, erhalten wir deinen '
+        'Text, die Bilder und Videos, die du anhängst, sowie Version '
+        'der App, Gerätemodell, Systemversion und Sprache. Dein Konto '
+        'im Spiel geht nicht mit. Aus Bildern und Videos entfernt die '
+        'App vorher Aufnahmeort und Kameradaten, und du kannst Stellen '
+        'auf Bildern schwärzen; dann verlassen sie dein Gerät nicht. '
+        'Hängst du das Diagnosepaket an, zeigt dir die App vorher, was '
+        'darin steht. Dafür merkt sie sich auf deinem Gerät höchstens '
+        'einen Tag lang ihre letzten Schritte und Fehler, ohne deine '
+        'Eingaben; auch das erhalten wir nur, wenn du es anhängst. '
+        'Eine E-Mail-Adresse brauchen wir nicht: Die App '
+        'erzeugt einen zufälligen Schlüssel, mit dem nur dein Gerät '
+        'deine Meldungen und unsere Antworten abrufen kann. Bei uns '
+        'liegt davon nur ein Prüfwert.\n\n'
+        'Wir nutzen die Meldung, um dir zu antworten und das Spiel zu '
+        'verbessern (Art. 6 Abs. 1 lit. f DSGVO). Sie liegt bei '
+        'Supabase auf Servern in Frankfurt am Main und in einem nicht '
+        'öffentlichen Bereich von GitHub, wo wir sie bearbeiten. Gegen '
+        'Missbrauch speichert der Server höchstens zwei Tage lang einen '
+        'Prüfwert deiner IP-Adresse, nicht die Adresse selbst.\n\n'
+        'Ist eine Meldung abgeschlossen, löschen wir Anhänge vier '
+        'Wochen und die ganze Meldung ein halbes Jahr nach dem letzten '
+        'Schritt, etwa einer Antwort oder der Version mit der Änderung. '
+        'Eine offene Meldung löschen wir, wenn ein Jahr lang nichts '
+        'dazu passiert ist. Du kannst jede Meldung jederzeit selbst in '
+        'der App löschen. Am Server verschwindet sie sofort, bei GitHub '
+        'in der Regel innerhalb eines Tages.',
+  ),
+  LegalBlock(
     'Speicherung auf deinem Gerät',
     'Das Spiel legt im lokalen Speicher deines Browsers oder der App die '
         'Anmeldesitzung, deine Wahl als Gast, ob du die Einweisung gesehen '
@@ -214,7 +245,7 @@ const privacy = [
         'Landesbeauftragte für Datenschutz und Informationsfreiheit '
         'Nordrhein-Westfalen.',
   ),
-  LegalBlock(null, '\nStand: 29. Dezember 2026'),
+  LegalBlock(null, '\nStand: 30. Dezember 2026'),
 ];
 
 // English reading copies of the texts above, shown in the game when English is
@@ -363,6 +394,34 @@ const privacyEn = [
         'from there. The legal basis is Art. 6 (1) (b) GDPR.',
   ),
   LegalBlock(
+    'Feedback from the apps',
+    'If you send us a bug, a wish or a question under Settings, '
+        '“Send feedback”, we receive your text, the pictures and videos '
+        'you attach, and the app version, device model, system version '
+        'and language. Your account in the game is not sent. The app '
+        'removes the place of capture and camera data from pictures and '
+        'videos first, and you can black out parts of a picture; what '
+        'you cover never leaves your device. If you attach the '
+        'diagnostics, the app shows you beforehand what is in them. For '
+        'this it keeps its last steps and errors on your device for a '
+        'day at most, without anything you typed; we only receive them '
+        'if you attach them. We '
+        'need no email address: the app creates a random key with which '
+        'only your device can fetch your reports and our answers. We '
+        'only keep a checksum of it.\n\n'
+        'We use the report to answer you and to improve the game (Art. '
+        '6 (1) (f) GDPR). It is stored with Supabase on servers in '
+        'Frankfurt am Main and in a non-public area of GitHub, where we '
+        'work on it. To prevent abuse, the server keeps a checksum of '
+        'your IP address for at most two days, not the address itself.\n\n'
+        'Once a report is closed, we delete attachments four weeks and '
+        'the whole report half a year after the last step, such as an '
+        'answer or the version with the change. We delete an open '
+        'report when nothing has happened for a year. You can delete '
+        'any report yourself in the app at any time. It disappears from '
+        'the server at once and from GitHub usually within a day.',
+  ),
+  LegalBlock(
     'Storage on your device',
     'The game keeps the sign-in session, your choice to play as a guest, '
         'whether you have seen the briefing and, in the browser, the room '
@@ -397,7 +456,7 @@ const privacyEn = [
   ),
   LegalBlock(
     null,
-    '\nAs of: 28 October 2026\n\nThis is an English reading copy. The German '
+    '\nAs of: 30 December 2026\n\nThis is an English reading copy. The German '
     'text is binding.',
   ),
 ];
@@ -463,7 +522,7 @@ const rules = [
         'deutsches Recht; lebst du als Verbraucher in einem anderen Land, '
         'behältst du den Schutz der dort zwingenden Vorschriften.',
   ),
-  LegalBlock(null, '\nStand: 29. Dezember 2026'),
+  LegalBlock(null, '\nStand: 30. Dezember 2026'),
 ];
 
 const rulesEn = [
