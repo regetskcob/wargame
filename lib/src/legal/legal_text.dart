@@ -461,7 +461,7 @@ const privacyEn = [
   ),
   LegalBlock(
     null,
-    '\nAs of: 28 October 2026\n\nThis is an English reading copy. The German '
+    '\nAs of: 30 December 2026\n\nThis is an English reading copy. The German '
     'text is binding.',
   ),
 ];
