@@ -210,9 +210,11 @@ body[data-type^="hero"] .horizon { display: none; }
 
 /* Text is written in, never shown as a still card. */
 .wipe { animation: wipe .6s cubic-bezier(.2,.7,.2,1) both; }
+/* The clip reaches below the tight line box, or the last line loses its
+   descenders (g, p, y). */
 @keyframes wipe {
-  from { clip-path: inset(0 100% 0 0); transform: translateX(-24px); }
-  to { clip-path: inset(0 0 0 0); transform: none; }
+  from { clip-path: inset(-.3em 100% -.3em 0); transform: translateX(-24px); }
+  to { clip-path: inset(-.3em -.3em -.3em 0); transform: none; }
 }
 
 /* Hook: a vehicle rolls in from the left while the line is written. */
@@ -243,6 +245,13 @@ body:has(.sw-subtitles) .screen {
 .screen::after {
   content: ""; position: absolute; left: 0; right: 0; top: 0; height: 560px;
   background: linear-gradient(rgba(14,18,10,.85), transparent);
+}
+/* Under a heading the shade stays dark down to its third line (about 490px)
+   and only then fades out. Fading from the top edge left the light heading
+   unreadable on the winter map. */
+body:has(.over) .screen::after {
+  height: 860px;
+  background: linear-gradient(rgba(14,18,10,.86), rgba(14,18,10,.78) 58%, transparent);
 }
 .screen img, .screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* Zooms crop inside the image (object-view-box) instead of scaling it, so
